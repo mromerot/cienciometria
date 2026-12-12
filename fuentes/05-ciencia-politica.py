@@ -278,10 +278,6 @@ trazas[["anio_informe", "informe", "titulo", "anio"]].sort_values("anio_informe"
 # ## 3. Altmetría abierta: menciones en Wikipedia
 #
 # Wikipedia es una de las fuentes que Altmetric agrega y es de acceso libre. Para los 100 artículos más citados del corpus se busca su DOI en el código fuente de los artículos de Wikipedia en inglés y español. La API de Wikimedia limita la frecuencia de consultas: el código espera entre llamadas y guarda cada resultado.
-#
-# :::{seealso} Lectura complementaria: más allá de los artículos
-# El software también es producción científica. [Código abierto y riesgo de desastres: qué mide GitHub sobre la innovación](https://mromerot.github.io/ciencia-tecnologia/github-innovacion-grd) es un estudio de caso con los indicadores de innovación basados en GitHub (Global Innovation Index, OpenSSF Criticality Score) y un inventario de 413 repositorios colombianos sobre desastres y clima.
-# :::
 
 # %%
 ARCHIVO_WIKI = CRUDOS / "wikipedia_menciones.json"

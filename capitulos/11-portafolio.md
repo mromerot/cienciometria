@@ -65,7 +65,6 @@ Artículos del portal [Sistema de conocimiento](https://mromerot.github.io/) que
 | [Bases de datos con IA](https://mromerot.github.io/ciencia-tecnologia/bases-datos-ia): fuentes de información científica, API, MCP y costos | 0 y 1 |
 | [Modelo nacional de medición](https://mromerot.github.io/ciencia-tecnologia/modelo-medicion): cómo Minciencias clasifica grupos e investigadores | 2 |
 | [Interfaz ciencia-política-sociedad](https://mromerot.github.io/ciencia-tecnologia/interfaz-cps): organizaciones puente y uso de la evidencia | 5, 6 y 7 |
-| [Código abierto y riesgo de desastres: GitHub](https://mromerot.github.io/ciencia-tecnologia/github-innovacion-grd): el software como producción científica | 5 |
 | [Revisiones](https://mromerot.github.io/ciencia-tecnologia/escrituraypublicacionacademica/revisiones): tipos de revisión, PRISMA y pirámide de la evidencia | 7 |
 | [Transferencia de conocimiento y tecnología](https://mromerot.github.io/ciencia-tecnologia/transferencia) y [Nivel de madurez tecnológica (TRL)](https://mromerot.github.io/ciencia-tecnologia/trl): instrumentos de política de CTI | 7 y 11 |
 | [Prospectiva de CTeI](https://mromerot.github.io/ciencia-tecnologia/prospectiva-ctei): cómo se anticipan las prioridades de ciencia | 7 y 11 |
