@@ -27,6 +27,10 @@
 # 2. Replicar el método de **Overton**: descargar informes de política, extraer sus referencias y emparejarlas con una base bibliográfica.
 # 3. Calcular indicadores de **uptake en política**: tasa de citación en política, desfase temporal, qué revistas y países alimentan la política.
 # 4. Medir **atención social** con menciones en Wikipedia y compararla con las citas académicas.
+#
+# :::{seealso} Lectura complementaria: la interfaz ciencia-política-sociedad
+# Este capítulo y los dos siguientes miden cómo la ciencia llega a la política. El marco conceptual de ese tránsito (organizaciones puente, comunicación, diplomacia científica y confianza pública) está en [Interfaz ciencia-política-sociedad](https://mromerot.github.io/ciencia-tecnologia/interfaz-cps).
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -274,6 +278,10 @@ trazas[["anio_informe", "informe", "titulo", "anio"]].sort_values("anio_informe"
 # ## 3. Altmetría abierta: menciones en Wikipedia
 #
 # Wikipedia es una de las fuentes que Altmetric agrega y es de acceso libre. Para los 100 artículos más citados del corpus se busca su DOI en el código fuente de los artículos de Wikipedia en inglés y español. La API de Wikimedia limita la frecuencia de consultas: el código espera entre llamadas y guarda cada resultado.
+#
+# :::{seealso} Lectura complementaria: más allá de los artículos
+# El software también es producción científica. [Código abierto y riesgo de desastres: qué mide GitHub sobre la innovación](https://mromerot.github.io/ciencia-tecnologia/github-innovacion-grd) es un estudio de caso con los indicadores de innovación basados en GitHub (Global Innovation Index, OpenSSF Criticality Score) y un inventario de 413 repositorios colombianos sobre desastres y clima.
+# :::
 
 # %%
 ARCHIVO_WIKI = CRUDOS / "wikipedia_menciones.json"

@@ -231,6 +231,10 @@ nota(fig, FUENTE).show()
 # ## 6. Perfil de país
 #
 # Un perfil es una **función**, no un documento hecho a mano: así se regenera para cualquier país y se actualiza cada mes. Sus salidas son una tabla plana (para Tableau o Power BI) y un texto con las cifras clave.
+#
+# :::{seealso} Lectura complementaria: un modelo nacional de medición
+# El [Modelo nacional de medición](https://mromerot.github.io/ciencia-tecnologia/modelo-medicion) resume cómo Minciencias reconoce y clasifica los grupos de investigación y a los investigadores de Colombia: qué productos cuenta, con qué pesos y con qué categorías. Es un ejemplo real de cómo un sistema nacional de CTI convierte la producción científica en indicadores, y un contexto útil para el perfil de Colombia.
+# :::
 
 # %%
 def perfil_pais(iso: str) -> dict:

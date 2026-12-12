@@ -50,6 +50,10 @@ La revisión de @waltman2016 es la referencia para elegir indicadores. El Manifi
 Google Scholar sirve para **comprobar cobertura** (¿falta literatura gris importante?) y para perfiles individuales, pero no como fuente de un análisis masivo: no hay API, los términos de uso prohíben la extracción automática y los conteos no son reproducibles. La práctica aceptada es exportar búsquedas acotadas con *Publish or Perish* y declarar la fuente y la fecha.
 :::
 
+:::{seealso} Lectura complementaria: bases de datos con inteligencia artificial
+[Bases de datos con IA](https://mromerot.github.io/ciencia-tecnologia/bases-datos-ia) compara Scopus, Web of Science, Dimensions, OpenAlex, Semantic Scholar, The Lens y las bases latinoamericanas (SciELO, Redalyc, Latindex, Dialnet) según su búsqueda con IA, su API, su servidor MCP y su costo. Complementa esta tabla con las fuentes de la región y con las opciones para trabajar con asistentes de IA.
+:::
+
 ## Del producto científico al cambio de política
 
 El modelo que organiza los capítulos 5 a 7 es una cadena de resultados:

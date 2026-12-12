@@ -55,3 +55,17 @@ Estos roles suelen nombrar SciVal, Overton, Dimensions, Altmetric, NVivo y ATLAS
 - Ejecuta los ejercicios marcados como **codificación humana** (cap. 6) y **evidencia cualitativa** (cap. 7): son los que más se parecen al trabajo real del analista 1.
 - Cambia el corpus a un tema de tu experiencia (por ejemplo, riesgo de desastres y seguridad alimentaria) modificando `CONSULTA` en `src/cienciometria/__init__.py`. Todo el libro se regenera.
 - Para presentar tu trabajo (una carta, un informe o una conversación técnica), usa la tabla de la sección 1 como guía de qué evidencia citar para cada competencia.
+
+## 5. Lecturas complementarias
+
+Artículos del portal [Sistema de conocimiento](https://mromerot.github.io/) que amplían temas del libro:
+
+| Lectura | Capítulos relacionados |
+|---|---|
+| [Bases de datos con IA](https://mromerot.github.io/ciencia-tecnologia/bases-datos-ia): fuentes de información científica, API, MCP y costos | 0 y 1 |
+| [Modelo nacional de medición](https://mromerot.github.io/ciencia-tecnologia/modelo-medicion): cómo Minciencias clasifica grupos e investigadores | 2 |
+| [Interfaz ciencia-política-sociedad](https://mromerot.github.io/ciencia-tecnologia/interfaz-cps): organizaciones puente y uso de la evidencia | 5, 6 y 7 |
+| [Código abierto y riesgo de desastres: GitHub](https://mromerot.github.io/ciencia-tecnologia/github-innovacion-grd): el software como producción científica | 5 |
+| [Revisiones](https://mromerot.github.io/ciencia-tecnologia/escrituraypublicacionacademica/revisiones): tipos de revisión, PRISMA y pirámide de la evidencia | 7 |
+| [Transferencia de conocimiento y tecnología](https://mromerot.github.io/ciencia-tecnologia/transferencia) y [Nivel de madurez tecnológica (TRL)](https://mromerot.github.io/ciencia-tecnologia/trl): instrumentos de política de CTI | 7 y 11 |
+| [Prospectiva de CTeI](https://mromerot.github.io/ciencia-tecnologia/prospectiva-ctei): cómo se anticipan las prioridades de ciencia | 7 y 11 |
