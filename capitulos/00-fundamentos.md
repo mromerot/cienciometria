@@ -4,7 +4,12 @@ subtitle: "Fundamentos: infometría, cienciometría, bibliometría y altmetría"
 short_title: "Introducción"
 ---
 
+Antes de tocar datos, este capítulo presenta un vocabulario y algunas herramientas conceptuales para abordar el libro: los cuatro campos que estudian la producción científica, las regularidades que explican por qué se concentra en pocos autores y revistas, los indicadores más usados para medir impacto y las fuentes de datos disponibles. Sin esta base es fácil confundir qué mide cada indicador, de dónde viene cada número y qué distingue a quien hace política científica (analista 1) de quien hace analítica de datos (analista 2); con ella, cada capítulo siguiente puede aplicar una técnica sobre datos reales sin detenerse a explicar por qué existe o qué tan lejos llega.
+
 ## Cuatro campos que se solapan
+
+La infometría es un concepto sombrilla e incluye otros. La bibliometría aporta las **técnicas** (conteos, citas, redes), la cienciometría las **preguntas** de política científica y la altmetría extiende la mirada al **impacto social** [@bornmann2013]. El trabajo de un analista está en la intersección: usar las técnicas bibliométricas para responder preguntas cienciométricas sobre cómo la ciencia llega a la política y cómo se transfiere a la sociedad.
+
 
 | Campo | Objeto de estudio | Preguntas típicas | Indicador de ejemplo |
 |---|---|---|---|
@@ -13,9 +18,8 @@ short_title: "Introducción"
 | **Cienciometría** | la ciencia como sistema social y económico: actores, financiamiento, colaboración, impacto | ¿qué capacidades tiene un país?, ¿qué efecto tuvo un programa? | [CWTS Leiden Ranking](https://www.leidenranking.com/) (desempeño científico por universidad y país) |
 | **Altmetría** | la atención a la investigación fuera de la academia: medios, Wikipedia, documentos de política, redes sociales | ¿quién usa esta investigación y para qué? [@priem2010] | [Altmetric Attention Score](https://www.altmetric.com/) |
 
-La infometría es el paraguas. La bibliometría aporta las **técnicas** (conteos, citas, redes), la cienciometría las **preguntas** de política científica y la altmetría extiende la mirada al **impacto social** [@bornmann2013]. El trabajo de los analistas 1 y 2 está en la intersección: usar las técnicas bibliométricas para responder preguntas cienciométricas sobre cómo la ciencia llega a la política.
 
-El diagrama es interactivo: haz clic en cualquier zona para ver su definición, o pon a prueba lo que acabas de leer con la actividad de clasificación.
+Pon a prueba lo que acabas de leer con la siguiente actividad de clasificación en el diagrama interactivo: haz clic en cualquier zona para ver su definición.
 
 :::{iframe} https://mromerot.github.io/cienciometria/venn-campos.html
 :class: venn venn-620
@@ -23,7 +27,7 @@ El diagrama es interactivo: haz clic en cualquier zona para ver su definición, 
 :width: 100%
 :::
 
-## Regularidades bibliométricas clásicas
+## Leyes y regularidades bibliométricas 
 
 La producción y las citas casi nunca se reparten de forma uniforme: la ley de Lotka [@lotka1926] lo muestra en la productividad de los autores, la ley de Bradford [@bradford1934] en la concentración de revistas, y la cocitación [@small1973] y el acoplamiento bibliográfico [@kessler1963] en la cercanía entre documentos. La figura es interactiva: cambia cada pestaña y ajusta el valor de la fórmula para ver cómo se reacomoda la gráfica.
 
@@ -37,7 +41,7 @@ Lotka y Bradford se comprueban con datos reales en los capítulos [2](02-indicad
 
 ## Indicadores de impacto: qué miden y qué no
 
-Ningún indicador por sí solo capta el impacto de una publicación: cada uno resume un aspecto distinto (volumen, consistencia, comparabilidad con el campo) y arrastra un sesgo propio si se usa fuera de su contexto. La tabla resume los más comunes, cómo se calculan y el cuidado principal al interpretarlos.
+Ningún indicador por sí solo capta el impacto de una publicación: cada uno resume un aspecto o dimensión distinta (volumen, consistencia, comparabilidad con el campo) y arrastra un sesgo propio si se usa fuera de su contexto. La tabla resume los más comunes, cómo se calculan y el cuidado principal al interpretarlos.
 
 | Indicador | Cálculo | Cuidado |
 |---|---|---|

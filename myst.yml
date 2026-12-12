@@ -33,9 +33,7 @@ project:
     - fuentes/**
   toc:
     - file: index.md
-    - title: Introducción
-      children:
-        - file: capitulos/00-fundamentos.md
+    - file: capitulos/00-fundamentos.md
     - title: Datos e indicadores
       children:
         - file: capitulos/01-pipeline-datos.ipynb
