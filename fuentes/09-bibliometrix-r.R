@@ -41,6 +41,8 @@ if (nzchar(Sys.getenv("COLAB_RELEASE_TAG")) || dir.exists("/content/sample_data"
                                    system("lsb_release -cs", intern = TRUE))),
           HTTPUserAgent = sprintf("R/%s R (%s)", getRversion(),
                                   paste(getRversion(), R.version["platform"], R.version["arch"], R.version["os"])))
+  # bibliotecas del sistema que piden igraph y pdftools (dependencia de bibliometrix) y que Colab no trae
+  system("apt-get install -y -qq libglpk40 libpoppler-cpp-dev > /dev/null 2>&1")
   faltan <- setdiff(c("openalexR", "bibliometrix", "tidyverse", "igraph"), rownames(installed.packages()))
   if (length(faltan)) install.packages(faltan)
   message("✔ Entorno listo")

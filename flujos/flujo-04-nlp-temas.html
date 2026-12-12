@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 4: Texto, temas y aprendizaje automático</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg { display: block; width: 100%; height: 100%; }
+  .tit { fill: #e8eefb; font-size: 13.5px; font-weight: 650; }
+  .sub { fill: #b8c6e3; font-size: 10.8px; }
+  .sec { font-size: 11px; font-weight: 700; }
+  .ley { fill: #8fa2c6; font-size: 10.5px; }
+  .etq { fill: #b8c6e3; font-size: 10.5px; font-style: italic; }
+  .etqf { fill: #0d1f3c; }
+  .flujo { fill: none; stroke-width: 1.6; stroke-dasharray: 6 5; }
+  .flujo.opc { opacity: .5; }
+  .punto { filter: drop-shadow(0 0 4px currentColor); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flujo { animation: corre 0.9s linear infinite; }
+  }
+  @keyframes corre { to { stroke-dashoffset: -11; } }
+</style></head>
+<body>
+<svg viewBox="0 0 920 310" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Flujo de trabajo del capítulo 4: Texto, temas y aprendizaje automático</title>
+<desc id="d">El corpus pasa por spaCy y TF-IDF; de ahí salen dos ramas: temas no supervisados con NMF, que se miden por país y se validan contra OpenAlex, y un clasificador supervisado que se evalúa e interpreta.</desc>
+<defs>
+  <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#6b8cc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<path class="flujo" d="M180 84 L190 84 L190 91 L200 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M360 91 L380 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M540 91 L560 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M720 91 L740 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M720 91 L730 91 L730 231 L740 231" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M460 122 L460 200" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M540 231 L560 231" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<g class="nodo"><rect x="20" y="60" width="160" height="48" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="31" y="81" class="tit">Corpus del cap. 1</text><text x="31" y="97" class="sub">títulos y resúmenes</text></g>
+<g class="nodo"><rect x="200" y="60" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="211" y="81" class="tit">spaCy</text><text x="211" y="97" class="sub">lemas, palabras vacías</text><text x="211" y="111" class="sub">frases nominales</text><text x="351" y="80" class="sec" fill="#00b894" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="380" y="60" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="391" y="81" class="tit">TF-IDF</text><text x="391" y="97" class="sub">matriz documento-</text><text x="391" y="111" class="sub">término</text><text x="531" y="80" class="sec" fill="#00b894" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="560" y="60" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="571" y="81" class="tit">NMF</text><text x="571" y="97" class="sub">número de temas con</text><text x="571" y="111" class="sub">criterio explícito</text><text x="711" y="80" class="sec" fill="#00b894" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="740" y="60" width="160" height="62" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="751" y="81" class="tit">Prevalencia</text><text x="751" y="97" class="sub">por país y temas</text><text x="751" y="111" class="sub">emergentes</text><text x="891" y="80" class="sec" fill="#ee7fac" text-anchor="end">§3</text></g>
+<g class="nodo"><rect x="740" y="200" width="170" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="751" y="221" class="tit">Validación externa</text><text x="751" y="237" class="sub">temas vs. topics</text><text x="751" y="251" class="sub">de OpenAlex (AMI)</text><text x="901" y="220" class="sec" fill="#f2a600" text-anchor="end">§4</text></g>
+<g class="nodo"><rect x="380" y="200" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="391" y="221" class="tit">Clasificador</text><text x="391" y="237" class="sub">¿acción climática?</text><text x="391" y="251" class="sub">regresión logística</text><text x="531" y="220" class="sec" fill="#00b894" text-anchor="end">§5</text></g>
+<g class="nodo"><rect x="560" y="200" width="160" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="571" y="221" class="tit">Evaluación</text><text x="571" y="237" class="sub">métricas en prueba</text><text x="571" y="251" class="sub">y coeficientes</text><text x="711" y="220" class="sec" fill="#f2a600" text-anchor="end">§5</text></g>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.00s" repeatCount="indefinite" path="M180 84 L190 84 L190 91 L200 91"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M360 91 L380 91"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.90s" repeatCount="indefinite" path="M540 91 L560 91"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.4s" begin="1.35s" repeatCount="indefinite" path="M720 91 L740 91"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.7s" begin="1.35s" repeatCount="indefinite" path="M720 91 L730 91 L730 231 L740 231"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="1.35s" repeatCount="indefinite" path="M460 122 L460 200"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="1.80s" repeatCount="indefinite" path="M540 231 L560 231"/></circle>
+<rect x="14" y="288" width="11" height="11" rx="3" fill="#f47230" fill-opacity=".3" stroke="#f47230"/><text x="31" y="297.5" class="ley">Datos guardados</text>
+<rect x="138.5" y="288" width="11" height="11" rx="3" fill="#00b894" fill-opacity=".3" stroke="#00b894"/><text x="155.5" y="297.5" class="ley">Transformación o análisis</text>
+<rect x="326.0" y="288" width="11" height="11" rx="3" fill="#ee7fac" fill-opacity=".3" stroke="#ee7fac"/><text x="343.0" y="297.5" class="ley">Resultado</text>
+<rect x="412.7" y="288" width="11" height="11" rx="3" fill="#f2a600" fill-opacity=".3" stroke="#f2a600"/><text x="429.7" y="297.5" class="ley">Control o decisión</text>
+<text x="906" y="297.5" class="ley" text-anchor="end">§ = sección del capítulo</text>
+</svg>
+<script>
+  // Sin animación si la persona pidió reducir el movimiento
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.punto').forEach(c => c.remove());
+    document.querySelector('svg').pauseAnimations();
+  }
+</script>
+</body></html>

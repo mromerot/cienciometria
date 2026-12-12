@@ -28,6 +28,14 @@
 # 3. Actualizar la confianza con **lógica bayesiana** (*contribution tracing*, Befani y Stedman-Bryce, 2017) y hacer análisis de sensibilidad.
 # 4. Aplicarlo de forma semiautomática a todos los artículos con trazas.
 # 5. Diseñar un **marco de monitoreo** con línea base calculada a partir de los datos.
+#
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-07-atribucion-monitoreo.html
+# :class: flujo flujo-330
+# :title: Flujo de trabajo animado del capítulo 7
+# :width: 100%
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.

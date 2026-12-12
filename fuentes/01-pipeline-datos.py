@@ -28,6 +28,14 @@
 # 3. Cargar las tablas en **DuckDB** y responder preguntas con **SQL**.
 # 4. Escribir controles de calidad que hagan fallar el pipeline si los datos cambian de forma inesperada.
 #
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-01-pipeline.html
+# :class: flujo flujo-320
+# :title: Flujo de trabajo animado del capítulo 1
+# :width: 100%
+# :::
+#
 # La fuente es **OpenAlex** (licencia CC0). El mismo esquema sirve para Scopus, Web of Science o Dimensions: al final del capítulo está la versión opcional para la API de Scopus.
 
 # %% tags=["colab"]

@@ -15,6 +15,13 @@ project:
   bibliography: [references.bib]
   static_files:
     - banner/red-citas.html
+    - flujos/flujo-01-pipeline.html
+    - flujos/flujo-04-nlp-temas.html
+    - flujos/flujo-05-ciencia-politica.html
+    - flujos/flujo-06-textos-politica.html
+    - flujos/flujo-07-atribucion-monitoreo.html
+    - flujos/flujo-08-tableros.html
+    - flujos/flujo-10-big-data-nube.html
   jupyter: true
   exclude:
     - README.md

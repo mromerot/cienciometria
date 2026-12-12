@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 10: Big data y nube</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg { display: block; width: 100%; height: 100%; }
+  .tit { fill: #e8eefb; font-size: 13.5px; font-weight: 650; }
+  .sub { fill: #b8c6e3; font-size: 10.8px; }
+  .sec { font-size: 11px; font-weight: 700; }
+  .ley { fill: #8fa2c6; font-size: 10.5px; }
+  .etq { fill: #b8c6e3; font-size: 10.5px; font-style: italic; }
+  .etqf { fill: #0d1f3c; }
+  .flujo { fill: none; stroke-width: 1.6; stroke-dasharray: 6 5; }
+  .flujo.opc { opacity: .5; }
+  .punto { filter: drop-shadow(0 0 4px currentColor); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flujo { animation: corre 0.9s linear infinite; }
+  }
+  @keyframes corre { to { stroke-dashoffset: -11; } }
+</style></head>
+<body>
+<svg viewBox="0 0 920 310" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Flujo de trabajo del capítulo 10: Big data y nube</title>
+<desc id="d">Antes de procesar se lee el manifiesto del snapshot; DuckDB consulta el Parquet remoto pidiendo solo las columnas y filas necesarias; con una muestra se estima el costo de procesar todo y los resultados se guardan en un data lake particionado.</desc>
+<defs>
+  <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#6b8cc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<path class="flujo" d="M190 91 L210 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M370 91 L390 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M560 91 L580 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M740 91 L760 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M560 91 L570 91 L570 241 L580 241" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M740 241 L760 241" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M835 122 L835 210" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<g class="nodo"><rect x="20" y="60" width="170" height="62" rx="9" fill="#257de0" fill-opacity=".13" stroke="#257de0" stroke-width="1.6"/><text x="31" y="81" class="tit">Snapshot de OpenAlex</text><text x="31" y="97" class="sub">Parquet en S3</text><text x="31" y="111" class="sub">cientos de GB</text></g>
+<g class="nodo"><rect x="210" y="60" width="160" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="221" y="81" class="tit">Manifiesto</text><text x="221" y="97" class="sub">registros y tamaño</text><text x="221" y="111" class="sub">antes de procesar</text><text x="361" y="80" class="sec" fill="#f2a600" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="390" y="60" width="170" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="401" y="81" class="tit">DuckDB remoto</text><text x="401" y="97" class="sub">proyección de columnas</text><text x="401" y="111" class="sub">filtros empujados</text><text x="551" y="80" class="sec" fill="#00b894" text-anchor="end">§2–3</text></g>
+<g class="nodo"><rect x="580" y="60" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="591" y="81" class="tit">Obras: muestra</text><text x="591" y="97" class="sub">de particiones</text><text x="591" y="111" class="sub">UNNEST de listas</text><text x="731" y="80" class="sec" fill="#00b894" text-anchor="end">§3</text></g>
+<g class="nodo"><rect x="760" y="60" width="150" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="771" y="81" class="tit">Costo y tiempo</text><text x="771" y="97" class="sub">extrapolar a toda</text><text x="771" y="111" class="sub">la base</text><text x="901" y="80" class="sec" fill="#f2a600" text-anchor="end">§4</text></g>
+<g class="nodo"><rect x="580" y="210" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="591" y="231" class="tit">Instituciones</text><text x="591" y="247" class="sub">entidad completa</text><text x="591" y="261" class="sub">por HTTP</text><text x="731" y="230" class="sec" fill="#00b894" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="760" y="210" width="150" height="62" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="771" y="231" class="tit">Data lake local</text><text x="771" y="247" class="sub">Parquet particionado</text><text x="771" y="261" class="sub">(estilo hive)</text><text x="901" y="230" class="sec" fill="#f47230" text-anchor="end">§5</text></g>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="0.00s" repeatCount="indefinite" path="M190 91 L210 91"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M370 91 L390 91"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.90s" repeatCount="indefinite" path="M560 91 L580 91"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="1.35s" repeatCount="indefinite" path="M740 91 L760 91"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.8s" begin="0.90s" repeatCount="indefinite" path="M560 91 L570 91 L570 241 L580 241"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="1.35s" repeatCount="indefinite" path="M740 241 L760 241"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="1.80s" repeatCount="indefinite" path="M835 122 L835 210"/></circle>
+<rect x="14" y="288" width="11" height="11" rx="3" fill="#257de0" fill-opacity=".3" stroke="#257de0"/><text x="31" y="297.5" class="ley">Fuente de datos</text>
+<rect x="138.5" y="288" width="11" height="11" rx="3" fill="#f2a600" fill-opacity=".3" stroke="#f2a600"/><text x="155.5" y="297.5" class="ley">Control o decisión</text>
+<rect x="281.9" y="288" width="11" height="11" rx="3" fill="#00b894" fill-opacity=".3" stroke="#00b894"/><text x="298.9" y="297.5" class="ley">Transformación o análisis</text>
+<rect x="469.4" y="288" width="11" height="11" rx="3" fill="#f47230" fill-opacity=".3" stroke="#f47230"/><text x="486.4" y="297.5" class="ley">Datos guardados</text>
+<text x="906" y="297.5" class="ley" text-anchor="end">§ = sección del capítulo</text>
+</svg>
+<script>
+  // Sin animación si la persona pidió reducir el movimiento
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.punto').forEach(c => c.remove());
+    document.querySelector('svg').pauseAnimations();
+  }
+</script>
+</body></html>

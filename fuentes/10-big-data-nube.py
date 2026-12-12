@@ -27,6 +27,14 @@
 # 3. Trabajar con columnas anidadas (listas de estructuras) en SQL.
 # 4. Estimar costo y tiempo de procesar toda la base en la nube.
 # 5. Guardar resultados en **Parquet particionado**, el patrón de un *data lake*.
+#
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-10-big-data-nube.html
+# :class: flujo flujo-310
+# :title: Flujo de trabajo animado del capítulo 10
+# :width: 100%
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.

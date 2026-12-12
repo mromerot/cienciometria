@@ -28,6 +28,14 @@
 # 3. Calcular indicadores de **uptake en política**: tasa de citación en política, desfase temporal, qué revistas y países alimentan la política.
 # 4. Medir **atención social** con menciones en Wikipedia y compararla con las citas académicas.
 #
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-05-ciencia-politica.html
+# :class: flujo flujo-410
+# :title: Flujo de trabajo animado del capítulo 5
+# :width: 100%
+# :::
+#
 # :::{seealso} Lectura complementaria: la interfaz ciencia-política-sociedad
 # Este capítulo y los dos siguientes miden cómo la ciencia llega a la política. El marco conceptual de ese tránsito (organizaciones puente, comunicación, diplomacia científica y confianza pública) está en [Interfaz ciencia-política-sociedad](https://mromerot.github.io/ciencia-tecnologia/interfaz-cps).
 # :::

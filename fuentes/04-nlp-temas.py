@@ -26,6 +26,14 @@
 # 3. Medir la **prevalencia** de cada tema por país y detectar **temas emergentes**.
 # 4. **Validar** los temas contra una clasificación externa (los *topics* de OpenAlex).
 # 5. Entrenar y evaluar un **clasificador supervisado**, e interpretar sus coeficientes.
+#
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-04-nlp-temas.html
+# :class: flujo flujo-310
+# :title: Flujo de trabajo animado del capítulo 4
+# :width: 100%
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.

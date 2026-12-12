@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 7: Atribución y monitoreo</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg { display: block; width: 100%; height: 100%; }
+  .tit { fill: #e8eefb; font-size: 13.5px; font-weight: 650; }
+  .sub { fill: #b8c6e3; font-size: 10.8px; }
+  .sec { font-size: 11px; font-weight: 700; }
+  .ley { fill: #8fa2c6; font-size: 10.5px; }
+  .etq { fill: #b8c6e3; font-size: 10.5px; font-style: italic; }
+  .etqf { fill: #0d1f3c; }
+  .flujo { fill: none; stroke-width: 1.6; stroke-dasharray: 6 5; }
+  .flujo.opc { opacity: .5; }
+  .punto { filter: drop-shadow(0 0 4px currentColor); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flujo { animation: corre 0.9s linear infinite; }
+  }
+  @keyframes corre { to { stroke-dashoffset: -11; } }
+</style></head>
+<body>
+<svg viewBox="0 0 920 330" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Flujo de trabajo del capítulo 7: Atribución y monitoreo</title>
+<desc id="d">Una afirmación de contribución se contrasta con la evidencia mediante las pruebas del process tracing; la confianza se actualiza con lógica bayesiana, se somete a análisis de sensibilidad y termina en un marco de monitoreo con línea base.</desc>
+<defs>
+  <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#6b8cc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<path class="flujo" d="M180 91 L200 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M280 220 L280 122" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M360 91 L380 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M540 91 L560 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M720 91 L740 91" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M640 122 L640 252 L630 252" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M470 252 L460 252 L460 122" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<g class="nodo"><rect x="20" y="60" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="31" y="81" class="tit">Afirmación de</text><text x="31" y="97" class="sub">contribución</text><text x="31" y="111" class="sub">+ teoría del cambio</text><text x="171" y="80" class="sec" fill="#00b894" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="200" y="60" width="160" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="211" y="81" class="tit">Pruebas de</text><text x="211" y="97" class="sub">process tracing</text><text x="211" y="111" class="sub">aro, pistola humeante…</text><text x="351" y="80" class="sec" fill="#f2a600" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="380" y="60" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="391" y="81" class="tit">Actualización</text><text x="391" y="97" class="sub">bayesiana</text><text x="391" y="111" class="sub">prior → posterior</text><text x="531" y="80" class="sec" fill="#00b894" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="560" y="60" width="160" height="62" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="571" y="81" class="tit">Confianza</text><text x="571" y="97" class="sub">por artículo, para</text><text x="571" y="111" class="sub">todas las trazas</text><text x="711" y="80" class="sec" fill="#ee7fac" text-anchor="end">§3</text></g>
+<g class="nodo"><rect x="740" y="60" width="160" height="62" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="751" y="81" class="tit">Monitoreo</text><text x="751" y="97" class="sub">marco con línea base</text><text x="751" y="111" class="sub">calculada con los datos</text><text x="891" y="80" class="sec" fill="#ee7fac" text-anchor="end">§5</text></g>
+<g class="nodo"><rect x="200" y="220" width="160" height="62" rx="9" fill="#257de0" fill-opacity=".13" stroke="#257de0" stroke-width="1.6"/><text x="211" y="241" class="tit">Evidencia</text><text x="211" y="257" class="sub">trazas de los</text><text x="211" y="271" class="sub">capítulos 5 y 6</text></g>
+<g class="nodo"><rect x="470" y="220" width="160" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="481" y="241" class="tit">Sensibilidad</text><text x="481" y="257" class="sub">¿cambia la conclusión</text><text x="481" y="271" class="sub">con otros supuestos?</text><text x="621" y="240" class="sec" fill="#f2a600" text-anchor="end">§4</text></g>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="0.00s" repeatCount="indefinite" path="M180 91 L200 91"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="0.00s" repeatCount="indefinite" path="M280 220 L280 122"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M360 91 L380 91"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.4s" begin="0.90s" repeatCount="indefinite" path="M540 91 L560 91"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.4s" begin="1.35s" repeatCount="indefinite" path="M720 91 L740 91"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.5s" begin="1.35s" repeatCount="indefinite" path="M640 122 L640 252 L630 252"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.5s" begin="1.80s" repeatCount="indefinite" path="M470 252 L460 252 L460 122"/></circle>
+<rect x="14" y="308" width="11" height="11" rx="3" fill="#00b894" fill-opacity=".3" stroke="#00b894"/><text x="31" y="317.5" class="ley">Transformación o análisis</text>
+<rect x="201.5" y="308" width="11" height="11" rx="3" fill="#f2a600" fill-opacity=".3" stroke="#f2a600"/><text x="218.5" y="317.5" class="ley">Control o decisión</text>
+<rect x="344.9" y="308" width="11" height="11" rx="3" fill="#ee7fac" fill-opacity=".3" stroke="#ee7fac"/><text x="361.9" y="317.5" class="ley">Resultado</text>
+<rect x="431.59999999999997" y="308" width="11" height="11" rx="3" fill="#257de0" fill-opacity=".3" stroke="#257de0"/><text x="448.59999999999997" y="317.5" class="ley">Fuente de datos</text>
+<text x="906" y="317.5" class="ley" text-anchor="end">§ = sección del capítulo</text>
+</svg>
+<script>
+  // Sin animación si la persona pidió reducir el movimiento
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.punto').forEach(c => c.remove());
+    document.querySelector('svg').pauseAnimations();
+  }
+</script>
+</body></html>

@@ -25,6 +25,14 @@
 # 2. Construir un **tablero HTML autocontenido** con Plotly: cifras clave, filtros y textos de lectura.
 # 3. Escribir para no especialistas: titular con lo que se ve, nota de fuente y advertencias dentro de la figura.
 #
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-08-tableros.html
+# :class: flujo flujo-390
+# :title: Flujo de trabajo animado del capítulo 8
+# :width: 100%
+# :::
+#
 # :::{admonition} Reglas de diseño que se aplican aquí
 # :class: note
 # Un solo eje por gráfico; el color sigue al país y nunca cambia al filtrar; paleta validada para daltonismo; etiquetas directas o tabla junto a cada gráfico; la fuente viaja dentro de la figura; el título describe lo que se muestra, no una conclusión.

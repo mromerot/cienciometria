@@ -29,6 +29,14 @@
 # 4. Extraer **actores** con reconocimiento de entidades (spaCy) y construir una **red de actores** de política.
 # 5. Medir la **difusión de conceptos científicos** hacia la política y el desfase temporal.
 # 6. Proponer **vínculos candidatos** entre artículos científicos y pasajes de política por similitud textual.
+#
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+#
+# :::{iframe} https://mromerot.github.io/cienciometria/flujo-06-textos-politica.html
+# :class: flujo flujo-565
+# :title: Flujo de trabajo animado del capítulo 6
+# :width: 100%
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.

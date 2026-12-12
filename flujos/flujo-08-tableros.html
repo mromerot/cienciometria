@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 8: Tableros</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg { display: block; width: 100%; height: 100%; }
+  .tit { fill: #e8eefb; font-size: 13.5px; font-weight: 650; }
+  .sub { fill: #b8c6e3; font-size: 10.8px; }
+  .sec { font-size: 11px; font-weight: 700; }
+  .ley { fill: #8fa2c6; font-size: 10.5px; }
+  .etq { fill: #b8c6e3; font-size: 10.5px; font-style: italic; }
+  .etqf { fill: #0d1f3c; }
+  .flujo { fill: none; stroke-width: 1.6; stroke-dasharray: 6 5; }
+  .flujo.opc { opacity: .5; }
+  .punto { filter: drop-shadow(0 0 4px currentColor); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flujo { animation: corre 0.9s linear infinite; }
+  }
+  @keyframes corre { to { stroke-dashoffset: -11; } }
+</style></head>
+<body>
+<svg viewBox="0 0 920 390" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Flujo de trabajo del capítulo 8: Tableros</title>
+<desc id="d">Las tablas del corpus se reorganizan en un modelo en estrella (una tabla de hechos y dos dimensiones), se verifica la integridad referencial y se exportan a CSV para Tableau y Power BI y a un tablero HTML.</desc>
+<defs>
+  <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#6b8cc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<path class="flujo" d="M180 196 L220 196 L220 54 L260 54" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M180 196 L260 196" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M180 196 L220 196 L220 324 L260 324" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M340 78 L340 122 L345 122 L345 165" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M340 300 L340 264 L345 264 L345 227" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M430 196 L490 196" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M650 196 L680 196 L680 101 L710 101" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M650 196 L680 196 L680 281 L710 281" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<rect x="313" y="91" width="53" height="17" rx="4" class="etqf"/><text x="340" y="104" class="etq" text-anchor="middle">work_id</text>
+<rect x="323" y="273" width="35" height="17" rx="4" class="etqf"/><text x="340" y="286" class="etq" text-anchor="middle">pais</text>
+<g class="nodo"><rect x="20" y="165" width="160" height="62" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="31" y="186" class="tit">Tablas del cap. 1</text><text x="31" y="202" class="sub">+ enlaces de política</text><text x="31" y="216" class="sub">del cap. 5</text></g>
+<g class="nodo"><rect x="260" y="30" width="160" height="48" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="271" y="51" class="tit">dim_obra</text><text x="271" y="67" class="sub">título, año, revista</text><text x="411" y="50" class="sec" fill="#f47230" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="260" y="165" width="170" height="62" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="271" y="186" class="tit">hechos_obra_pais</text><text x="271" y="202" class="sub">citas, FWCI, top 10 %</text><text x="271" y="216" class="sub">acceso abierto</text><text x="421" y="185" class="sec" fill="#f47230" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="260" y="300" width="160" height="48" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="271" y="321" class="tit">dim_pais</text><text x="271" y="337" class="sub">código y nombre</text><text x="411" y="320" class="sec" fill="#f47230" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="490" y="165" width="160" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="501" y="186" class="tit">Integridad</text><text x="501" y="202" class="sub">¿todo hecho tiene</text><text x="501" y="216" class="sub">su dimensión?</text><text x="641" y="185" class="sec" fill="#f2a600" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="710" y="70" width="190" height="62" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="721" y="91" class="tit">CSV para Tableau</text><text x="721" y="107" class="sub">y Power BI</text><text x="721" y="121" class="sub">(relación 1:*)</text><text x="891" y="90" class="sec" fill="#ee7fac" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="710" y="250" width="190" height="62" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="721" y="271" class="tit">Tablero HTML</text><text x="721" y="287" class="sub">Plotly, filtros</text><text x="721" y="301" class="sub">y notas de lectura</text><text x="891" y="270" class="sec" fill="#ee7fac" text-anchor="end">§2–3</text></g>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="2.3s" begin="0.00s" repeatCount="indefinite" path="M180 196 L220 196 L220 54 L260 54"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="0.00s" repeatCount="indefinite" path="M180 196 L260 196"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="2.2s" begin="0.00s" repeatCount="indefinite" path="M180 196 L220 196 L220 324 L260 324"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M340 78 L340 122 L345 122 L345 165"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M340 300 L340 264 L345 264 L345 227"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="0.90s" repeatCount="indefinite" path="M430 196 L490 196"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.6s" begin="1.35s" repeatCount="indefinite" path="M650 196 L680 196 L680 101 L710 101"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.5s" begin="1.35s" repeatCount="indefinite" path="M650 196 L680 196 L680 281 L710 281"/></circle>
+<rect x="14" y="368" width="11" height="11" rx="3" fill="#f47230" fill-opacity=".3" stroke="#f47230"/><text x="31" y="377.5" class="ley">Datos guardados</text>
+<rect x="138.5" y="368" width="11" height="11" rx="3" fill="#f2a600" fill-opacity=".3" stroke="#f2a600"/><text x="155.5" y="377.5" class="ley">Control o decisión</text>
+<rect x="281.9" y="368" width="11" height="11" rx="3" fill="#ee7fac" fill-opacity=".3" stroke="#ee7fac"/><text x="298.9" y="377.5" class="ley">Resultado</text>
+<text x="906" y="377.5" class="ley" text-anchor="end">§ = sección del capítulo</text>
+</svg>
+<script>
+  // Sin animación si la persona pidió reducir el movimiento
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.punto').forEach(c => c.remove());
+    document.querySelector('svg').pauseAnimations();
+  }
+</script>
+</body></html>

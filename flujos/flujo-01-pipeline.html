@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capítulo 1: Pipeline de datos y SQL</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  svg { display: block; width: 100%; height: 100%; }
+  .tit { fill: #e8eefb; font-size: 13.5px; font-weight: 650; }
+  .sub { fill: #b8c6e3; font-size: 10.8px; }
+  .sec { font-size: 11px; font-weight: 700; }
+  .ley { fill: #8fa2c6; font-size: 10.5px; }
+  .etq { fill: #b8c6e3; font-size: 10.5px; font-style: italic; }
+  .etqf { fill: #0d1f3c; }
+  .flujo { fill: none; stroke-width: 1.6; stroke-dasharray: 6 5; }
+  .flujo.opc { opacity: .5; }
+  .punto { filter: drop-shadow(0 0 4px currentColor); }
+  @media (prefers-reduced-motion: no-preference) {
+    .flujo { animation: corre 0.9s linear infinite; }
+  }
+  @keyframes corre { to { stroke-dashoffset: -11; } }
+</style></head>
+<body>
+<svg viewBox="0 0 920 320" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+<title id="t">Flujo de trabajo del capítulo 1: Pipeline de datos y SQL</title>
+<desc id="d">De la API de OpenAlex a datos en bruto, deduplicación, normalización en tablas, controles de calidad que detienen el proceso si fallan, Parquet y DuckDB, y preguntas en SQL que alimentan el resto del libro.</desc>
+<defs>
+  <marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#6b8cc4" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M1 1L9 5L1 9" fill="none" stroke="#f47230" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<path class="flujo" d="M180 101 L200 101" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M360 101 L380 101" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M540 101 L560 101" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M720 101 L740 101" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M820 132 L820 210" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M740 241 L730 241 L730 234 L720 234" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M560 234 L550 234 L550 241 L540 241" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M380 241 L370 241 L370 234 L360 234" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo opc" d="M180 241 L190 241 L190 101 L200 101" stroke="#6b8cc4" marker-end="url(#fa)"/>
+<path class="flujo" d="M820 70 L820 40 L100 40 L100 70" stroke="#f47230" marker-end="url(#fr)"/>
+<rect x="803" y="162" width="35" height="17" rx="4" class="etqf"/><text x="820" y="175" class="etq" text-anchor="middle">pasa</text>
+<rect x="300" y="31" width="320" height="17" rx="4" class="etqf"/><text x="460" y="44" class="etq" text-anchor="middle" fill="#f47230">falla: el pipeline se detiene; revisar la consulta</text>
+<g class="nodo"><rect x="20" y="70" width="160" height="62" rx="9" fill="#257de0" fill-opacity=".13" stroke="#257de0" stroke-width="1.6"/><text x="31" y="91" class="tit">API de OpenAlex</text><text x="31" y="107" class="sub">una consulta por país</text><text x="31" y="121" class="sub">cursor + select</text><text x="171" y="90" class="sec" fill="#257de0" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="200" y="70" width="160" height="62" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="211" y="91" class="tit">Datos en bruto</text><text x="211" y="107" class="sub">JSON tal como llega</text><text x="211" y="121" class="sub">datos/crudos</text><text x="351" y="90" class="sec" fill="#f47230" text-anchor="end">§1</text></g>
+<g class="nodo"><rect x="380" y="70" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="391" y="91" class="tit">Deduplicar</text><text x="391" y="107" class="sub">una obra, varias</text><text x="391" y="121" class="sub">consultas de país</text><text x="531" y="90" class="sec" fill="#00b894" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="560" y="70" width="160" height="62" rx="9" fill="#00b894" fill-opacity=".13" stroke="#00b894" stroke-width="1.6"/><text x="571" y="91" class="tit">Normalizar</text><text x="571" y="107" class="sub">JSON anidado → tablas:</text><text x="571" y="121" class="sub">obras, autorías, temas…</text><text x="711" y="90" class="sec" fill="#00b894" text-anchor="end">§2</text></g>
+<g class="nodo"><rect x="740" y="70" width="160" height="62" rx="9" fill="#f2a600" fill-opacity=".13" stroke="#f2a600" stroke-width="1.6" stroke-dasharray="5 4"/><text x="751" y="91" class="tit">Controles</text><text x="751" y="107" class="sub">verificar(): ¿únicas?</text><text x="751" y="121" class="sub">¿años y países válidos?</text><text x="891" y="90" class="sec" fill="#f2a600" text-anchor="end">§3</text></g>
+<g class="nodo"><rect x="740" y="210" width="160" height="62" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="751" y="231" class="tit">Parquet</text><text x="751" y="247" class="sub">una tabla por archivo</text><text x="751" y="261" class="sub">datos/procesados</text><text x="891" y="230" class="sec" fill="#f47230" text-anchor="end">§4</text></g>
+<g class="nodo"><rect x="560" y="210" width="160" height="48" rx="9" fill="#f47230" fill-opacity=".13" stroke="#f47230" stroke-width="1.6"/><text x="571" y="231" class="tit">DuckDB</text><text x="571" y="247" class="sub">vistas sobre Parquet</text><text x="711" y="230" class="sec" fill="#f47230" text-anchor="end">§4</text></g>
+<g class="nodo"><rect x="380" y="210" width="160" height="62" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="391" y="231" class="tit">Preguntas en SQL</text><text x="391" y="247" class="sub">joins, agregados</text><text x="391" y="261" class="sub">ventanas</text><text x="531" y="230" class="sec" fill="#ee7fac" text-anchor="end">§5</text></g>
+<g class="nodo"><rect x="200" y="210" width="160" height="48" rx="9" fill="#ee7fac" fill-opacity=".13" stroke="#ee7fac" stroke-width="1.6"/><text x="211" y="231" class="tit">Insumo de los</text><text x="211" y="247" class="sub">capítulos 2 a 10</text></g>
+<g class="nodo"><rect x="20" y="210" width="160" height="62" rx="9" fill="#257de0" fill-opacity=".13" stroke="#257de0" stroke-width="1.6" stroke-dasharray="5 4"/><text x="31" y="231" class="tit">Scopus (opcional)</text><text x="31" y="247" class="sub">misma ingesta</text><text x="31" y="261" class="sub">con licencia</text><text x="171" y="230" class="sec" fill="#257de0" text-anchor="end">§6</text></g>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="0.00s" repeatCount="indefinite" path="M180 101 L200 101"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.45s" repeatCount="indefinite" path="M360 101 L380 101"/></circle>
+<circle r="4" fill="#00b894" class="punto"><animateMotion dur="1.4s" begin="0.90s" repeatCount="indefinite" path="M540 101 L560 101"/></circle>
+<circle r="4" fill="#f2a600" class="punto"><animateMotion dur="1.4s" begin="1.35s" repeatCount="indefinite" path="M720 101 L740 101"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="1.80s" repeatCount="indefinite" path="M820 132 L820 210"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="1.4s" begin="2.25s" repeatCount="indefinite" path="M740 241 L730 241 L730 234 L720 234"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.4s" begin="2.70s" repeatCount="indefinite" path="M560 234 L550 234 L550 241 L540 241"/></circle>
+<circle r="4" fill="#ee7fac" class="punto"><animateMotion dur="1.4s" begin="3.15s" repeatCount="indefinite" path="M380 241 L370 241 L370 234 L360 234"/></circle>
+<circle r="4" fill="#f47230" class="punto"><animateMotion dur="8.2s" begin="2.70s" repeatCount="indefinite" path="M820 70 L820 40 L100 40 L100 70"/></circle>
+<rect x="14" y="298" width="11" height="11" rx="3" fill="#257de0" fill-opacity=".3" stroke="#257de0"/><text x="31" y="307.5" class="ley">Fuente de datos</text>
+<rect x="138.5" y="298" width="11" height="11" rx="3" fill="#f47230" fill-opacity=".3" stroke="#f47230"/><text x="155.5" y="307.5" class="ley">Datos guardados</text>
+<rect x="263.0" y="298" width="11" height="11" rx="3" fill="#00b894" fill-opacity=".3" stroke="#00b894"/><text x="280.0" y="307.5" class="ley">Transformación o análisis</text>
+<rect x="450.5" y="298" width="11" height="11" rx="3" fill="#f2a600" fill-opacity=".3" stroke="#f2a600"/><text x="467.5" y="307.5" class="ley">Control o decisión</text>
+<rect x="593.9" y="298" width="11" height="11" rx="3" fill="#ee7fac" fill-opacity=".3" stroke="#ee7fac"/><text x="610.9" y="307.5" class="ley">Resultado</text>
+<text x="906" y="307.5" class="ley" text-anchor="end">§ = sección del capítulo</text>
+</svg>
+<script>
+  // Sin animación si la persona pidió reducir el movimiento
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.punto').forEach(c => c.remove());
+    document.querySelector('svg').pauseAnimations();
+  }
+</script>
+</body></html>
