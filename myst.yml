@@ -1,0 +1,58 @@
+version: 1
+project:
+  id: libro-cienciometria
+  title: Infometría, cienciometría y bibliometría para CTI agroalimentaria
+  subtitle: Cuadernos prácticos con datos abiertos, de la publicación científica a la política pública
+  authors:
+    - name: Mauricio Romero
+      github: mromerot
+  github: https://github.com/mromerot/cienciometria
+  license:
+    content: CC-BY-4.0
+    code: MIT
+  open_access: true
+  keywords: [bibliometría, cienciometría, infometría, altmetría, política de CTI, OpenAlex, seguridad alimentaria]
+  bibliography: [references.bib]
+  static_files:
+    - banner/red-citas.html
+  jupyter: true
+  exclude:
+    - README.md
+    - CLAUDE.md
+    - salidas/**
+    - datos/**
+    - fuentes/**
+  toc:
+    - file: index.md
+    - title: Fundamentos
+      children:
+        - file: capitulos/00-fundamentos.md
+    - title: Datos e indicadores
+      children:
+        - file: capitulos/01-pipeline-datos.ipynb
+        - file: capitulos/02-indicadores.ipynb
+        - file: capitulos/03-redes.ipynb
+    - title: Texto, IA y política
+      children:
+        - file: capitulos/04-nlp-temas.ipynb
+        - file: capitulos/05-ciencia-politica.ipynb
+        - file: capitulos/06-textos-politica.ipynb
+        - file: capitulos/07-atribucion-monitoreo.ipynb
+    - title: Comunicar y escalar
+      children:
+        - file: capitulos/08-tableros.ipynb
+        - file: capitulos/09-bibliometrix-r.ipynb
+        - file: capitulos/10-big-data-nube.ipynb
+    - title: Portafolio
+      children:
+        - file: capitulos/11-portafolio.md
+        - file: capitulos/12-case-study.md
+    - title: Apéndices
+      children:
+        - file: apendices/entorno.md
+site:
+  template: book-theme
+  options:
+    folders: true
+    logo_text: Cienciometría para CTI
+    style: ./banner/banner.css

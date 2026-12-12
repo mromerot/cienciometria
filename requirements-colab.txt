@@ -1,0 +1,16 @@
+# Dependencias para ejecutar los cuadernos de Python en Google Colab.
+# Versiones mínimas iguales a las del entorno pixi con que se ejecutó el libro.
+pandas>=3.1
+numpy>=2.3
+scikit-learn>=1.10
+scipy>=1.15
+pyarrow>=20
+plotly>=7
+networkx>=3.5
+python-igraph>=0.11
+leidenalg>=0.10
+duckdb>=1.4
+pypdf>=6
+requests
+spacy>=3.8,<3.9
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.8.0/en_core_web_sm-3.8.0-py3-none-any.whl

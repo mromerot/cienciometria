@@ -1,0 +1,5 @@
+/* Banner animado de la portada (iframe con banner/red-citas.html) */
+.banner-red { margin: 0 0 1.5rem 0 !important; line-height: 0; }
+.banner-red .relative { padding-bottom: 0 !important; width: 100% !important; height: clamp(120px, 18vw, 180px); }
+.banner-red iframe { border-radius: 12px; border: 0; }
+.banner-red figcaption { display: none; }

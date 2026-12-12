@@ -1,0 +1,15 @@
+.pixi/
+_build/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
+*.env
+datos/crudos/pdf_fao/*.pdf
+datos/privados/
+datos/procesados/cti.duckdb
+datos/procesados/lake_muestra_obras/
+datos/crudos/pdf_fao/
+salidas/qda/
+salidas/muestra_codificacion_humana.csv
+salidas/vinculos_candidatos.csv
+datos/crudos/faolex/

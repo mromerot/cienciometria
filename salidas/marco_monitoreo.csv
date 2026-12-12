@@ -1,0 +1,8 @@
+nivel,indicador,línea_base,fuente,frecuencia,meta
+Producto,Artículos de Colombia sobre seguridad alimentaria e innovación agrícola,896.0,OpenAlex (cap. 1),Anual,
+Producto,PP top 10 % de Colombia (%),41.3,OpenAlex (cap. 2),Anual,
+Uptake,% de artículos colombianos citados en informes u organismos de política,23.9,OpenAlex (cap. 5),Anual,
+Uptake,Artículos del corpus citados en informes insignia de la FAO,23.0,PDF FAO + OpenAlex (cap. 5),Anual,
+Uptake,Casos con contribución fuerte o muy fuerte,9.0,Este capítulo,Anual,
+Resultado,Instrumentos nacionales de política que citan evidencia del corpus,,FAOLEX + revisión documental (cap. 6),Bienal,
+Resultado,Recomendaciones científicas adoptadas en planes sectoriales,,Rastreo de recomendaciones + entrevistas,Bienal,
