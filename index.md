@@ -11,22 +11,24 @@ short_title: Presentación
 
 Este libro es un **cuaderno de entrenamiento**. Cada capítulo es un cuaderno Jupyter (`.ipynb`) que se ejecuta de principio a fin con datos reales y abiertos, produce resultados verificables y termina con ejercicios. El hilo conductor es una pregunta de política científica:
 
-> **¿Qué produce América Latina sobre seguridad alimentaria e innovación agrícola, con quién lo produce, qué impacto tiene y cuánto de esa ciencia llega a los documentos de política?**
+> **Sobre la producción científica de América Latina en seguridad alimentaria e innovación agrícola: qué tipo es, con quién se produce, qué impacto tiene y cuánto llega a los documentos de política.**
 
-El caso central es **Colombia**, comparado con Brasil, México, Argentina, Chile y Perú (2015–2024). Los documentos de política son los informes insignia de la **FAO** (SOFI, SOFA, SOFO, SOFIA y sus ediciones regionales).
+Se desarrollará como estudio de caso **Colombia**, y se compará con Brasil, México, Argentina, Chile y Perú (2015–2024). Los documentos de política son los informes insignia de la **FAO** (SOFI, SOFA, SOFO, SOFIA y sus ediciones regionales).
 
-## Para quién es
+## Para quién es este libro
 
-Es un libro de entrenamiento para dos roles de análisis de ciencia, tecnología e innovación (CTI) aplicados a sistemas agroalimentarios:
+Este es un libro para el entrenamiento de dos roles de análisis de ciencia, tecnología e innovación (CTI) aplicados a sistemas agroalimentarios:
 
-- **Analista 1 — STI Policy Analysis Specialist.** Analiza procesos de política de CTI y su **atribución**, es decir, documenta vínculos entre productos científicos y cambios de política.
-- **Analista 2 — STI Data Analytics, Big Data and AI Specialist.** Hace bibliometría y cienciometría a gran escala, vínculos ciencia–política (Overton), altmetría, *pipelines*, NLP y aprendizaje automático, y tableros.
+- **Analista 1: Especialista en Análisis de Políticas de CTI (STI Policy Analysis Specialist).** Analiza procesos de política de CTI y su **atribución**, es decir, documenta vínculos entre productos científicos y cambios de política.
+- **Analista 2: Especialista en Analítica de Datos, Macrodatos e IA para CTI (STI Data Analytics, Big Data and AI Specialist).** Hace bibliometría y cienciometría a gran escala, vínculos ciencia–política (Overton), altmetría, *pipelines*, NLP y aprendizaje automático, y tableros.
+
+A continuación encontrarás el contenido del libro y la relación de cada capítulo para el entrenamiento de cada rol.
 
 ## Capítulos
 
 ::::{grid} 1 2 2 3
 
-:::{card} 🧭 0. Fundamentos
+:::{card} 🧭 Introducción
 :link: capitulos/00-fundamentos.md
 :footer: Analistas 1 y 2
 
@@ -129,7 +131,7 @@ pixi, kernels, claves de API y prácticas de Git.
 ## Temas del entrenamiento
 
 | Tema del entrenamiento | Analista | Capítulo |
-|---|---|---|
+|------------------------|------------------------|------------------------|
 | *Pipelines* de ingesta y limpieza; SQL/NoSQL; APIs de Scopus/WoS | 2 | [1](capitulos/01-pipeline-datos.ipynb), [10](capitulos/10-big-data-nube.ipynb) |
 | Análisis bibliométricos y cienciométricos de portafolios | 2 | [2](capitulos/02-indicadores.ipynb), [9](capitulos/09-bibliometrix-r.ipynb) |
 | Perfiles de país y análisis comparados | 1 | [2](capitulos/02-indicadores.ipynb), [8](capitulos/08-tableros.ipynb) |
@@ -146,28 +148,30 @@ pixi, kernels, claves de API y prácticas de Git.
 
 El capítulo [11](capitulos/11-portafolio.md) explica cómo convertir los resultados en un portafolio de evidencia. El capítulo [12](capitulos/12-case-study.md) es un estudio de caso en inglés, listo para el portafolio, y el [tablero interactivo](https://mromerot.github.io/cienciometria/tablero/) resume los indicadores para públicos no especialistas.
 
-## Principios
+## Principios del entrenamiento y recursos empleados
 
-1. **Datos abiertos primero.** OpenAlex (CC0) es la base. Scopus, Dimensions y Overton aparecen como módulos opcionales que solo se activan con licencia, y lo que descargan no se redistribuye.
-2. **Datos en bruto antes que resúmenes.** Toda consulta se guarda tal como llega (`datos/crudos/`) antes de transformarla. El libro se reconstruye sin conexión y sin gastar cuota de API.
-3. **Métricas responsables.** Se normaliza por campo y año, se reportan intervalos de confianza y se declaran los sesgos, siguiendo el Manifiesto de Leiden [@hicks2015].
-4. **Verificaciones que fallan en voz alta.** Cada cuaderno incluye comprobaciones (`verificar()`) que detienen la ejecución si los datos cambian de forma inesperada.
+1.  **Datos abiertos primero.** OpenAlex (CC0) es la base de datos de referencia. Scopus, Dimensions y Overton aparecen como módulos opcionales que solo se activan con licencia, y lo que descargan no se redistribuye.
+2.  **Datos en bruto antes que resúmenes.** Toda consulta se guarda tal como llega (`datos/crudos/`) antes de transformarla. El libro se reconstruye sin conexión y sin gastar cuota de API.
+3.  **Métricas responsables.** Se normaliza por campo y año, se reportan intervalos de confianza y se declaran los sesgos, siguiendo el Manifiesto de Leiden [@hicks2015].
+4.  **Verificaciones que fallan en voz alta.** Cada cuaderno incluye comprobaciones (`verificar()`) que detienen la ejecución si los datos cambian de forma inesperada.
 
-## Cómo ejecutarlo
+## Cómo ejecutar el libro
 
 ### En Google Colab, sin instalar nada
 
 Cada capítulo tiene el botón [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/capitulos/01-pipeline-datos.ipynb). La primera celda del cuaderno clona este repositorio con sus datos e instala lo que Colab no trae; después se ejecuta todo con **Entorno de ejecución → Ejecutar todas**.
 
 - Cada capítulo corre por sí solo: las tablas intermedias de los capítulos anteriores vienen en el repositorio.
-- Si la instalación actualiza un paquete que Colab ya había cargado, el entorno se reinicia solo; vuelve a ejecutar la primera celda.
+- Si la instalación actualiza un paquete que Colab ya había cargado, el entorno se reinicia solo. Vuelve a ejecutar la primera celda.
 - Los capítulos 5 y 6 descargan los informes de la FAO la primera vez (unos minutos).
-- El capítulo 9 es de R: Colab lo abre con el entorno de R, y la primera vez instala bibliometrix y openalexR (unos minutos).
-- Lo que el cuaderno guarde en Colab se pierde al cerrar la sesión; descarga de `salidas/` lo que quieras conservar.
+- El capítulo 9 es de R: Colab lo abre con el entorno de R, y la primera vez instala bibliometrix y openalexR (puede tomar unos minutos).
+- Lo que el cuaderno guarda en Colab se pierde al cerrar la sesión. Descarga de `salidas/` lo que quieras conservar, o guarda una copia del cuaderno en tu perfil de Google.
 
 ### En tu computador
 
-```bash
+También puedes abrir este repositorio en editores como VSCode o Antigravity y trabajar los cuadernos ahí; para preparar el entorno, usa la terminal integrada:
+
+``` bash
 cd libros-quarto-myst/cienciometria
 pixi install          # entorno Python + R reproducible
 pixi run kernel       # registra los kernels «Python (cienciometria)» y «R (cienciometria)»

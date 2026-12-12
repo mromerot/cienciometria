@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres regularidades clásicas</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e8eefb;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 10px 14px;
+  }
+  * { box-sizing: border-box; }
+  .marco { max-width: 1000px; margin: 0 auto; }
+  h2 { font-size: 15px; margin: 2px 0 8px; font-weight: 650; }
+
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  button.tab {
+    background: rgba(232,238,251,.06); color: #b8c6e3; border: 1px solid rgba(232,238,251,.22);
+    border-radius: 8px; padding: 6px 12px; font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  button.tab.activo { background: #257de0; color: #fff; border-color: #257de0; }
+
+  .panel-ley { display: flex; flex-direction: column; gap: 6px; }
+  .formula { font-size: 12.5px; color: #9fb0d4; margin: 0; font-style: italic; }
+  svg.grafico { display: block; width: 100%; height: auto; }
+  svg.grafico-red { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+  .eje { stroke: #3a4f78; stroke-width: 1; }
+  .barra { transition: none; }
+  .lbl-eje { fill: #7a8cad; font-size: 10px; text-anchor: middle; }
+  .zona-rect { stroke: none; }
+
+  .controles { display: flex; flex-direction: column; gap: 4px; margin-top: 2px; }
+  .controles label { font-size: 12.5px; color: #d7e0f3; display: flex; align-items: center; gap: 8px; }
+  .controles input[type="range"] { flex: 1; max-width: 320px; accent-color: #257de0; }
+  .lectura { margin: 2px 0 0; font-size: 12.5px; color: #e8eefb; background: rgba(232,238,251,.05); border: 1px solid rgba(232,238,251,.14); border-radius: 8px; padding: 7px 10px; line-height: 1.5; }
+
+  .submodos { display: flex; gap: 6px; margin-bottom: 2px; }
+  button.submodo {
+    background: rgba(232,238,251,.06); color: #b8c6e3; border: 1px solid rgba(232,238,251,.22);
+    border-radius: 7px; padding: 4px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  button.submodo.activo-coci { background: #257de0; color: #fff; border-color: #257de0; }
+  button.submodo.activo-acop { background: #ee7fac; color: #1a0e14; border-color: #ee7fac; }
+
+  .nodo-circ { stroke-width: 1.5; }
+  .nodo-lbl { font-size: 12px; font-weight: 700; fill: #e8eefb; text-anchor: middle; dominant-baseline: central; }
+  .arista-etq { fill: #0d1f3c; }
+  .arista-etq-txt { font-size: 10px; fill: #d7e0f3; text-anchor: middle; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .barra, .zona-rect, line.arista { transition: all .12s ease; }
+  }
+</style>
+</head>
+<body>
+<div class="marco">
+  <h2>Tres regularidades clásicas de la bibliometría</h2>
+  <div class="tabs" role="tablist" aria-label="Elige una regularidad">
+    <button type="button" class="tab activo" id="tab-lotka" role="tab" aria-selected="true">Ley de Lotka</button>
+    <button type="button" class="tab" id="tab-bradford" role="tab" aria-selected="false">Ley de Bradford</button>
+    <button type="button" class="tab" id="tab-redes" role="tab" aria-selected="false">Cocitación y acoplamiento</button>
+  </div>
+
+  <section id="panel-lotka" class="panel-ley">
+    <p class="formula">La mayoría de los autores publica poco; muy pocos publican mucho — P(n) ∝ 1 / n<sup>α</sup>, donde n son las publicaciones por autor.</p>
+    <svg id="svg-lotka" viewBox="0 0 860 260" class="grafico" role="img" aria-labelledby="t-lotka d-lotka">
+      <title id="t-lotka">Distribución de Lotka</title>
+      <desc id="d-lotka">Proporción de autores según su número de publicaciones, para el exponente α elegido.</desc>
+      <line class="eje" x1="10" y1="230" x2="850" y2="230"></line>
+      <g id="lotka-barras"></g>
+      <g id="lotka-etiquetas"></g>
+    </svg>
+    <div class="controles">
+      <label for="lotka-slider">α (exponente de concentración): <b id="lotka-val">2.0</b>
+        <input type="range" id="lotka-slider" min="1.2" max="3.0" step="0.1" value="2.0">
+      </label>
+      <p class="lectura" id="lotka-lectura"></p>
+    </div>
+  </section>
+
+  <section id="panel-bradford" class="panel-ley" hidden>
+    <p class="formula">La literatura de un tema se concentra en pocas revistas (núcleo) y se dispersa en muchas otras — artículos(rango) ∝ 1 / rango<sup>p</sup>.</p>
+    <svg id="svg-bradford" viewBox="0 0 860 260" class="grafico" role="img" aria-labelledby="t-bradford d-bradford">
+      <title id="t-bradford">Distribución de Bradford</title>
+      <desc id="d-bradford">Artículos por revista según su rango de productividad, con tres zonas que reúnen aproximadamente el mismo número de artículos.</desc>
+      <g id="bradford-zonas"></g>
+      <line class="eje" x1="10" y1="230" x2="850" y2="230"></line>
+      <g id="bradford-barras"></g>
+      <g id="bradford-etiquetas"></g>
+    </svg>
+    <div class="controles">
+      <label for="bradford-slider">p (concentración de Bradford): <b id="bradford-val">1.0</b>
+        <input type="range" id="bradford-slider" min="0.6" max="1.6" step="0.1" value="1.0">
+      </label>
+      <p class="lectura" id="bradford-lectura"></p>
+    </div>
+  </section>
+
+  <section id="panel-redes" class="panel-ley" hidden>
+    <p class="formula">Cocitación(i, j) = trabajos que citan a <i>i</i> y a <i>j</i> a la vez · Acoplamiento(i, j) = referencias que comparten <i>i</i> y <i>j</i>.</p>
+    <div class="submodos">
+      <button type="button" class="submodo activo-coci" id="btn-cocitacion">Cocitación (base intelectual)</button>
+      <button type="button" class="submodo" id="btn-acoplamiento">Acoplamiento (frentes activos)</button>
+    </div>
+    <svg id="svg-redes" viewBox="-200 -150 400 300" class="grafico-red" role="img" aria-labelledby="t-redes d-redes">
+      <title id="t-redes">Red de cocitación y acoplamiento bibliográfico</title>
+      <desc id="d-redes">Cinco artículos y los vínculos de cocitación o de acoplamiento bibliográfico entre ellos, según el umbral elegido.</desc>
+      <g id="red-aristas"></g>
+      <g id="red-nodos"></g>
+    </svg>
+    <div class="controles">
+      <label for="red-slider">Vínculo mínimo compartido: <b id="red-val">1</b>
+        <input type="range" id="red-slider" min="1" max="2" step="1" value="1">
+      </label>
+      <p class="lectura" id="red-lectura"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  // ---------- Pestañas ----------
+  var tabs = {
+    lotka: { btn: document.getElementById("tab-lotka"), panel: document.getElementById("panel-lotka") },
+    bradford: { btn: document.getElementById("tab-bradford"), panel: document.getElementById("panel-bradford") },
+    redes: { btn: document.getElementById("tab-redes"), panel: document.getElementById("panel-redes") }
+  };
+  Object.keys(tabs).forEach(function (k) {
+    tabs[k].btn.addEventListener("click", function () {
+      Object.keys(tabs).forEach(function (j) {
+        var activo = j === k;
+        tabs[j].btn.classList.toggle("activo", activo);
+        tabs[j].btn.setAttribute("aria-selected", activo ? "true" : "false");
+        tabs[j].panel.hidden = !activo;
+      });
+    });
+  });
+
+  // ---------- Ley de Lotka ----------
+  var N_LOTKA = 10;
+  var YMAX_LOTKA = 0.85;
+  var barrasLotka = document.getElementById("lotka-barras");
+  var etqLotka = document.getElementById("lotka-etiquetas");
+  var sliderLotka = document.getElementById("lotka-slider");
+  var valLotka = document.getElementById("lotka-val");
+  var lecturaLotka = document.getElementById("lotka-lectura");
+
+  function proporcionesLotka(alpha) {
+    var pesos = [];
+    var suma = 0;
+    for (var n = 1; n <= N_LOTKA; n++) {
+      var w = Math.pow(n, -alpha);
+      pesos.push(w);
+      suma += w;
+    }
+    return pesos.map(function (w) { return w / suma; });
+  }
+
+  function dibujarLotka() {
+    var alpha = parseFloat(sliderLotka.value);
+    valLotka.textContent = alpha.toFixed(1);
+    var props = proporcionesLotka(alpha);
+    barrasLotka.innerHTML = "";
+    etqLotka.innerHTML = "";
+    var slot = (850 - 20) / N_LOTKA;
+    var ancho = slot * 0.78;
+    for (var i = 0; i < N_LOTKA; i++) {
+      var n = i + 1;
+      var alto = Math.min(220, (props[i] / YMAX_LOTKA) * 220);
+      var x = 20 + i * slot + (slot - ancho) / 2;
+      var y = 230 - alto;
+      var color = n === 1 ? "#257de0" : (n <= 2 ? "#00b894" : "#8fa2c6");
+      barrasLotka.appendChild(el("rect", {
+        class: "barra", x: x.toFixed(1), y: y.toFixed(1), width: ancho.toFixed(1), height: alto.toFixed(1),
+        rx: 3, fill: color, "fill-opacity": "0.75"
+      }));
+      var t = el("text", { class: "lbl-eje", x: (x + ancho / 2).toFixed(1), y: "244" });
+      t.textContent = n;
+      etqLotka.appendChild(t);
+    }
+    var pct1 = Math.round(props[0] * 100);
+    var pctGe5 = Math.round(props.slice(4).reduce(function (a, b) { return a + b; }, 0) * 100);
+    lecturaLotka.textContent = "Con α = " + alpha.toFixed(1) + ": el " + pct1 +
+      "% de los autores de esta muestra publica una sola vez, y solo el " + pctGe5 +
+      "% publica 5 veces o más.";
+  }
+  sliderLotka.addEventListener("input", dibujarLotka);
+  dibujarLotka();
+
+  // ---------- Ley de Bradford ----------
+  var N_REVISTAS = 30;
+  var barrasBradford = document.getElementById("bradford-barras");
+  var etqBradford = document.getElementById("bradford-etiquetas");
+  var zonasBradford = document.getElementById("bradford-zonas");
+  var sliderBradford = document.getElementById("bradford-slider");
+  var valBradford = document.getElementById("bradford-val");
+  var lecturaBradford = document.getElementById("bradford-lectura");
+  var COLOR_ZONA = ["#257de0", "#00b894", "#ee7fac"];
+
+  function articulosBradford(p) {
+    var a = [];
+    for (var r = 1; r <= N_REVISTAS; r++) a.push(100 / Math.pow(r, p));
+    return a;
+  }
+
+  function zonasDe(valores) {
+    var total = valores.reduce(function (a, b) { return a + b; }, 0);
+    var acumulado = 0, finZona1 = N_REVISTAS, finZona2 = N_REVISTAS;
+    var marcado1 = false, marcado2 = false;
+    for (var r = 0; r < valores.length; r++) {
+      acumulado += valores[r];
+      if (!marcado1 && acumulado >= total / 3) { finZona1 = r + 1; marcado1 = true; }
+      if (!marcado2 && acumulado >= (2 * total) / 3) { finZona2 = r + 1; marcado2 = true; }
+    }
+    return [finZona1, finZona2, N_REVISTAS];
+  }
+
+  function dibujarBradford() {
+    var p = parseFloat(sliderBradford.value);
+    valBradford.textContent = p.toFixed(1);
+    var valores = articulosBradford(p);
+    var limites = zonasDe(valores);
+    barrasBradford.innerHTML = "";
+    etqBradford.innerHTML = "";
+    zonasBradford.innerHTML = "";
+    var slot = (850 - 10) / N_REVISTAS;
+    var ancho = slot * 0.72;
+
+    var inicio = 0;
+    limites.forEach(function (fin, zi) {
+      var x0 = 10 + inicio * slot;
+      var x1 = 10 + fin * slot;
+      zonasBradford.appendChild(el("rect", {
+        class: "zona-rect", x: x0.toFixed(1), y: "10", width: (x1 - x0).toFixed(1), height: "220",
+        fill: COLOR_ZONA[zi], "fill-opacity": "0.1"
+      }));
+      inicio = fin;
+    });
+
+    for (var r = 1; r <= N_REVISTAS; r++) {
+      var alto = (valores[r - 1] / 100) * 220;
+      var x = 10 + (r - 1) * slot + (slot - ancho) / 2;
+      var y = 230 - alto;
+      var zonaIdx = r <= limites[0] ? 0 : (r <= limites[1] ? 1 : 2);
+      barrasBradford.appendChild(el("rect", {
+        class: "barra", x: x.toFixed(1), y: y.toFixed(1), width: ancho.toFixed(1), height: alto.toFixed(1),
+        rx: 2, fill: COLOR_ZONA[zonaIdx], "fill-opacity": "0.8"
+      }));
+      if (r === 1 || r % 5 === 0) {
+        var t = el("text", { class: "lbl-eje", x: (x + ancho / 2).toFixed(1), y: "244" });
+        t.textContent = r;
+        etqBradford.appendChild(t);
+      }
+    }
+
+    var j1 = limites[0], j2 = limites[1] - limites[0], j3 = limites[2] - limites[1];
+    var k1 = j1 > 0 ? (j2 / j1).toFixed(1) : "–";
+    var k2 = j2 > 0 ? (j3 / j2).toFixed(1) : "–";
+    lecturaBradford.textContent = "Con p = " + p.toFixed(1) + ": núcleo de " + j1 + " revistas, zona 2 de " +
+      j2 + " revistas (×" + k1 + ") y zona 3 de " + j3 + " revistas (×" + k2 +
+      ") — cada zona reúne aproximadamente el mismo número de artículos, y el número de revistas crece por un factor similar de una zona a la siguiente.";
+  }
+  sliderBradford.addEventListener("input", dibujarBradford);
+  dibujarBradford();
+
+  // ---------- Cocitación y acoplamiento ----------
+  var PAPELES = ["P1", "P2", "P3", "P4", "P5"];
+  var CITANTES = {
+    Q1: ["P1", "P2"], Q2: ["P1", "P2", "P3"], Q3: ["P2", "P3"],
+    Q4: ["P3", "P4"], Q5: ["P4", "P5"], Q6: ["P1", "P4"]
+  };
+  var REFERENCIAS = {
+    P1: ["R1", "R2"], P2: ["R1", "R2", "R3"], P3: ["R3", "R4"],
+    P4: ["R4", "R5"], P5: ["R5", "R6"]
+  };
+
+  function interseccion(a, b) {
+    return a.filter(function (x) { return b.indexOf(x) !== -1; }).length;
+  }
+
+  function matrizCocitacion() {
+    var m = {};
+    var listas = Object.keys(CITANTES).map(function (q) { return CITANTES[q]; });
+    PAPELES.forEach(function (pi, i) {
+      PAPELES.forEach(function (pj, j) {
+        if (j <= i) return;
+        var c = listas.filter(function (lista) {
+          return lista.indexOf(pi) !== -1 && lista.indexOf(pj) !== -1;
+        }).length;
+        m[pi + "-" + pj] = c;
+      });
+    });
+    return m;
+  }
+
+  function matrizAcoplamiento() {
+    var m = {};
+    PAPELES.forEach(function (pi, i) {
+      PAPELES.forEach(function (pj, j) {
+        if (j <= i) return;
+        m[pi + "-" + pj] = interseccion(REFERENCIAS[pi], REFERENCIAS[pj]);
+      });
+    });
+    return m;
+  }
+
+  var MCOCI = matrizCocitacion();
+  var MACOP = matrizAcoplamiento();
+
+  var POS = {};
+  PAPELES.forEach(function (p, k) {
+    var ang = (-90 + 72 * k) * Math.PI / 180;
+    POS[p] = { x: 110 * Math.cos(ang), y: 110 * Math.sin(ang) };
+  });
+
+  var modoRed = "coci"; // "coci" | "acop"
+  var btnCoci = document.getElementById("btn-cocitacion");
+  var btnAcop = document.getElementById("btn-acoplamiento");
+  var sliderRed = document.getElementById("red-slider");
+  var valRed = document.getElementById("red-val");
+  var lecturaRed = document.getElementById("red-lectura");
+  var aristasG = document.getElementById("red-aristas");
+  var nodosG = document.getElementById("red-nodos");
+
+  function dibujarRed() {
+    var umbral = parseInt(sliderRed.value, 10);
+    valRed.textContent = umbral;
+    var matriz = modoRed === "coci" ? MCOCI : MACOP;
+    var color = modoRed === "coci" ? "#257de0" : "#ee7fac";
+    aristasG.innerHTML = "";
+    nodosG.innerHTML = "";
+    var visibles = [];
+
+    Object.keys(matriz).forEach(function (par) {
+      var c = matriz[par];
+      if (c < umbral) return;
+      var ids = par.split("-");
+      var a = POS[ids[0]], b = POS[ids[1]];
+      aristasG.appendChild(el("line", {
+        class: "arista", x1: a.x.toFixed(1), y1: a.y.toFixed(1), x2: b.x.toFixed(1), y2: b.y.toFixed(1),
+        stroke: color, "stroke-width": (1.4 + c * 2).toFixed(1), "stroke-opacity": "0.8"
+      }));
+      var mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
+      aristasG.appendChild(el("rect", { class: "arista-etq", x: (mx - 8).toFixed(1), y: (my - 8).toFixed(1), width: "16", height: "14", rx: "3" }));
+      var t = el("text", { class: "arista-etq-txt", x: mx.toFixed(1), y: (my + 3).toFixed(1) });
+      t.textContent = c;
+      aristasG.appendChild(t);
+      visibles.push(ids[0] + "–" + ids[1] + " (" + c + ")");
+    });
+
+    PAPELES.forEach(function (p) {
+      var pos = POS[p];
+      nodosG.appendChild(el("circle", {
+        class: "nodo-circ", cx: pos.x.toFixed(1), cy: pos.y.toFixed(1), r: "20",
+        fill: "#0d1f3c", stroke: color
+      }));
+      var t = el("text", { class: "nodo-lbl", x: pos.x.toFixed(1), y: pos.y.toFixed(1) });
+      t.textContent = p;
+      nodosG.appendChild(t);
+    });
+
+    var nombre = modoRed === "coci" ? "cocitación" : "acoplamiento";
+    lecturaRed.textContent = visibles.length
+      ? "Con umbral ≥ " + umbral + " (" + nombre + "): " + visibles.join(", ") + "."
+      : "Con umbral ≥ " + umbral + " no queda ningún vínculo de " + nombre + " visible.";
+  }
+
+  btnCoci.addEventListener("click", function () {
+    modoRed = "coci";
+    btnCoci.classList.add("activo-coci");
+    btnAcop.classList.remove("activo-acop");
+    dibujarRed();
+  });
+  btnAcop.addEventListener("click", function () {
+    modoRed = "acop";
+    btnAcop.classList.add("activo-acop");
+    btnCoci.classList.remove("activo-coci");
+    dibujarRed();
+  });
+  sliderRed.addEventListener("input", dibujarRed);
+  dibujarRed();
+})();
+</script>
+</body>
+</html>

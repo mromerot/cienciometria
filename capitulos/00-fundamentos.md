@@ -1,26 +1,43 @@
 ---
-title: "Capítulo 0. Fundamentos: infometría, cienciometría, bibliometría y altmetría"
-short_title: "0. Fundamentos"
+title: "Introducción"
+subtitle: "Fundamentos: infometría, cienciometría, bibliometría y altmetría"
+short_title: "Introducción"
 ---
 
 ## Cuatro campos que se solapan
 
-| Campo | Objeto de estudio | Preguntas típicas |
-|---|---|---|
-| **Infometría** | toda información registrada, no solo científica: patentes, documentos de política, web, redes sociales | ¿cómo se distribuye y fluye la información? |
-| **Bibliometría** | publicaciones y sus citas | ¿cuánto se publica, dónde, quién cita a quién? |
-| **Cienciometría** | la ciencia como sistema social y económico: actores, financiamiento, colaboración, impacto | ¿qué capacidades tiene un país?, ¿qué efecto tuvo un programa? |
-| **Altmetría** | la atención a la investigación fuera de la academia: medios, Wikipedia, documentos de política, redes sociales | ¿quién usa esta investigación y para qué? [@priem2010] |
+| Campo | Objeto de estudio | Preguntas típicas | Indicador de ejemplo |
+|---|---|---|---|
+| **Infometría** | toda información registrada, no solo científica: patentes, documentos de política, web, redes sociales | ¿cómo se distribuye y fluye la información? | [Estadísticas de PI de la OMPI](https://www.wipo.int/ipstats/en/) (patentes y marcas por país) |
+| **Bibliometría** | publicaciones y sus citas | ¿cuánto se publica, dónde, quién cita a quién? | [SCImago Journal Rank (SJR)](https://www.scimagojr.com/) |
+| **Cienciometría** | la ciencia como sistema social y económico: actores, financiamiento, colaboración, impacto | ¿qué capacidades tiene un país?, ¿qué efecto tuvo un programa? | [CWTS Leiden Ranking](https://www.leidenranking.com/) (desempeño científico por universidad y país) |
+| **Altmetría** | la atención a la investigación fuera de la academia: medios, Wikipedia, documentos de política, redes sociales | ¿quién usa esta investigación y para qué? [@priem2010] | [Altmetric Attention Score](https://www.altmetric.com/) |
 
 La infometría es el paraguas. La bibliometría aporta las **técnicas** (conteos, citas, redes), la cienciometría las **preguntas** de política científica y la altmetría extiende la mirada al **impacto social** [@bornmann2013]. El trabajo de los analistas 1 y 2 está en la intersección: usar las técnicas bibliométricas para responder preguntas cienciométricas sobre cómo la ciencia llega a la política.
 
-## Regularidades clásicas
+El diagrama es interactivo: haz clic en cualquier zona para ver su definición, o pon a prueba lo que acabas de leer con la actividad de clasificación.
 
-- **Ley de Lotka** [@lotka1926]: el número de autores con $n$ publicaciones es proporcional a $1/n^{\alpha}$, con $\alpha \approx 2$. La mayoría publica una vez; pocos publican mucho. Se prueba en los capítulos [2](02-indicadores.ipynb) y [9](09-bibliometrix-r.ipynb).
-- **Ley de Bradford** [@bradford1934]: la literatura de un tema se concentra en un **núcleo** pequeño de revistas y se dispersa en muchas otras. Sirve para decidir qué vigilar.
-- **Cocitación** [@small1973] y **acoplamiento bibliográfico** [@kessler1963]: dos maneras de medir la cercanía entre documentos a partir de las citas. La primera revela la base intelectual de un campo; la segunda, sus frentes de investigación activos ([cap. 3](03-redes.ipynb)).
+:::{iframe} https://mromerot.github.io/cienciometria/venn-campos.html
+:class: venn venn-620
+:title: Diagrama de Venn interactivo de infometría, bibliometría, cienciometría y altmetría
+:width: 100%
+:::
+
+## Regularidades bibliométricas clásicas
+
+La producción y las citas casi nunca se reparten de forma uniforme: la ley de Lotka [@lotka1926] lo muestra en la productividad de los autores, la ley de Bradford [@bradford1934] en la concentración de revistas, y la cocitación [@small1973] y el acoplamiento bibliográfico [@kessler1963] en la cercanía entre documentos. La figura es interactiva: cambia cada pestaña y ajusta el valor de la fórmula para ver cómo se reacomoda la gráfica.
+
+:::{iframe} https://mromerot.github.io/cienciometria/leyes-clasicas.html
+:class: leyes leyes-580
+:title: Tres regularidades clásicas de la bibliometría, interactivas
+:width: 100%
+:::
+
+Lotka y Bradford se comprueban con datos reales en los capítulos [2](02-indicadores.ipynb) y [9](09-bibliometrix-r.ipynb); cocitación y acoplamiento alimentan las redes del [capítulo 3](03-redes.ipynb).
 
 ## Indicadores de impacto: qué miden y qué no
+
+Ningún indicador por sí solo capta el impacto de una publicación: cada uno resume un aspecto distinto (volumen, consistencia, comparabilidad con el campo) y arrastra un sesgo propio si se usa fuera de su contexto. La tabla resume los más comunes, cómo se calculan y el cuidado principal al interpretarlos.
 
 | Indicador | Cálculo | Cuidado |
 |---|---|---|
@@ -33,6 +50,8 @@ La infometría es el paraguas. La bibliometría aporta las **técnicas** (conteo
 La revisión de @waltman2016 es la referencia para elegir indicadores. El Manifiesto de Leiden [@hicks2015] resume los principios de uso: proteger el juicio experto, medir según la misión, normalizar, ser transparente y revisar los indicadores con regularidad.
 
 ## Fuentes de datos
+
+Ninguna fuente cubre todo: cada una compensa su cobertura con el acceso (abierto o con licencia), el costo y los límites de redistribución. La tabla compara las que aparecen en el libro y cómo se usa cada una aquí.
 
 | Fuente | Acceso | Fortalezas | Límites | En este libro |
 |---|---|---|---|---|
@@ -56,7 +75,7 @@ Google Scholar sirve para **comprobar cobertura** (¿falta literatura gris impor
 
 ## Del producto científico al cambio de política
 
-El modelo que organiza los capítulos 5 a 7 es una cadena de resultados:
+Que la ciencia influya en una política no es automático ni directo: entre publicar y cambiar una decisión hay varios pasos, y cada uno deja una traza distinta que se puede rastrear con un método propio. El modelo que organiza los capítulos 5 a 7 es esta cadena de resultados:
 
 ```{mermaid}
 flowchart LR

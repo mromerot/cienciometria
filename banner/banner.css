@@ -15,3 +15,17 @@
 .flujo-390 .relative { aspect-ratio: 920 / 390; }
 .flujo-410 .relative { aspect-ratio: 920 / 410; }
 .flujo-565 .relative { aspect-ratio: 920 / 565; }
+
+/* Diagrama de Venn interactivo (iframe con diagramas/venn-campos.html) */
+.venn { margin: 0.5rem 0 1.5rem 0 !important; line-height: 0; }
+.venn .relative { padding-bottom: 0 !important; width: 100% !important; height: auto !important; }
+.venn iframe { border-radius: 12px; border: 0; }
+.venn figcaption { display: none; }
+.venn-620 .relative { aspect-ratio: 920 / 620; }
+
+/* Leyes clásicas interactivas (iframe con diagramas/leyes-clasicas.html) */
+.leyes { margin: 0.5rem 0 1.5rem 0 !important; line-height: 0; }
+.leyes .relative { padding-bottom: 0 !important; width: 100% !important; height: auto !important; }
+.leyes iframe { border-radius: 12px; border: 0; }
+.leyes figcaption { display: none; }
+.leyes-580 .relative { aspect-ratio: 920 / 580; }

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuatro campos que se solapan</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e8eefb;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 10px 14px;
+  }
+  * { box-sizing: border-box; }
+  .marco { max-width: 1000px; margin: 0 auto; }
+  h2 { font-size: 15px; margin: 2px 0 8px; font-weight: 650; color: #e8eefb; }
+  .fila { display: grid; grid-template-columns: 1fr; gap: 10px; align-items: start; }
+  @media (min-width: 640px) {
+    .fila { grid-template-columns: 1.15fr 1fr; }
+  }
+  .svgcol svg { display: block; width: 100%; height: auto; }
+  .outer { fill: none; stroke: #8fa2c6; stroke-width: 1.5; stroke-dasharray: 7 6; }
+  .outer-lbl { fill: #8fa2c6; font-size: 15px; font-weight: 700; text-anchor: middle; }
+  .outer-sub { fill: #7a8cad; font-size: 10px; text-anchor: middle; }
+  .campo { fill-opacity: .16; stroke-width: 2; }
+  .cA { fill: #257de0; stroke: #257de0; }
+  .cB { fill: #00b894; stroke: #00b894; }
+  .cC { fill: #ee7fac; stroke: #ee7fac; }
+  .campo-lbl { font-size: 15px; font-weight: 700; }
+  .lblA { fill: #5a9bf2; text-anchor: middle; }
+  .lblB { fill: #2fe0ad; text-anchor: start; }
+  .lblC { fill: #f6a0c6; text-anchor: end; }
+  .hotspot { cursor: pointer; }
+  .hotspot circle.aro { fill: rgba(232,238,251,.05); stroke: #e8eefb; stroke-opacity: .35; stroke-width: 1.3; stroke-dasharray: 3 3; }
+  .hotspot text.ico { fill: #e8eefb; fill-opacity: .55; font-size: 13px; font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+  .hotspot:hover circle.aro, .hotspot:focus circle.aro { stroke-opacity: .9; fill: rgba(232,238,251,.14); }
+  .hotspot:focus { outline: none; }
+  .hotspot.visto circle.aro { stroke-opacity: .75; stroke-dasharray: none; }
+  .hotspot.visto text.ico { fill-opacity: .9; }
+  .hotspot.correcta circle.aro { stroke: #2fe0ad; stroke-opacity: 1; fill: rgba(47,224,173,.22); stroke-dasharray: none; }
+  .hotspot.incorrecta circle.aro { stroke: #f47230; stroke-opacity: 1; fill: rgba(244,114,48,.22); stroke-dasharray: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hotspot circle.aro, .hotspot text.ico { transition: all .15s ease; }
+  }
+
+  .panelcol { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+  .modos { display: flex; gap: 6px; flex-wrap: wrap; }
+  button.modo {
+    background: rgba(232,238,251,.06); color: #b8c6e3; border: 1px solid rgba(232,238,251,.22);
+    border-radius: 8px; padding: 5px 10px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  button.modo.activo { background: #257de0; color: #fff; border-color: #257de0; }
+  .panel {
+    background: rgba(232,238,251,.05); border: 1px solid rgba(232,238,251,.14); border-radius: 10px;
+    padding: 10px 12px; font-size: 12.5px; line-height: 1.5; color: #d7e0f3; min-height: 86px;
+  }
+  .panel .vacio { color: #8fa2c6; margin: 0; }
+  .panel .campos { margin: 0 0 4px; font-weight: 700; color: #e8eefb; font-size: 13px; }
+  .panel .ejemplo { margin: 6px 0 0; color: #9fb0d4; font-style: italic; }
+  .progreso { font-size: 11px; color: #7a8cad; margin: 0; }
+  .zona-quiz { display: flex; flex-direction: column; gap: 6px; }
+  .pregunta { margin: 0; font-size: 13px; color: #e8eefb; }
+  .feedback { margin: 0; font-size: 12.5px; line-height: 1.5; min-height: 1.2em; color: #d7e0f3; }
+  .botones-quiz { display: flex; gap: 8px; flex-wrap: wrap; }
+  .botones-quiz button {
+    background: #257de0; color: #fff; border: 0; border-radius: 8px; padding: 6px 12px;
+    font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  .puntaje { font-size: 11.5px; color: #8fa2c6; }
+
+  details.texto-alterno { margin-top: 10px; font-size: 12px; color: #b8c6e3; }
+  details.texto-alterno summary { cursor: pointer; color: #9fb0d4; }
+  details.texto-alterno ul { margin: 6px 0 0; padding-left: 18px; }
+  details.texto-alterno li { margin-bottom: 6px; line-height: 1.4; }
+  details.texto-alterno b { color: #e8eefb; }
+</style>
+</head>
+<body>
+<div class="marco">
+  <h2>Cuatro campos que se solapan</h2>
+  <div class="fila">
+    <div class="svgcol">
+      <svg id="venn" viewBox="-330 -330 660 660" role="img" aria-labelledby="t d" preserveAspectRatio="xMidYMid meet">
+        <title id="t">Diagrama de Venn: infometría, bibliometría, cienciometría y altmetría</title>
+        <desc id="d">La infometría es el campo más amplio. Dentro de ella, la bibliometría, la cienciometría y la altmetría se superponen. Cada zona se puede explorar con el teclado o el mouse.</desc>
+        <circle class="outer" cx="0" cy="0" r="280"></circle>
+        <text class="outer-lbl" x="0" y="246">Infometría</text>
+        <text class="outer-sub" x="0" y="263">patentes · políticas · redes · web</text>
+        <circle class="campo cA" cx="0" cy="-75" r="150"></circle>
+        <circle class="campo cB" cx="65" cy="37.5" r="150"></circle>
+        <circle class="campo cC" cx="-65" cy="37.5" r="150"></circle>
+        <text class="campo-lbl lblA" x="0" y="-258">Bibliometría</text>
+        <text class="campo-lbl lblB" x="214" y="131">Cienciometría</text>
+        <text class="campo-lbl lblC" x="-214" y="131">Altmetría</text>
+        <g id="hotspots"></g>
+      </svg>
+    </div>
+    <div class="panelcol">
+      <div class="modos" role="group" aria-label="Modo de la actividad">
+        <button type="button" id="btn-explorar" class="modo activo">Explorar</button>
+        <button type="button" id="btn-quiz" class="modo">Pon a prueba lo que sabes</button>
+      </div>
+      <div id="panel" class="panel">
+        <p class="vacio">Haz clic (o Enter con el teclado) en cualquier zona del diagrama para ver qué significa.</p>
+      </div>
+      <p id="progreso" class="progreso">Explorado 0/8 zonas</p>
+      <div id="zona-quiz" class="zona-quiz" hidden>
+        <p id="pregunta" class="pregunta"></p>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <div class="botones-quiz">
+          <button type="button" id="siguiente" hidden>Siguiente ejemplo →</button>
+          <button type="button" id="reiniciar" hidden>Reiniciar actividad</button>
+        </div>
+        <p id="puntaje" class="puntaje"></p>
+      </div>
+    </div>
+  </div>
+  <details class="texto-alterno">
+    <summary>Ver las ocho definiciones en texto</summary>
+    <ul id="lista-texto"></ul>
+  </details>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var CIRCULOS = {
+    A: { cx: 0,   cy: -75,  r: 150 },
+    B: { cx: 65,  cy: 37.5, r: 150 },
+    C: { cx: -65, cy: 37.5, r: 150 }
+  };
+  var OUTER_R = 280;
+
+  var REGIONES = {
+    A:   { dentro: ["A"],           fuera: ["B", "C"] },
+    B:   { dentro: ["B"],           fuera: ["A", "C"] },
+    C:   { dentro: ["C"],           fuera: ["A", "B"] },
+    AB:  { dentro: ["A", "B"],      fuera: ["C"] },
+    AC:  { dentro: ["A", "C"],      fuera: ["B"] },
+    BC:  { dentro: ["B", "C"],      fuera: ["A"] },
+    ABC: { dentro: ["A", "B", "C"], fuera: [] },
+    INF: { dentro: [],              fuera: ["A", "B", "C"], outer: true }
+  };
+
+  var INFO = {
+    A: {
+      campos: "Bibliometría",
+      definicion: "Publicaciones y sus citas: cuánto se publica, dónde y quién cita a quién.",
+      ejemplo: "Cuántos artículos sobre seguridad alimentaria publicó Colombia en 2023 y cuántas veces se citó cada uno."
+    },
+    B: {
+      campos: "Cienciometría",
+      definicion: "La ciencia como sistema social y económico: actores, financiamiento, colaboración e impacto.",
+      ejemplo: "Qué efecto tuvo un fondo de innovación agrícola sobre la producción científica de un país."
+    },
+    C: {
+      campos: "Altmetría",
+      definicion: "La atención a la investigación fuera de la academia: medios, Wikipedia, redes sociales.",
+      ejemplo: "Cuántas veces se mencionó en Wikipedia un estudio sobre resiliencia de cultivos."
+    },
+    AB: {
+      campos: "Bibliometría ∩ Cienciometría",
+      definicion: "Técnicas de conteo y de citas usadas para responder preguntas de política científica.",
+      ejemplo: "Seguir, año por año, el índice h de los investigadores de un instituto nacional de agricultura."
+    },
+    AC: {
+      campos: "Bibliometría ∩ Altmetría",
+      definicion: "Métricas de citas comparadas con métricas de atención fuera de la academia.",
+      ejemplo: "Contrastar las citas académicas y los tuits que recibió el mismo artículo sobre nutrición infantil."
+    },
+    BC: {
+      campos: "Cienciometría ∩ Altmetría",
+      definicion: "El impacto social de la ciencia, mirado como objeto de política.",
+      ejemplo: "Si la cobertura en medios de un programa de innovación se refleja en su presupuesto futuro."
+    },
+    ABC: {
+      campos: "Bibliometría ∩ Cienciometría ∩ Altmetría",
+      definicion: "Producción, impacto social y preguntas de política en un mismo caso.",
+      ejemplo: "Un artículo muy citado, viral en Wikipedia y referenciado en un informe SOFA de la FAO."
+    },
+    INF: {
+      campos: "Infometría (fuera de las otras tres)",
+      definicion: "Información registrada que no es estrictamente científica: patentes, documentos de política, web, redes.",
+      ejemplo: "Cuántas patentes agrícolas cita un documento de política pública."
+    }
+  };
+
+  var PREGUNTAS = [
+    { clave: "A",   texto: "Un informe cuenta cuántos artículos sobre seguridad alimentaria publicó cada país y cuántas veces se citó cada uno." },
+    { clave: "B",   texto: "Un estudio evalúa si un fondo de investigación agrícola cambió la producción científica de un país." },
+    { clave: "C",   texto: "Un analista mide cuántas veces se compartió en redes sociales un estudio sobre nutrición infantil." },
+    { clave: "AB",  texto: "Alguien usa el índice h y el conteo de citas para seguir, año por año, la trayectoria de un instituto público." },
+    { clave: "BC",  texto: "Se compara la cobertura en medios de un programa de innovación con el presupuesto que recibió después." },
+    { clave: "AC",  texto: "Se contrastan las citas académicas y los tuits que recibió el mismo artículo sobre resiliencia de cultivos." },
+    { clave: "ABC", texto: "Un mismo artículo es muy citado, viral en Wikipedia y aparece referenciado en un informe SOFA de la FAO." },
+    { clave: "INF", texto: "Un análisis cuenta cuántas patentes agrícolas cita un documento de política pública." }
+  ];
+
+  function dist(x, y, cx, cy) { return Math.hypot(x - cx, y - cy); }
+
+  function margen(clave, x, y) {
+    var reg = REGIONES[clave];
+    var m = Infinity;
+    reg.dentro.forEach(function (n) {
+      var c = CIRCULOS[n];
+      m = Math.min(m, c.r - dist(x, y, c.cx, c.cy));
+    });
+    reg.fuera.forEach(function (n) {
+      var c = CIRCULOS[n];
+      m = Math.min(m, dist(x, y, c.cx, c.cy) - c.r);
+    });
+    if (reg.outer) m = Math.min(m, OUTER_R - dist(x, y, 0, 0));
+    return m;
+  }
+
+  function calcularHotspots() {
+    var mejor = {};
+    Object.keys(REGIONES).forEach(function (clave) {
+      mejor[clave] = { x: 0, y: 0, m: -Infinity };
+    });
+    for (var x = -290; x <= 290; x += 4) {
+      for (var y = -290; y <= 290; y += 4) {
+        Object.keys(REGIONES).forEach(function (clave) {
+          var m = margen(clave, x, y);
+          if (m > mejor[clave].m) mejor[clave] = { x: x, y: y, m: m };
+        });
+      }
+    }
+    return mejor;
+  }
+
+  var hotspotsG = document.getElementById("hotspots");
+  var puntos = calcularHotspots();
+  var elementos = {};
+
+  Object.keys(puntos).forEach(function (clave) {
+    var p = puntos[clave];
+    if (p.m <= 0) return;
+    var radio = Math.max(9, Math.min(38, p.m * 0.82));
+    var g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+    g.setAttribute("class", "hotspot");
+    g.setAttribute("tabindex", "0");
+    g.setAttribute("role", "button");
+    g.setAttribute("aria-label", INFO[clave].campos);
+    g.setAttribute("data-clave", clave);
+
+    var aro = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    aro.setAttribute("class", "aro");
+    aro.setAttribute("cx", p.x);
+    aro.setAttribute("cy", p.y);
+    aro.setAttribute("r", radio.toFixed(1));
+    g.appendChild(aro);
+
+    var ico = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    ico.setAttribute("class", "ico");
+    ico.setAttribute("x", p.x);
+    ico.setAttribute("y", p.y);
+    ico.textContent = "+";
+    g.appendChild(ico);
+
+    g.addEventListener("click", function () { activar(clave, g, ico); });
+    g.addEventListener("keydown", function (ev) {
+      if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activar(clave, g, ico); }
+    });
+
+    hotspotsG.appendChild(g);
+    elementos[clave] = { g: g, ico: ico };
+  });
+
+  var listaTexto = document.getElementById("lista-texto");
+  Object.keys(INFO).forEach(function (clave) {
+    var li = document.createElement("li");
+    li.innerHTML = "<b>" + INFO[clave].campos + ".</b> " + INFO[clave].definicion +
+      " <i>Ejemplo: " + INFO[clave].ejemplo + "</i>";
+    listaTexto.appendChild(li);
+  });
+
+  var modo = "explorar";
+  var visitadas = {};
+  var btnExplorar = document.getElementById("btn-explorar");
+  var btnQuiz = document.getElementById("btn-quiz");
+  var panel = document.getElementById("panel");
+  var progreso = document.getElementById("progreso");
+  var zonaQuiz = document.getElementById("zona-quiz");
+  var pregunta = document.getElementById("pregunta");
+  var feedback = document.getElementById("feedback");
+  var siguienteBtn = document.getElementById("siguiente");
+  var reiniciarBtn = document.getElementById("reiniciar");
+  var puntajeEl = document.getElementById("puntaje");
+
+  var quiz = { orden: [], i: 0, score: 0, respondida: false };
+
+  function pintarPanel(clave) {
+    var info = INFO[clave];
+    panel.innerHTML = "<p class=\"campos\">" + info.campos + "</p><p>" + info.definicion +
+      "</p><p class=\"ejemplo\">Ejemplo: " + info.ejemplo + "</p>";
+  }
+
+  function limpiarEstadosVisuales() {
+    Object.keys(elementos).forEach(function (clave) {
+      elementos[clave].g.classList.remove("correcta", "incorrecta");
+    });
+  }
+
+  function activar(clave, g, ico) {
+    if (modo === "explorar") {
+      pintarPanel(clave);
+      if (!visitadas[clave]) {
+        visitadas[clave] = true;
+        g.classList.add("visto");
+        ico.textContent = "✓";
+      }
+      var n = Object.keys(visitadas).length;
+      progreso.textContent = "Explorado " + n + "/8 zonas";
+    } else {
+      if (quiz.respondida) return;
+      quiz.respondida = true;
+      var actual = PREGUNTAS[quiz.orden[quiz.i]];
+      var ok = clave === actual.clave;
+      if (ok) quiz.score++;
+      g.classList.add(ok ? "correcta" : "incorrecta");
+      if (!ok && elementos[actual.clave]) elementos[actual.clave].g.classList.add("correcta");
+      var info = INFO[actual.clave];
+      feedback.textContent = (ok ? "✓ Correcto. " : "✗ No. ") + info.campos + ": " + info.definicion;
+      siguienteBtn.hidden = false;
+    }
+  }
+
+  function iniciarQuiz() {
+    quiz.orden = PREGUNTAS.map(function (_, i) { return i; });
+    for (var i = quiz.orden.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = quiz.orden[i]; quiz.orden[i] = quiz.orden[j]; quiz.orden[j] = t;
+    }
+    quiz.i = 0;
+    quiz.score = 0;
+    mostrarPregunta();
+  }
+
+  function mostrarPregunta() {
+    limpiarEstadosVisuales();
+    quiz.respondida = false;
+    feedback.textContent = "";
+    siguienteBtn.hidden = true;
+    reiniciarBtn.hidden = true;
+    puntajeEl.textContent = "";
+    if (quiz.i >= PREGUNTAS.length) {
+      pregunta.textContent = "Resultado: " + quiz.score + "/" + PREGUNTAS.length + " correctas.";
+      reiniciarBtn.hidden = false;
+      return;
+    }
+    var actual = PREGUNTAS[quiz.orden[quiz.i]];
+    pregunta.textContent = "Ejemplo " + (quiz.i + 1) + "/" + PREGUNTAS.length + ": " + actual.texto;
+    puntajeEl.textContent = "Puntaje: " + quiz.score + "/" + quiz.i;
+  }
+
+  siguienteBtn.addEventListener("click", function () {
+    quiz.i++;
+    mostrarPregunta();
+  });
+  reiniciarBtn.addEventListener("click", iniciarQuiz);
+
+  btnExplorar.addEventListener("click", function () {
+    if (modo === "explorar") return;
+    modo = "explorar";
+    btnExplorar.classList.add("activo");
+    btnQuiz.classList.remove("activo");
+    zonaQuiz.hidden = true;
+    limpiarEstadosVisuales();
+    panel.innerHTML = "<p class=\"vacio\">Haz clic (o Enter con el teclado) en cualquier zona del diagrama para ver qué significa.</p>";
+  });
+
+  btnQuiz.addEventListener("click", function () {
+    if (modo === "quiz") return;
+    modo = "quiz";
+    btnQuiz.classList.add("activo");
+    btnExplorar.classList.remove("activo");
+    zonaQuiz.hidden = false;
+    panel.innerHTML = "<p class=\"vacio\">Lee el ejemplo de abajo y haz clic en la zona del diagrama donde lo ubicarías.</p>";
+    iniciarQuiz();
+  });
+})();
+</script>
+</body>
+</html>
