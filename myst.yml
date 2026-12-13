@@ -17,6 +17,8 @@ project:
     - banner/red-citas.html
     - diagramas/venn-campos.html
     - diagramas/leyes-clasicas.html
+    - diagramas/mapa-dependencias.html
+    - diagramas/entrenador-01-pipeline.html
     - flujos/flujo-01-pipeline.html
     - flujos/flujo-04-nlp-temas.html
     - flujos/flujo-05-ciencia-politica.html

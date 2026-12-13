@@ -29,3 +29,38 @@
 .leyes iframe { border-radius: 12px; border: 0; }
 .leyes figcaption { display: none; }
 .leyes-580 .relative { aspect-ratio: 920 / 580; }
+
+/* Círculo gris titilante junto a un título de dropdown (como el indicador de "en vivo" de curso-de-r) */
+.glosario-titilante .myst-dropdown-header-title::after {
+  content: "";
+  display: inline-block;
+  width: 0.6em;
+  height: 0.6em;
+  margin-left: 0.5em;
+  vertical-align: middle;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0;
+  animation: glosario-titila 0.75s linear infinite;
+}
+@keyframes glosario-titila {
+  0% { transform: scale(0); }
+  50% { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glosario-titilante .myst-dropdown-header-title::after { animation: none; opacity: .6; }
+}
+
+/* Mapa de dependencias interactivo (iframe con diagramas/mapa-dependencias.html) */
+.mapa { margin: 0.5rem 0 1.5rem 0 !important; line-height: 0; }
+.mapa .relative { padding-bottom: 0 !important; width: 100% !important; height: auto !important; }
+.mapa iframe { border-radius: 12px; border: 0; }
+.mapa figcaption { display: none; }
+.mapa-480 .relative { aspect-ratio: 920 / 480; }
+
+/* Entrenador socrático interactivo (iframe con diagramas/entrenador-*.html) */
+.entrenador { margin: 0.5rem 0 1.5rem 0 !important; line-height: 0; }
+.entrenador .relative { padding-bottom: 0 !important; width: 100% !important; height: auto !important; }
+.entrenador iframe { border-radius: 12px; border: 0; }
+.entrenador figcaption { display: none; }
+.entrenador-640 .relative { aspect-ratio: 920 / 640; }

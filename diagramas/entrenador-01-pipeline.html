@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrenador socrático: pipeline de datos</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e8eefb;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 12px 16px;
+  }
+  * { box-sizing: border-box; }
+  .marco { max-width: 760px; margin: 0 auto; }
+  h2 { font-size: 15px; margin: 2px 0 4px; font-weight: 650; }
+  .credito { font-size: 11px; color: #7a8cad; margin: 0 0 10px; }
+  .credito a { color: #9fb0d4; }
+
+  .progreso { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .barra { flex: 1; height: 5px; border-radius: 3px; background: rgba(232,238,251,.12); overflow: hidden; }
+  .barra > div { height: 100%; background: #257de0; border-radius: 3px; }
+  @media (prefers-reduced-motion: no-preference) { .barra > div { transition: width .25s ease; } }
+  .progreso span { font-size: 11px; color: #8fa2c6; white-space: nowrap; }
+
+  .movimiento {
+    display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: #5a9bf2; border: 1px solid rgba(90,155,242,.4); border-radius: 5px; padding: 2px 7px; margin-bottom: 8px;
+  }
+  .afirmacion {
+    background: rgba(232,238,251,.05); border: 1px solid rgba(232,238,251,.14); border-radius: 8px;
+    padding: 9px 11px; font-size: 13px; font-style: italic; color: #d7e0f3; margin: 0 0 10px;
+  }
+  .pregunta { font-size: 13.5px; margin: 0 0 10px; }
+
+  .opciones { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  button.opcion {
+    text-align: left; background: rgba(232,238,251,.05); color: #e8eefb; border: 1px solid rgba(232,238,251,.2);
+    border-radius: 8px; padding: 8px 10px; font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  button.opcion.elegida { border-color: #257de0; background: rgba(37,125,224,.18); }
+
+  textarea {
+    width: 100%; min-height: 60px; background: rgba(232,238,251,.05); color: #e8eefb;
+    border: 1px solid rgba(232,238,251,.22); border-radius: 8px; padding: 8px 10px; font-size: 12.5px;
+    font-family: inherit; resize: vertical; margin-bottom: 6px;
+  }
+  textarea::placeholder { color: #5c6e92; }
+  label.etiqueta { font-size: 11.5px; color: #9fb0d4; display: block; margin: 8px 0 4px; }
+
+  .aviso {
+    font-size: 12px; color: #f2a600; background: rgba(242,166,0,.1); border: 1px solid rgba(242,166,0,.35);
+    border-radius: 7px; padding: 6px 9px; margin: 4px 0 10px; display: none;
+  }
+  .aviso.visible { display: block; }
+
+  .escalera { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+  button.paso {
+    background: rgba(232,238,251,.06); color: #b8c6e3; border: 1px solid rgba(232,238,251,.22);
+    border-radius: 7px; padding: 5px 11px; font-size: 12px; cursor: pointer; font-family: inherit;
+  }
+  button.paso:disabled { opacity: .35; cursor: not-allowed; }
+
+  .revelado {
+    border-radius: 8px; padding: 9px 11px; font-size: 12.5px; line-height: 1.55; margin-top: 6px;
+    border: 1px solid rgba(232,238,251,.14); background: rgba(232,238,251,.04); display: none;
+  }
+  .revelado.visible { display: block; }
+  .revelado.pista { border-color: rgba(242,166,0,.4); }
+  .revelado.ejemplo { border-color: rgba(0,184,148,.4); }
+  .revelado.retro { border-color: rgba(37,125,224,.4); color: #e8eefb; }
+  .revelado b { color: #e8eefb; }
+
+  .confianza { display: flex; gap: 6px; margin: 4px 0 10px; }
+  button.nivel {
+    width: 34px; height: 30px; border-radius: 6px; border: 1px solid rgba(232,238,251,.22);
+    background: rgba(232,238,251,.05); color: #e8eefb; font-size: 13px; cursor: pointer; font-family: inherit;
+  }
+  button.nivel.elegido { background: #257de0; border-color: #257de0; }
+
+  .nav { display: flex; justify-content: space-between; margin-top: 16px; gap: 8px; }
+  button.nav-btn {
+    background: #257de0; color: #fff; border: 0; border-radius: 8px; padding: 7px 14px;
+    font-size: 12.5px; cursor: pointer; font-family: inherit;
+  }
+  button.nav-btn:disabled { opacity: .3; cursor: not-allowed; }
+  button.nav-btn.secundario { background: rgba(232,238,251,.08); color: #b8c6e3; }
+
+  .incomodidad {
+    font-size: 11px; color: #7a8cad; margin-top: 14px; text-align: center; font-style: italic;
+  }
+
+  details.prompt-detalle { margin-top: 14px; font-size: 11.5px; color: #9fb0d4; }
+  details.prompt-detalle pre {
+    white-space: pre-wrap; background: rgba(0,0,0,.25); border-radius: 8px; padding: 10px; color: #cfd9f0;
+    font-size: 11px; line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="marco">
+  <h2>Entrenador socrático: pon a prueba lo que crees del capítulo</h2>
+  <p class="credito">Basado en el método de <a href="https://mromerot.github.io/educacion/entrenador-socratico/" target="_blank" rel="noopener">«Entrenador socrático»</a>. Sin servidor ni IA: nada de lo que escribas sale de este navegador.</p>
+
+  <div class="progreso">
+    <div class="barra"><div id="barra-rellena" style="width:0%"></div></div>
+    <span id="progreso-texto">Ronda 1/6</span>
+  </div>
+
+  <div id="ronda"></div>
+
+  <div class="nav">
+    <button type="button" class="nav-btn secundario" id="btn-prev">← Anterior</button>
+    <button type="button" class="nav-btn" id="btn-next">Siguiente →</button>
+  </div>
+
+  <p class="incomodidad">Si esto se siente lento o incómodo, es información: así es como se fija el aprendizaje (Bjork y Bjork, 2011).</p>
+
+  <details class="prompt-detalle">
+    <summary>Ver el prompt completo (para pegarlo en cualquier asistente de IA)</summary>
+    <pre>Actúa como un entrenador socrático. Mi objetivo es aprender y pensar mejor, no obtener respuestas rápidas.
+1. No me des la respuesta ni la solución en tus primeros turnos. Respóndeme con una o dos preguntas a la vez.
+2. Cuando afirme algo, pídeme evidencia. Cuando elija un camino, pídeme que defienda el contrario.
+   Cuando me apresure, pregúntame por los supuestos y por qué pasaría si estoy equivocado.
+3. No me des la razón para complacerme. Si mi argumento es débil, dímelo con respeto y explica por qué.
+4. Si me atasco dos veces seguidas, dame una pista, no la respuesta. Si sigo atascado, dame un ejemplo parecido resuelto.
+5. Cuando haya intentado en serio, explícame lo que falte y corrige mis errores con claridad.
+6. Al final, pídeme que reformule mi idea con mis palabras y que diga cuánta confianza le tengo, de 1 a 5.
+Tema o decisión: el pipeline de datos del capítulo 1</pre>
+  </details>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var RONDAS = [
+    {
+      movimiento: "Evidencia",
+      afirmacion: "«El filtro de texto de la consulta (title_and_abstract.search con los términos de CONSULTA) basta para asegurar que todos los artículos recuperados tratan realmente de seguridad alimentaria o innovación agrícola.»",
+      pregunta: "¿Qué te hace pensar que esa afirmación es cierta o falsa? ¿Cómo lo comprobarías con lo que ya calcula el capítulo?",
+      opciones: [
+        { id: "cierta", label: "Es cierta: el filtro de texto es suficiente" },
+        { id: "falsa", label: "Es falsa: hace falta revisión adicional" }
+      ],
+      pista: "Revisa la tabla de calidad del capítulo: ¿qué controla exactamente verificar()? ¿Controla el tema de cada artículo o solo la forma de los datos?",
+      ejemplo: "Ejemplo resuelto: un artículo sobre «food security» en el sentido de ciberseguridad de sistemas de pago agrícola pasaría el filtro de texto sin tratarse del tema del capítulo. El único control que corre el capítulo es sobre la FORMA de los datos (duplicados, años, países), nunca sobre si el contenido de cada artículo es realmente relevante.",
+      retro: "El filtro de texto puede traer falsos positivos y nada en el pipeline los detecta automáticamente — es una limitación real, del mismo tipo que el sesgo de idioma que el propio capítulo ya declara. Comprobarlo exigiría leer una muestra de resúmenes a mano, no solo correr verificar()."
+    },
+    {
+      movimiento: "Supuestos",
+      afirmacion: "«La comprobación verificar(obras.anio.between(*ANIOS).all(), ...) protege al pipeline de un error en los datos.»",
+      pregunta: "¿Qué tiene que ser cierto para que esa comprobación realmente sirva de algo? ¿Qué está dando por hecho?",
+      opciones: [
+        { id: "api", label: "Da por hecho que OpenAlex nunca entrega años fuera de rango" },
+        { id: "filtro", label: "Da por hecho que el filtro publication_year:{ANIOS[0]}-{ANIOS[1]} se escribió sin errores" }
+      ],
+      pista: "Si el filtro de la consulta ya pide ese rango de años, ¿contra qué error te protege entonces verificar()? Piensa en quién podría cometer el error: ¿la API o quien escribe el código?",
+      ejemplo: "Ejemplo resuelto: si alguien modifica el capítulo y escribe por error publication_year:2015-2004, la consulta devuelve resultados extraños y verificar() lo detiene de inmediato con un mensaje claro, en vez de que el error se note muchas celdas después en un gráfico raro.",
+      retro: "El supuesto correcto es el segundo. verificar() no protege contra que OpenAlex «mienta» sobre los años (eso sería confiar ciegamente en un tercero); protege contra que el propio código del pipeline tenga un error. Es una red de seguridad para lo que tú controlas, no para la fuente externa."
+    },
+    {
+      movimiento: "Contrario",
+      afirmacion: "«Descargar y cachear los datos país por país (un archivo corpus_{iso}.jsonl.gz por país) es mejor que hacer una sola descarga con los seis países juntos.»",
+      pregunta: "Elige una postura y escribe tu razón. Después te voy a pedir que defiendas la postura contraria a la que elegiste.",
+      opciones: [
+        { id: "favor", label: "A favor: separar por país es mejor" },
+        { id: "contra", label: "En contra: una sola descarga sería mejor" }
+      ],
+      contrario: true,
+      pista: "Piensa en la celda que dice «Una obra con coautores de Colombia y Brasil aparece en las dos consultas». ¿Eso juega a favor o en contra de separar por país?",
+      ejemplo: "Ejemplo resuelto: separar por país simplifica la caché (si falla, vuelves a pedir solo ese país) y es fácil de depurar, pero duplica cualquier obra con coautoría entre países del estudio — por eso el capítulo necesita un paso explícito de deduplicación (obras_json.setdefault) que no haría falta con una sola consulta global.",
+      retro: "No hay una respuesta única «mejor»: separar por país facilita la caché incremental y la recuperación ante fallos, pero genera duplicados que hay que resolver después; una sola consulta evita duplicados pero complica volver a intentar si falla a la mitad. El capítulo eligió la primera opción y por eso incluye deduplicación explícita."
+    },
+    {
+      movimiento: "Consecuencias",
+      afirmacion: "«Si cambiamos ANIOS = (2015, 2024) por ANIOS = (2015, 2026) sin tocar nada más del capítulo, todo seguiría funcionando igual de bien.»",
+      pregunta: "Si esa afirmación fuera falsa, ¿qué es lo primero que se vería raro? ¿Qué harías distinto para evitarlo?",
+      opciones: [
+        { id: "nada", label: "Nada cambia: el código ya está parametrizado" },
+        { id: "datos", label: "El código no se rompe, pero los datos de 2025-2026 saldrían incompletos" }
+      ],
+      pista: "El código no va a lanzar ningún error — PAISES, CONSULTA y ANIOS se usan como parámetros en todas partes. La pregunta no es si el código corre, sino qué tan buenos son los números que salen.",
+      ejemplo: "Ejemplo resuelto: en el capítulo 2, la tasa de crecimiento anual compuesta compara el primer trienio contra el último; si el último trienio incluyera 2025-2026 con pocos artículos aún indexados en OpenAlex (hay meses de desfase entre publicar e indexar), la tasa de crecimiento se vería negativa sin que la producción haya caído realmente.",
+      retro: "El código no se rompe (verificar() seguiría pasando), pero los resultados cambiarían de forma engañosa: los años más recientes de cualquier base bibliográfica están siempre incompletos por el desfase de indexación. Es una consecuencia que el pipeline no puede detectar solo — por eso el capítulo fija el rango hasta 2024."
+    }
+  ];
+
+  var sintesis = {
+    movimiento: "Síntesis",
+    pregunta: "Con todo lo anterior: reformula con tus propias palabras por qué el capítulo separa los datos crudos (JSON en datos/crudos/) de los datos normalizados (Parquet/DuckDB en datos/procesados/), en vez de ir directo de la API a las tablas finales.",
+    modelo: "Una posible respuesta: separar crudo de normalizado permite reconstruir el libro sin conexión y sin gastar cuota de API (el crudo ya está cacheado), permite cambiar la lógica de normalización sin volver a descargar nada, y deja un rastro de lo que respondió la API para poder auditar errores — si algo normalizado se ve mal, se puede volver al JSON crudo y revisar si el problema viene de la fuente o del código."
+  };
+
+  var TOTAL = RONDAS.length + 2; // 4 rondas + síntesis + simulador
+  var actual = 0;
+  var estado = {}; // guarda elecciones/texto por ronda, solo en memoria
+
+  var elRonda = document.getElementById("ronda");
+  var elBarra = document.getElementById("barra-rellena");
+  var elProgresoTexto = document.getElementById("progreso-texto");
+  var btnPrev = document.getElementById("btn-prev");
+  var btnNext = document.getElementById("btn-next");
+
+  function escapeHtml(s) {
+    return (s || "").replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function renderRondaNormal(r, idx) {
+    var e = estado[idx] = estado[idx] || { opcion: null, justificacion: "", contraTexto: "", paso: 0 };
+    var html = "";
+    html += '<span class="movimiento">' + r.movimiento + '</span>';
+    html += '<p class="afirmacion">' + r.afirmacion + "</p>";
+    html += '<p class="pregunta">' + r.pregunta + "</p>";
+    html += '<div class="opciones">';
+    r.opciones.forEach(function (o) {
+      html += '<button type="button" class="opcion' + (e.opcion === o.id ? " elegida" : "") + '" data-opt="' + o.id + '">' + o.label + "</button>";
+    });
+    html += "</div>";
+    html += '<label class="etiqueta" for="just">Tu razón (antes de ver nada más):</label>';
+    html += '<textarea id="just" placeholder="Escribe por qué elegiste esa opción…">' + escapeHtml(e.justificacion) + "</textarea>";
+    html += '<p class="aviso" id="aviso">Antes de ver la retroalimentación, escribe tu razón — aunque sea breve.</p>';
+    if (r.contrario) {
+      html += '<label class="etiqueta" for="contra">Ahora defiende la postura contraria a la que elegiste:</label>';
+      html += '<textarea id="contra" placeholder="¿Cuál es el mejor argumento en tu contra?">' + escapeHtml(e.contraTexto) + "</textarea>";
+    }
+    html += '<div class="escalera">';
+    html += '<button type="button" class="paso" data-paso="1">💡 Pista</button>';
+    html += '<button type="button" class="paso" data-paso="2" disabled>📖 Ejemplo resuelto</button>';
+    html += '<button type="button" class="paso" data-paso="3" disabled>✅ Ver retroalimentación</button>';
+    html += "</div>";
+    html += '<div class="revelado pista" id="rev-pista"><b>Pista:</b> ' + r.pista + "</div>";
+    html += '<div class="revelado ejemplo" id="rev-ejemplo"><b>Ejemplo resuelto:</b> ' + r.ejemplo + "</div>";
+    html += '<div class="revelado retro" id="rev-retro"><b>Retroalimentación:</b> ' + r.retro + "</div>";
+    elRonda.innerHTML = html;
+
+    elRonda.querySelectorAll(".opcion").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        e.opcion = btn.getAttribute("data-opt");
+        elRonda.querySelectorAll(".opcion").forEach(function (b) { b.classList.remove("elegida"); });
+        btn.classList.add("elegida");
+      });
+    });
+    var justEl = document.getElementById("just");
+    justEl.addEventListener("input", function () { e.justificacion = justEl.value; });
+    var contraEl = document.getElementById("contra");
+    if (contraEl) contraEl.addEventListener("input", function () { e.contraTexto = contraEl.value; });
+
+    function listoParaRevelar() {
+      var base = e.justificacion.trim().length >= 8;
+      if (r.contrario) base = base && e.contraTexto.trim().length >= 8;
+      return base;
+    }
+
+    elRonda.querySelectorAll(".paso").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var paso = parseInt(btn.getAttribute("data-paso"), 10);
+        if (!listoParaRevelar()) {
+          document.getElementById("aviso").classList.add("visible");
+          return;
+        }
+        document.getElementById("aviso").classList.remove("visible");
+        if (paso >= 1) document.getElementById("rev-pista").classList.add("visible");
+        if (paso >= 2) {
+          document.getElementById("rev-ejemplo").classList.add("visible");
+          elRonda.querySelector('[data-paso="3"]').disabled = false;
+        }
+        if (paso >= 3) document.getElementById("rev-retro").classList.add("visible");
+        if (paso === 1) elRonda.querySelector('[data-paso="2"]').disabled = false;
+        e.paso = Math.max(e.paso, paso);
+      });
+    });
+
+    // restaurar estado visual si ya se habían revelado pasos antes
+    if (e.paso >= 1) { document.getElementById("rev-pista").classList.add("visible"); elRonda.querySelector('[data-paso="2"]').disabled = false; }
+    if (e.paso >= 2) { document.getElementById("rev-ejemplo").classList.add("visible"); elRonda.querySelector('[data-paso="3"]').disabled = false; }
+    if (e.paso >= 3) { document.getElementById("rev-retro").classList.add("visible"); }
+  }
+
+  function renderSintesis() {
+    var idx = RONDAS.length;
+    var e = estado[idx] = estado[idx] || { texto: "", confianza: 0, revelado: false };
+    var html = "";
+    html += '<span class="movimiento">Síntesis</span>';
+    html += '<p class="pregunta">' + sintesis.pregunta + "</p>";
+    html += '<textarea id="sint" placeholder="Escribe tu reformulación…">' + escapeHtml(e.texto) + "</textarea>";
+    html += '<label class="etiqueta">¿Cuánta confianza le tienes a tu respuesta?</label>';
+    html += '<div class="confianza">';
+    for (var n = 1; n <= 5; n++) {
+      html += '<button type="button" class="nivel' + (e.confianza === n ? " elegido" : "") + '" data-n="' + n + '">' + n + "</button>";
+    }
+    html += "</div>";
+    html += '<p class="aviso" id="aviso">Escribe tu reformulación y elige un nivel de confianza antes de ver la respuesta modelo.</p>';
+    html += '<div class="escalera"><button type="button" class="paso" data-paso="3">✅ Ver una posible respuesta</button></div>';
+    html += '<div class="revelado retro" id="rev-retro"><b>Posible respuesta:</b> ' + sintesis.modelo + "</div>";
+    elRonda.innerHTML = html;
+
+    var txt = document.getElementById("sint");
+    txt.addEventListener("input", function () { e.texto = txt.value; });
+    elRonda.querySelectorAll(".nivel").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        e.confianza = parseInt(btn.getAttribute("data-n"), 10);
+        elRonda.querySelectorAll(".nivel").forEach(function (b) { b.classList.remove("elegido"); });
+        btn.classList.add("elegido");
+      });
+    });
+    elRonda.querySelector(".paso").addEventListener("click", function () {
+      if (e.texto.trim().length < 8 || !e.confianza) {
+        document.getElementById("aviso").classList.add("visible");
+        return;
+      }
+      document.getElementById("aviso").classList.remove("visible");
+      document.getElementById("rev-retro").classList.add("visible");
+      e.revelado = true;
+    });
+    if (e.revelado) document.getElementById("rev-retro").classList.add("visible");
+  }
+
+  function renderSimulador() {
+    var idx = RONDAS.length + 1;
+    var e = estado[idx] = estado[idx] || { texto: "", generado: false };
+    var html = "";
+    html += '<span class="movimiento">Entrenador simulado</span>';
+    html += '<p class="pregunta">Escribe una afirmación propia — sobre este capítulo o sobre cualquier otra cosa que estés decidiendo — y te devuelvo las preguntas de los cinco movimientos.</p>';
+    html += '<textarea id="propia" placeholder="Ej.: «Deberíamos usar Scopus en vez de OpenAlex para todo el libro.»">' + escapeHtml(e.texto) + "</textarea>";
+    html += '<div class="escalera"><button type="button" class="paso" id="generar">🧭 Generar las cinco preguntas</button></div>';
+    html += '<div class="revelado retro" id="rev-gen"></div>';
+    elRonda.innerHTML = html;
+
+    var txt = document.getElementById("propia");
+    txt.addEventListener("input", function () { e.texto = txt.value; });
+    function generar() {
+      var t = e.texto.trim();
+      if (t.length < 6) {
+        document.getElementById("rev-gen").classList.remove("visible");
+        return;
+      }
+      var tEsc = escapeHtml(t);
+      var html5 = "<b>Evidencia.</b> ¿Qué te hace pensar que " + tEsc + "? ¿Cómo lo sabes?<br><br>" +
+        "<b>Supuestos.</b> ¿Qué tiene que ser cierto para que «" + tEsc + "» funcione? ¿Qué estás dando por hecho?<br><br>" +
+        "<b>Contrario.</b> Defiende la postura opuesta a «" + tEsc + "». ¿Cuál es el mejor argumento en tu contra?<br><br>" +
+        "<b>Consecuencias.</b> Si «" + tEsc + "» fuera falso, ¿qué pasaría? ¿Qué harías distinto?<br><br>" +
+        "<b>Síntesis.</b> Con lo que acabas de pensar, reformula tu idea. ¿Cuánta confianza le tienes ahora, de 1 a 5?";
+      document.getElementById("rev-gen").innerHTML = html5;
+      document.getElementById("rev-gen").classList.add("visible");
+      e.generado = true;
+    }
+    document.getElementById("generar").addEventListener("click", generar);
+    if (e.generado) generar();
+  }
+
+  function render() {
+    elBarra.style.width = Math.round(((actual + 1) / TOTAL) * 100) + "%";
+    elProgresoTexto.textContent = "Ronda " + (actual + 1) + "/" + TOTAL;
+    btnPrev.disabled = actual === 0;
+    btnNext.textContent = actual === TOTAL - 1 ? "Reiniciar" : "Siguiente →";
+    if (actual < RONDAS.length) renderRondaNormal(RONDAS[actual], actual);
+    else if (actual === RONDAS.length) renderSintesis();
+    else renderSimulador();
+  }
+
+  btnPrev.addEventListener("click", function () { if (actual > 0) { actual--; render(); } });
+  btnNext.addEventListener("click", function () {
+    if (actual === TOTAL - 1) { actual = 0; estado = {}; render(); return; }
+    actual++;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

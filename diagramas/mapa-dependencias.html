@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de dependencias del capítulo</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: radial-gradient(120% 140% at 15% 10%, #16325c 0%, #0d1f3c 50%, #070f20 100%);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #e8eefb;
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 10px 14px;
+  }
+  * { box-sizing: border-box; }
+  .marco { max-width: 1000px; margin: 0 auto; }
+  h2 { font-size: 15px; margin: 2px 0 8px; font-weight: 650; }
+  svg#mapa { display: block; width: 100%; height: auto; }
+
+  .panel-grupo { fill: rgba(232,238,251,.04); stroke: rgba(232,238,251,.14); stroke-width: 1; }
+  .etiqueta-grupo { fill: #7a8cad; font-size: 10px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+  .nodo rect { stroke-width: 1.4; fill-opacity: .14; }
+  .nodo text { font-size: 11px; fill: #e8eefb; dominant-baseline: central; }
+  .nodo-izq text { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10.5px; }
+  .nodo { cursor: pointer; }
+  .nodo.atenuado rect { opacity: .3; }
+  .nodo.atenuado text { opacity: .4; }
+  .nodo.activo rect { stroke-width: 2.4; fill-opacity: .3; }
+
+  .arista { fill: none; stroke-width: 1.5; stroke-dasharray: 6 5; opacity: .22; }
+  .arista.resaltada { opacity: .95; stroke-width: 2.2; }
+  @media (prefers-reduced-motion: no-preference) {
+    .arista.resaltada { animation: mapa-corre .9s linear infinite; }
+  }
+  @keyframes mapa-corre { to { stroke-dashoffset: -11; } }
+
+  .pie { margin-top: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .caption {
+    background: rgba(232,238,251,.05); border: 1px solid rgba(232,238,251,.14); border-radius: 8px;
+    padding: 8px 10px; font-size: 12.5px; line-height: 1.5; min-height: 2.6em;
+  }
+  .caption b { color: #e8eefb; }
+  .caption .conexiones { color: #9fb0d4; font-style: italic; }
+  .caption .vacio { color: #7a8cad; }
+  button#reiniciar-mapa {
+    align-self: flex-start; background: rgba(232,238,251,.06); color: #b8c6e3;
+    border: 1px solid rgba(232,238,251,.22); border-radius: 7px; padding: 4px 10px;
+    font-size: 11.5px; cursor: pointer; font-family: inherit;
+  }
+</style>
+</head>
+<body>
+<div class="marco">
+  <h2>Qué viene de dónde</h2>
+  <svg id="mapa" viewBox="0 0 920 410" role="img" aria-labelledby="t-mapa d-mapa">
+    <title id="t-mapa">Mapa de dependencias del capítulo 1</title>
+    <desc id="d-mapa">Constantes y funciones de src/cienciometria a la izquierda, secciones del capítulo a la derecha. Haz clic en cualquier nombre para ver su definición y resaltar solo sus conexiones.</desc>
+    <rect class="panel-grupo" x="10" y="20" width="250" height="246" rx="8"></rect>
+    <text class="etiqueta-grupo" x="20" y="34">src/cienciometria/__init__.py</text>
+    <rect class="panel-grupo" x="10" y="276" width="250" height="130" rx="8"></rect>
+    <text class="etiqueta-grupo" x="20" y="290">src/cienciometria/openalex.py</text>
+    <g id="aristas"></g>
+    <g id="nodos-izq"></g>
+    <g id="nodos-der"></g>
+  </svg>
+  <div class="pie">
+    <p class="caption" id="caption"><span class="vacio">Haz clic en un nombre (izquierda) o en una sección (derecha) para ver cómo se conectan.</span></p>
+    <button type="button" id="reiniciar-mapa" hidden>Mostrar todo</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function el(tag, attrs) {
+    var e = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    return e;
+  }
+
+  var COLOR_A = "#257de0";
+  var COLOR_B = "#00b894";
+  var LEFT_X = 20, LEFT_W = 230, LEFT_H = 26;
+  var RIGHT_X = 690, RIGHT_W = 210, RIGHT_H = 56;
+
+  var IZQ = {
+    paises:      { y: 44,  label: "PAISES",         grupo: "a" },
+    consulta:    { y: 80,  label: "CONSULTA",       grupo: "a" },
+    anios:       { y: 116, label: "ANIOS",          grupo: "a" },
+    procesados:  { y: 152, label: "PROCESADOS",     grupo: "a" },
+    privados:    { y: 188, label: "PRIVADOS",       grupo: "a" },
+    verificar:   { y: 224, label: "verificar()",    grupo: "a" },
+    descargar:   { y: 300, label: "oa.descargar()", grupo: "b" },
+    idcorto:     { y: 336, label: "oa.id_corto()",  grupo: "b" },
+    resumen:     { y: 372, label: "oa.resumen()",   grupo: "b" }
+  };
+
+  var DER = {
+    s1: { y: 20,  label: "§1 Ingesta" },
+    s2: { y: 96,  label: "§2 Normalización" },
+    s3: { y: 172, label: "§3 Controles de calidad" },
+    s4: { y: 248, label: "§4 Persistencia" },
+    s6: { y: 324, label: "§6 Opcional (Scopus)" }
+  };
+
+  var EDGES = [
+    ["paises", "s1"], ["paises", "s3"],
+    ["consulta", "s1"],
+    ["anios", "s1"], ["anios", "s3"],
+    ["procesados", "s4"],
+    ["privados", "s6"],
+    ["verificar", "s3"],
+    ["descargar", "s1"],
+    ["idcorto", "s1"], ["idcorto", "s2"],
+    ["resumen", "s2"]
+  ];
+
+  var INFO = {
+    paises:     "Diccionario código ISO-2 → nombre de los seis países del estudio.",
+    consulta:   "Texto de búsqueda común a todo el libro (food security | food systems | agricultural innovation).",
+    anios:      "Tupla (2015, 2024): el rango de años del estudio.",
+    procesados: "Ruta a datos/procesados/, donde quedan los .parquet y la base DuckDB.",
+    privados:   "Ruta a datos/privados/ (fuera de git), para datos con licencia como Scopus.",
+    verificar:  "Control de calidad fail-fast: imprime ✔ o lanza un error con un mensaje claro.",
+    descargar:  "Pide datos a la API de OpenAlex con paginación por cursor y caché en datos/crudos/.",
+    idcorto:    "Acorta el id completo de OpenAlex (una URL) a su versión corta (work_id).",
+    resumen:    "Reconstruye el resumen de texto a partir del índice invertido que entrega la API.",
+    s1: "Consulta la API por país y guarda los datos en bruto.",
+    s2: "Separa el JSON anidado en tablas relacionales.",
+    s3: "Verifica unicidad, rango de años y cobertura de países; mide datos faltantes.",
+    s4: "Guarda las tablas en Parquet y las carga en DuckDB.",
+    s6: "Repite la consulta en Scopus para comparar cobertura."
+  };
+
+  function cyIzq(id) { return IZQ[id].y + LEFT_H / 2; }
+  function cyDer(id) { return DER[id].y + RIGHT_H / 2; }
+
+  var nodosIzqG = document.getElementById("nodos-izq");
+  var nodosDerG = document.getElementById("nodos-der");
+  var aristasG = document.getElementById("aristas");
+  var elementosIzq = {}, elementosDer = {}, elementosAristas = [];
+
+  Object.keys(IZQ).forEach(function (id) {
+    var n = IZQ[id];
+    var color = n.grupo === "a" ? COLOR_A : COLOR_B;
+    var g = el("g", { class: "nodo nodo-izq", tabindex: "0", role: "button", "aria-label": n.label, "data-id": id });
+    g.appendChild(el("rect", { x: LEFT_X, y: n.y, width: LEFT_W, height: LEFT_H, rx: 5, fill: color, stroke: color }));
+    var t = el("text", { x: LEFT_X + 10, y: n.y + LEFT_H / 2 });
+    t.textContent = n.label;
+    g.appendChild(t);
+    nodosIzqG.appendChild(g);
+    elementosIzq[id] = g;
+  });
+
+  Object.keys(DER).forEach(function (id) {
+    var n = DER[id];
+    var g = el("g", { class: "nodo nodo-der", tabindex: "0", role: "button", "aria-label": n.label, "data-id": id });
+    g.appendChild(el("rect", { x: RIGHT_X, y: n.y, width: RIGHT_W, height: RIGHT_H, rx: 6, fill: "#8fa2c6", stroke: "#8fa2c6" }));
+    var t = el("text", { x: RIGHT_X + RIGHT_W / 2, y: n.y + RIGHT_H / 2, "text-anchor": "middle" });
+    t.textContent = n.label;
+    g.appendChild(t);
+    nodosDerG.appendChild(g);
+    elementosDer[id] = g;
+  });
+
+  EDGES.forEach(function (par) {
+    var izqId = par[0], derId = par[1];
+    var color = IZQ[izqId].grupo === "a" ? COLOR_A : COLOR_B;
+    var x1 = LEFT_X + LEFT_W, y1 = cyIzq(izqId);
+    var x2 = RIGHT_X, y2 = cyDer(derId);
+    var dx = (x2 - x1) * 0.45;
+    var d = "M " + x1 + " " + y1 + " C " + (x1 + dx) + " " + y1 + ", " + (x2 - dx) + " " + y2 + ", " + x2 + " " + y2;
+    var p = el("path", { class: "arista", d: d, stroke: color });
+    aristasG.appendChild(p);
+    elementosAristas.push({ izq: izqId, der: derId, el: p });
+  });
+
+  var activo = null;
+  var caption = document.getElementById("caption");
+  var reiniciarBtn = document.getElementById("reiniciar-mapa");
+
+  function conectadosDe(id, lado) {
+    var res = [];
+    elementosAristas.forEach(function (a) {
+      if (lado === "izq" && a.izq === id) res.push(a.der);
+      if (lado === "der" && a.der === id) res.push(a.izq);
+    });
+    return res;
+  }
+
+  function etiquetaDe(id) {
+    return IZQ[id] ? IZQ[id].label : DER[id].label;
+  }
+
+  function redibujar() {
+    elementosAristas.forEach(function (a) {
+      var activa = activo && (a.izq === activo || a.der === activo);
+      a.el.classList.toggle("resaltada", !!activa);
+    });
+    Object.keys(elementosIzq).forEach(function (id) {
+      var conectado = activo && (id === activo || conectadosDe(activo, "der").indexOf(id) !== -1);
+      elementosIzq[id].classList.toggle("activo", activo === id);
+      elementosIzq[id].classList.toggle("atenuado", !!activo && !conectado);
+    });
+    Object.keys(elementosDer).forEach(function (id) {
+      var conectado = activo && (id === activo || conectadosDe(activo, "izq").indexOf(id) !== -1);
+      elementosDer[id].classList.toggle("activo", activo === id);
+      elementosDer[id].classList.toggle("atenuado", !!activo && !conectado);
+    });
+    reiniciarBtn.hidden = !activo;
+    if (!activo) {
+      caption.innerHTML = '<span class="vacio">Haz clic en un nombre (izquierda) o en una sección (derecha) para ver cómo se conectan.</span>';
+      return;
+    }
+    var lado = IZQ[activo] ? "izq" : "der";
+    var conectados = conectadosDe(activo, lado).map(etiquetaDe);
+    var texto = conectados.length ? ("Conectado con: " + conectados.join(", ") + ".") : "Sin conexiones.";
+    caption.innerHTML = "<b>" + etiquetaDe(activo) + ".</b> " + INFO[activo] +
+      '<br><span class="conexiones">' + texto + "</span>";
+  }
+
+  function activar(id) {
+    activo = activo === id ? null : id;
+    redibujar();
+  }
+
+  function conectar(mapa) {
+    Object.keys(mapa).forEach(function (id) {
+      var g = mapa[id];
+      g.addEventListener("click", function () { activar(id); });
+      g.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); activar(id); }
+      });
+    });
+  }
+  conectar(elementosIzq);
+  conectar(elementosDer);
+
+  reiniciarBtn.addEventListener("click", function () { activo = null; redibujar(); });
+
+  redibujar();
+})();
+</script>
+</body>
+</html>
