@@ -1,4 +1,4 @@
-"""Utilidades del libro «Infometría, cienciometría y bibliometría para CTI agroalimentaria»."""
+"""Utilidades del libro «Infometría, cienciometría y bibliometría para CTI»."""
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[2]

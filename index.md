@@ -1,5 +1,5 @@
 ---
-title: Infometría, cienciometría y bibliometría para CTI agroalimentaria
+title: Infometría, cienciometría y bibliometría para CTI
 short_title: Presentación
 ---
 
@@ -9,31 +9,39 @@ short_title: Presentación
 :width: 100%
 :::
 
-Este libro es un **cuaderno de entrenamiento**. Cada capítulo es un cuaderno Jupyter (`.ipynb`) que se ejecuta de principio a fin con datos reales y abiertos, produce resultados verificables y termina con ejercicios. El hilo conductor es una pregunta de política científica:
+Este libro es un **cuaderno de entrenamiento**. Cada capítulo es un cuaderno Jupyter (`.ipynb`) que se ejecuta de principio a fin con datos reales y abiertos, produce resultados verificables y termina con ejercicios. El libro está organizado en **flujos de trabajo por tema**: la misma secuencia de cuadernos (de la descarga de datos a los indicadores, las redes, el texto y la política) se aplica a temas distintos, y cada tema responde su propia pregunta de política científica. Se desarrollan dos preguntas:
 
-> **Sobre la producción científica de América Latina en seguridad alimentaria e innovación agrícola: qué tipo es, con quién se produce, qué impacto tiene y cuánto llega a los documentos de política.**
+> **1. Sobre la producción científica de América Latina en seguridad alimentaria e innovación agrícola: qué tipo es, con quién se produce, qué impacto tiene y cuánto llega a los documentos de política.**
 
-Se desarrollará como estudio de caso **Colombia**, y se compará con Brasil, México, Argentina, Chile y Perú (2015–2024). Los documentos de política son los informes insignia de la **FAO** (SOFI, SOFA, SOFO, SOFIA y sus ediciones regionales).
+> **2. Sobre la producción científica de América Latina en gestión del riesgo de desastres: qué tipo es, con quién se produce, qué impacto tiene y cuánto llega a los documentos de política.**
+
+En los dos temas el estudio de caso es **Colombia**, y se compara con Brasil, México, Argentina, Chile y Perú (2015–2024). En seguridad alimentaria, los documentos de política son los informes insignia de la **FAO** (SOFI, SOFA, SOFO, SOFIA y sus ediciones regionales). El flujo de seguridad alimentaria está completo, y el de desastres tiene listos los dos primeros capítulos.
 
 ## Para quién es este libro
 
-Este es un libro para el entrenamiento de dos roles de análisis de ciencia, tecnología e innovación (CTI) aplicados a sistemas agroalimentarios:
+Este es un libro para el entrenamiento de dos roles de análisis de ciencia, tecnología e innovación (CTI), aplicados primero a sistemas agroalimentarios y después a otros temas:
 
 - **Analista 1: Especialista en Análisis de Políticas de CTI (STI Policy Analysis Specialist).** Analiza procesos de política de CTI y su **atribución**, es decir, documenta vínculos entre productos científicos y cambios de política.
 - **Analista 2: Especialista en Analítica de Datos, Macrodatos e IA para CTI (STI Data Analytics, Big Data and AI Specialist).** Hace bibliometría y cienciometría a gran escala, vínculos ciencia–política (Overton), altmetría, *pipelines*, NLP y aprendizaje automático, y tableros.
 
 A continuación encontrarás el contenido del libro y la relación de cada capítulo para el entrenamiento de cada rol.
 
-## Capítulos
+## Introducción
 
 ::::{grid} 1 2 2 3
 
 :::{card} 🧭 Introducción
 :link: capitulos/00-fundamentos.md
-:footer: Analistas 1 y 2
+:footer: Todas las secciones
 
 Campos, leyes clásicas, indicadores y fuentes de datos.
 :::
+
+::::
+
+## Seguridad alimentaria e innovación agrícola
+
+::::{grid} 1 2 2 3
 
 :::{card} 🛢️ 1. Pipeline de datos y SQL
 :link: capitulos/01-pipeline-datos.ipynb
@@ -119,9 +127,49 @@ Qué mostrar de cada competencia y preguntas técnicas.
 Estudio de caso de dos páginas con las cifras del libro.
 :::
 
-:::{card} ⚙️ A. Entorno, claves y Git
-:link: apendices/entorno.md
-:footer: Apéndice
+::::
+
+## Desastres
+
+::::{grid} 1 2 2 3
+
+:::{card} 🌋 Introducción
+:link: desastres/00-introduccion.md
+:footer: Analistas 1 y 2
+
+Pregunta, alcance del corpus y estado del flujo.
+:::
+
+:::{card} 🛢️ 1. Pipeline de datos y SQL
+:link: desastres/01-pipeline-datos.ipynb
+:footer: Analista 2
+
+1.007 artículos sobre riesgo de desastres en DuckDB.
+:::
+
+:::{card} 📊 2. Indicadores y perfiles de país
+:link: desastres/02-indicadores.ipynb
+:footer: Analistas 1 y 2
+
+Los mismos indicadores y perfiles, para desastres.
+:::
+
+::::
+
+## Acerca de este sitio
+
+::::{grid} 1 2 2 3
+
+:::{card} 🧰 Stack tecnológico
+:link: acerca/stack.md
+:footer: Acerca de
+
+Lenguajes, backend de datos, frontend MyST y publicación.
+:::
+
+:::{card} ⚙️ Entorno, claves y Git
+:link: acerca/entorno.md
+:footer: Acerca de
 
 pixi, kernels, claves de API y prácticas de Git.
 :::
@@ -129,6 +177,8 @@ pixi, kernels, claves de API y prácticas de Git.
 ::::
 
 ## Temas del entrenamiento
+
+La tabla se refiere a los capítulos de seguridad alimentaria, que es el flujo completo.
 
 | Tema del entrenamiento | Analista | Capítulo |
 |------------------------|------------------------|------------------------|
@@ -143,7 +193,7 @@ pixi, kernels, claves de API y prácticas de Git.
 | Tableros para públicos no especialistas (Plotly, Tableau, Power BI) | 2 | [8](capitulos/08-tableros.ipynb) |
 | R: tidyverse, ggplot2, bibliometrix, igraph | 2 | [9](capitulos/09-bibliometrix-r.ipynb) |
 | Nube (AWS, GCP, Azure) y big data | 2 | [10](capitulos/10-big-data-nube.ipynb) |
-| Git/GitHub y prácticas colaborativas | 2 | [Apéndice](apendices/entorno.md) |
+| Git/GitHub y prácticas colaborativas | 2 | [Entorno y Git](acerca/entorno.md) |
 | Informes técnicos con método, fuentes y limitaciones | 1 y 2 | todos; plantilla en [7](capitulos/07-atribucion-monitoreo.ipynb) |
 
 El capítulo [11](capitulos/11-portafolio.md) explica cómo convertir los resultados en un portafolio de evidencia. El capítulo [12](capitulos/12-case-study.md) es un estudio de caso en inglés, listo para el portafolio, y el [tablero interactivo](https://mromerot.github.io/cienciometria/tablero/) resume los indicadores para públicos no especialistas.
@@ -179,4 +229,4 @@ pixi run lab          # abre JupyterLab
 pixi run start        # libro en vivo (localhost:3000)
 ```
 
-Los detalles (clave de OpenAlex, licencias opcionales, Git) están en el [apéndice de entorno](apendices/entorno.md).
+Los detalles (clave de OpenAlex, licencias opcionales, Git) están en el [página de entorno, claves y Git](acerca/entorno.md).

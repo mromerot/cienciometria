@@ -1,7 +1,7 @@
 [workspace]
 name = "cienciometria"
 version = "0.1.0"
-description = "Infometria, cienciometria y bibliometria aplicadas a CTI para sistemas agroalimentarios"
+description = "Infometria, cienciometria y bibliometria para CTI: flujos de trabajo por tema"
 channels = ["conda-forge"]
 platforms = ["osx-arm64", "linux-64"]
 

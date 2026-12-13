@@ -1,6 +1,6 @@
 ---
-title: "Apéndice A. Entorno, claves y Git"
-short_title: "A. Entorno, claves y Git"
+title: "Entorno, claves y Git"
+short_title: "Entorno, claves y Git"
 ---
 
 ## Entorno reproducible con pixi
@@ -39,6 +39,8 @@ salidas/           CSV, GEXF, tablero HTML y exportaciones para NVivo/ATLAS.ti
 ```
 
 El orden de ejecución importa: **1 → 2 → 3 → 4 → 5 → 6 → 7 → 8**. Los capítulos 9 y 10 son independientes.
+
+Cada flujo temático nuevo guarda sus tablas y salidas en una subcarpeta propia (`datos/procesados/desastres/`, `salidas/desastres/`), definida en `src/cienciometria/temas.py`. La caché en bruto es común y cada tema usa su propio prefijo (`desastres_corpus_CO__….jsonl.gz`). En la sección de desastres el orden es **1 → 2**.
 
 ## Git y trabajo colaborativo
 

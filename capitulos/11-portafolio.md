@@ -29,7 +29,7 @@ En análisis de CTI no basta con decir que se conoce un método: se espera una t
 | Tableros | Tablero HTML autocontenido y modelo en estrella para Power BI/Tableau (cap. 8) |
 | R | bibliometrix, tidyverse, ggplot2, igraph; conversión propia y documentada desde OpenAlex (cap. 9) |
 | Nube y big data | Consulta del snapshot de OpenAlex (744 GB) en S3 con DuckDB y estimación de costos (cap. 10) |
-| Git | Repositorio del libro con historial (apéndice) |
+| Git | Repositorio del libro con historial (Acerca de este sitio → Entorno, claves y Git) |
 
 ## 2. Un portafolio en tres piezas
 

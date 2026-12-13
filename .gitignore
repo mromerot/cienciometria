@@ -13,3 +13,4 @@ salidas/qda/
 salidas/muestra_codificacion_humana.csv
 salidas/vinculos_candidatos.csv
 datos/crudos/faolex/
+datos/procesados/desastres/cti.duckdb
