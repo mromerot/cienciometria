@@ -17,13 +17,15 @@ Como en la otra sección, el estudio de caso es **Colombia**, y se compara con B
 | Elemento | Definición |
 |---|---|
 | Fuente | OpenAlex (CC0), artículos (`type:article`) |
-| Consulta en título y resumen | `"disaster risk" \| "natural hazards" \| "disaster management"` |
+| Consulta | booleana de tres bloques, traducida de Scopus: amenazas (24 términos) **y** contexto de riesgo (139) **sin** exclusiones (22); en título y resumen, modo exacto |
 | Países | autores con afiliación en CO, BR, MX, AR, CL o PE |
 | Años | 2015–2024 |
-| Configuración | `cienciometria.temas.tema("desastres")` |
+| Configuración | `cienciometria.temas.tema("desastres")`; términos en `cienciometria/consultas.py` |
 | Tablas y salidas | `datos/procesados/desastres/` y `salidas/desastres/` |
 
-La frase *disaster risk* también recupera *disaster risk reduction* y *disaster risk management*. En la primera ejecución, la consulta devolvió **1.007 artículos únicos**: Brasil participa en 399, Chile en 194, México en 193, Colombia en 149, Perú en 90 y Argentina en 49. El corpus es unas cinco veces más pequeño que el de seguridad alimentaria, lo cual se debe tener en cuenta al leer los indicadores de los países con menos artículos.
+La consulta exige que el título o el resumen mencione al menos una amenaza (*flood\**, *landslide\**, *earthquake\**, *drought*, *volcan\**…) y al menos un término de contexto de riesgo (*vulnerability*, *early warning system*, *risk assessment*, *Sendai framework*…), y descarta falsos positivos de agronomía, genética y odontología. El [capítulo 1](01-pipeline-datos.ipynb) explica cómo se tradujo de Scopus a OpenAlex, y el [capítulo 3](03-scopus.ipynb) la ejecuta en Scopus.
+
+La consulta devolvió **20.806 artículos únicos**: Brasil participa en 9.317, México en 4.456, Chile en 3.146, Argentina en 2.419, Colombia en 1.891 y Perú en 995. Es un corpus amplio, unas cuatro veces mayor que el de seguridad alimentaria. Su precisión tiene un límite: el 11,5 % de los artículos tiene como campo principal las ciencias agrícolas y biológicas, porque términos como *drought* o *erosion* también aparecen en estudios de suelos y cultivos que no tratan de desastres.
 
 :::{note} Los conceptos están en la introducción general
 Los campos de estudio (infometría, bibliometría, cienciometría y altmetría), las leyes de Lotka y Bradford y los indicadores normalizados se explican en la [introducción del libro](../capitulos/00-fundamentos.md), que vale para todas las secciones. Aquí no se repiten.
@@ -35,12 +37,13 @@ Los campos de estudio (infometría, bibliometría, cienciometría y altmetría),
 |---|---|---|
 | [1. Pipeline de datos y SQL](01-pipeline-datos.ipynb) | listo | [Capítulo 1](../capitulos/01-pipeline-datos.ipynb) |
 | [2. Indicadores y perfiles de país](02-indicadores.ipynb) | listo | [Capítulo 2](../capitulos/02-indicadores.ipynb) |
-| 3. Redes de colaboración y citas | pendiente | [Capítulo 3](../capitulos/03-redes.ipynb) |
-| 4. Texto, temas y aprendizaje automático | pendiente | [Capítulo 4](../capitulos/04-nlp-temas.ipynb) |
-| 5. De la ciencia a la política | pendiente | [Capítulo 5](../capitulos/05-ciencia-politica.ipynb) |
+| [3. Scopus: la consulta original](03-scopus.ipynb) | listo (requiere clave de Scopus) | [Capítulo 1, sección 6](../capitulos/01-pipeline-datos.ipynb) |
+| Redes de colaboración y citas | pendiente | [Capítulo 3](../capitulos/03-redes.ipynb) |
+| Texto, temas y aprendizaje automático | pendiente | [Capítulo 4](../capitulos/04-nlp-temas.ipynb) |
+| De la ciencia a la política | pendiente | [Capítulo 5](../capitulos/05-ciencia-politica.ipynb) |
 
 Para responder la última parte de la pregunta, la que pregunta cuánto llega a los documentos de política, hay que cambiar de fuente. En seguridad alimentaria se usan los informes insignia de la FAO. En riesgo de desastres, el equivalente natural son los informes de evaluación global (GAR) de la Oficina de las Naciones Unidas para la Reducción del Riesgo de Desastres (UNDRR) y los informes de seguimiento del Marco de Sendai. Ese capítulo está pendiente.
 
 ## Orden de ejecución
 
-Primero el capítulo 1, que descarga los datos y crea las tablas, y después el capítulo 2. Las descargas quedan guardadas en `datos/crudos/` con el prefijo `desastres_`, de modo que las siguientes ejecuciones no vuelven a consultar la API.
+Primero el capítulo 1, que descarga los datos y crea las tablas, y después los capítulos 2 y 3. El capítulo 3 necesita una clave de la API de Scopus; sin ella, se omiten sus celdas. Las descargas quedan guardadas en `datos/crudos/` con el prefijo `desastres_`, de modo que las siguientes ejecuciones no vuelven a consultar la API.

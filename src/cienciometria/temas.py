@@ -14,17 +14,28 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from . import ANIOS, CONSULTA, PROCESADOS, SALIDAS
+from .consultas import desastres_openalex, desastres_scopus
 
 
 @dataclass(frozen=True)
 class Tema:
     clave: str            # prefijo de la caché en bruto ("" = sin prefijo, tema original)
     nombre: str           # nombre legible, para textos y gráficos
-    consulta: str         # búsqueda de OpenAlex en título y resumen (frases unidas con |)
-    consulta_scopus: str  # la misma consulta en sintaxis TITLE-ABS-KEY de Scopus
+    consulta: str         # búsqueda de OpenAlex en título y resumen
+    consulta_scopus: str  # la misma consulta en Scopus, expresión completa sin país ni años
     procesados: Path
     salidas: Path
     anios: tuple[int, int] = ANIOS
+    campo: str = "title_and_abstract.search"  # «.search.exact» admite comodines, sin stemming
+    por_anio: bool = False  # descargar país × año: las consultas largas pasan el límite de 5 s de OpenAlex
+
+    def filtro(self, iso: str, anio: int | None = None, desde: str | None = None, hasta: str | None = None) -> str:
+        """Filtro de OpenAlex para un país; por año o por rango de fechas (AAAA-MM-DD)."""
+        if desde:
+            tiempo = f"from_publication_date:{desde},to_publication_date:{hasta}"
+        else:
+            tiempo = f"publication_year:{anio if anio else f'{self.anios[0]}-{self.anios[1]}'}"
+        return f"{self.campo}:{self.consulta},authorships.countries:{iso},{tiempo},type:article"
 
     @property
     def fuente(self) -> str:
@@ -40,17 +51,19 @@ TEMAS = {
         clave="",
         nombre="seguridad alimentaria, sistemas alimentarios e innovación agrícola",
         consulta=CONSULTA,
-        consulta_scopus='"food security" OR "food systems" OR "agricultural innovation"',
+        consulta_scopus='TITLE-ABS-KEY("food security" OR "food systems" OR "agricultural innovation")',
         procesados=PROCESADOS,
         salidas=SALIDAS,
     ),
     "desastres": Tema(
         clave="desastres",
-        nombre="riesgo de desastres, amenazas naturales y gestión de desastres",
-        consulta='"disaster risk"|"natural hazards"|"disaster management"',
-        consulta_scopus='"disaster risk" OR "natural hazards" OR "disaster management"',
+        nombre="amenazas naturales y gestión del riesgo de desastres",
+        consulta=desastres_openalex(),
+        consulta_scopus=desastres_scopus(),
         procesados=PROCESADOS / "desastres",
         salidas=SALIDAS / "desastres",
+        campo="title_and_abstract.search.exact",
+        por_anio=True,
     ),
 }
 

@@ -1,0 +1,9 @@
+,valor
+Scopus: artículos,1450.0
+Scopus: con DOI (%),97.3
+OpenAlex: artículos,1891.0
+OpenAlex: con DOI (%),96.4
+DOI en ambas,1044.0
+DOI solo en Scopus,367.0
+DOI solo en OpenAlex,779.0
+Jaccard (DOI),0.48

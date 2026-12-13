@@ -63,6 +63,7 @@ project:
         - file: desastres/00-introduccion.md
         - file: desastres/01-pipeline-datos.ipynb
         - file: desastres/02-indicadores.ipynb
+        - file: desastres/03-scopus.ipynb
     - title: Acerca de este sitio
       children:
         - file: acerca/stack.md

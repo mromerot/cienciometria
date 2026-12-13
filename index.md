@@ -144,7 +144,7 @@ Pregunta, alcance del corpus y estado del flujo.
 :link: desastres/01-pipeline-datos.ipynb
 :footer: Analista 2
 
-1.007 artículos sobre riesgo de desastres en DuckDB.
+20.806 artículos sobre desastres, de una consulta de Scopus traducida.
 :::
 
 :::{card} 📊 2. Indicadores y perfiles de país
@@ -152,6 +152,13 @@ Pregunta, alcance del corpus y estado del flujo.
 :footer: Analistas 1 y 2
 
 Los mismos indicadores y perfiles, para desastres.
+:::
+
+:::{card} 🔎 3. Scopus
+:link: desastres/03-scopus.ipynb
+:footer: Analista 2
+
+La consulta original en Scopus y su solapamiento con OpenAlex.
 :::
 
 ::::

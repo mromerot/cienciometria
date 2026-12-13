@@ -32,7 +32,9 @@ def _clave() -> str | None:
     return p.read_text().strip() if p.exists() else None
 
 
-def _get(url: str, params: dict, intentos: int = 5) -> dict:
+def _get(url: str, params: dict, intentos: int = 8) -> dict:
+    """GET con reintentos. Si la búsqueda pasa el límite de 5 s, OpenAlex responde 200 con
+    `meta.timed_out = true` y resultados incompletos: se repite la misma petición."""
     params = dict(params)
     if (k := _clave()):
         params["api_key"] = k
@@ -40,12 +42,16 @@ def _get(url: str, params: dict, intentos: int = 5) -> dict:
         r = requests.get(url, params=params, timeout=60,
                          headers={"User-Agent": "libro-cienciometria/0.1"})
         if r.status_code == 200:
-            return r.json()
+            d = r.json()
+            if not (d.get("meta") or {}).get("timed_out"):
+                return d
+            time.sleep(min(2 ** i, 30))
+            continue
         if r.status_code in (429, 500, 502, 503, 504):
-            time.sleep(2 ** i)
+            time.sleep(min(2 ** i, 30))
             continue
         r.raise_for_status()
-    raise RuntimeError(f"OpenAlex no respondió tras {intentos} intentos: {url}")
+    raise RuntimeError(f"OpenAlex no respondió completo tras {intentos} intentos: {url}")
 
 
 def _ruta_cache(nombre: str, entidad: str, params: dict) -> Path:

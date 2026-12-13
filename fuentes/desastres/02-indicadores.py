@@ -171,7 +171,7 @@ impacto.sort_values("fwci_medio", ascending=False)
 
 # %% [markdown]
 # :::{important}
-# **¿Por qué el PP top 10 % va del 18 % al 42 % y no ronda el 10 % esperado?** Por **sesgo de selección**: el corpus se definió con términos («disaster risk», «natural hazards») de una agenda muy citada desde el Marco de Sendai (2015), y OpenAlex normaliza contra todo el subcampo (geofísica, hidrología, salud pública…). Los artículos que usan esos términos están, en promedio, por encima de su subcampo. La comparación **entre países** sigue siendo válida porque todos comparten el mismo sesgo; la comparación **con el 10 % mundial**, no. Esta es la clase de limitación que debe ir en la primera página de un informe técnico.
+# **¿Por qué el PP top 10 % va del 14 % al 24 % y no ronda el 10 % esperado?** Por **sesgo de selección**, aunque menor que con una consulta estrecha. La consulta exige una amenaza *y* un término de contexto de riesgo, y los artículos que combinan ambos se citan más que el promedio de su subcampo (geofísica, hidrología, ciencias ambientales). Con una primera versión de solo tres frases («disaster risk», «natural hazards», «disaster management») el rango era del 18 % al 42 %: cuanto más estrecha y «de moda» es la consulta, más se infla este indicador. La comparación **entre países** sigue siendo válida porque todos comparten el mismo sesgo; la comparación **con el 10 % mundial**, no.
 # :::
 #
 # :::{warning}

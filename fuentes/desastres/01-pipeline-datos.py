@@ -29,7 +29,7 @@
 # 3. Cargar las tablas en **DuckDB** y responder preguntas con **SQL**.
 # 4. Escribir controles de calidad que hagan fallar el pipeline si los datos cambian de forma inesperada.
 #
-# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja.
+# **El flujo del capítulo.** Los puntos recorren el camino de los datos; cada caja indica la sección (§) donde se trabaja. El diagrama es el del capítulo de seguridad alimentaria: aquí cada número aumenta en uno, porque la sección 1 se dedica a la consulta.
 #
 # :::{iframe} https://mromerot.github.io/cienciometria/flujo-01-pipeline.html
 # :class: flujo flujo-320
@@ -62,15 +62,48 @@ from cienciometria.temas import tema
 
 T = tema("desastres")          # consulta y carpetas de este flujo temático
 CONSULTA, ANIOS, PROCESADOS = T.consulta, T.anios, T.procesados
-print("Consulta:", CONSULTA)
 print("Tablas en:", PROCESADOS.relative_to(PROCESADOS.parents[2]))
 
 pd.set_option("display.max_colwidth", 80)
 
 # %% [markdown]
-# ## 1. Ingesta: una consulta por país
+# ## 1. Una consulta de Scopus traducida a OpenAlex
 #
-# La consulta reúne tres frases en inglés: *disaster risk* (que cubre *disaster risk reduction* y *disaster risk management*), *natural hazards* y *disaster management*. El filtro combina búsqueda en título y resumen, país de afiliación de cualquier autor, años y tipo de documento. Pedimos solo los campos que vamos a usar (`select`): reduce el volumen transferido casi diez veces.
+# El corpus se define con una consulta booleana de tres bloques, escrita originalmente para Scopus:
+#
+# 1. **Amenazas** (24 términos): *flood\**, *landslide\**, *earthquake\**, *drought*, *volcan\**, *El Niño*, *wildfire\**…
+# 2. **Contexto de riesgo** (unos 140 términos): *disaster risk*, *vulnerability*, *early warning system*, *peak ground acceleration*, *humanitarian logistics*, *Sendai framework*…
+# 3. **Exclusiones** (22 términos) que retiran falsos positivos de agronomía, genética y odontología: *crop*, *gene*, *dental*, *rice*…
+#
+# Un artículo entra si menciona al menos una amenaza **y** al menos un término de contexto, **y** ninguna exclusión. Las listas viven en `cienciometria/consultas.py`. Traducir una consulta entre bases no es copiar y pegar, porque cada motor interpreta distinto los mismos símbolos:
+#
+# | Comportamiento | Scopus | OpenAlex |
+# |---|---|---|
+# | Comodines (`flood*`) | sí | solo en el modo exacto (`title_and_abstract.search.exact`) |
+# | Plurales (*storm* → *storms*) | automáticos | no en el modo exacto: se agrega `*` a la última palabra |
+# | Variantes ortográficas (*modelling* / *modeling*) | automáticas | se escriben las dos |
+# | Tildes (*niño* / *nino*) | se igualan | se igualan |
+# | Palabras clave de autor | `TITLE-ABS-KEY` las incluye | no hay campo equivalente: solo título y resumen |
+#
+# La traducción se hace con código, no a mano, para que las dos versiones salgan siempre de la misma lista:
+
+# %%
+from cienciometria.consultas import _plural, DESASTRES_AMENAZAS, DESASTRES_CONTEXTO
+ejemplos = ["storm", "vulnerability", '"early warning system"', "modelling", "flood*", '"el niño"']
+pd.DataFrame({"Scopus": ejemplos, "OpenAlex (modo exacto)": [" OR ".join(_plural(t)) for t in ejemplos]})
+
+# %%
+print(f"Amenazas: {len(DESASTRES_AMENAZAS)} términos | contexto: {len(DESASTRES_CONTEXTO)} términos")
+print(f"Consulta para OpenAlex: {len(CONSULTA):,} caracteres. Inicio:\n{CONSULTA[:240]}…")
+
+# %% [markdown]
+# :::{warning} La consulta es tan larga que OpenAlex puede cortarla
+# OpenAlex da a cada búsqueda 5 segundos; si no alcanza, responde con `meta.timed_out = true` y **resultados incompletos, sin error**. Una consulta de 4.000 caracteres con comodines sobre seis países y diez años lo supera. La solución es partirla: se descarga **un país y un año a la vez**, el cliente repite la petición si llega cortada y, si un año sigue sin responder completo (pasa con Brasil, que tiene unos 900 artículos por año), se pide por trimestres. Sin esa comprobación, el pipeline guardaría datos incompletos sin avisar.
+# :::
+#
+# ## 2. Ingesta: una consulta por país y año
+#
+# El filtro combina la búsqueda en título y resumen, el país de afiliación de cualquier autor, el año y el tipo de documento. Pedimos solo los campos que vamos a usar (`select`): reduce el volumen transferido casi diez veces.
 
 # %%
 CAMPOS = ["id", "doi", "title", "publication_year", "type", "language", "cited_by_count", "fwci",
@@ -78,11 +111,22 @@ CAMPOS = ["id", "doi", "title", "publication_year", "type", "language", "cited_b
           "primary_topic", "topics", "keywords", "sustainable_development_goals", "funders",
           "referenced_works", "abstract_inverted_index", "counts_by_year"]
 
+TRIMESTRES = [("01-01", "03-31"), ("04-01", "06-30"), ("07-01", "09-30"), ("10-01", "12-31")]
+
+def bajar(iso: str, anio: int) -> list[dict]:
+    """Un país y un año; si OpenAlex no alcanza a responder completo, por trimestres."""
+    try:
+        return oa.descargar("works", T.cache(f"corpus_{iso}_{anio}"), T.filtro(iso, anio), select=CAMPOS)
+    except RuntimeError:
+        regs = []
+        for i, (d, h) in enumerate(TRIMESTRES, 1):
+            regs += oa.descargar("works", T.cache(f"corpus_{iso}_{anio}t{i}"),
+                                 T.filtro(iso, desde=f"{anio}-{d}", hasta=f"{anio}-{h}"), select=CAMPOS)
+        return regs
+
 crudos = {}
 for iso in PAISES:
-    filtro = (f"title_and_abstract.search:{CONSULTA},authorships.countries:{iso},"
-              f"publication_year:{ANIOS[0]}-{ANIOS[1]},type:article")
-    crudos[iso] = oa.descargar("works", T.cache(f"corpus_{iso}"), filtro, select=CAMPOS)
+    crudos[iso] = [r for anio in range(ANIOS[0], ANIOS[1] + 1) for r in bajar(iso, anio)]
     print(f"{PAISES[iso]:<10} {len(crudos[iso]):>6} registros")
 
 # %% [markdown]
@@ -96,7 +140,7 @@ for iso, regs in crudos.items():
 print("Registros totales:", sum(len(v) for v in crudos.values()), "| obras únicas:", len(obras_json))
 
 # %% [markdown]
-# ## 2. Normalización en tablas
+# ## 3. Normalización en tablas
 #
 # Un registro de OpenAlex es un árbol. Para analizarlo se separa en tablas con una fila por unidad de análisis:
 #
@@ -161,7 +205,7 @@ for nombre, df in [("obras", obras), ("autorias", autorias), ("referencias", ref
     print(f"{nombre:<14} {len(df):>8} filas")
 
 # %% [markdown]
-# ## 3. Controles de calidad
+# ## 4. Controles de calidad
 #
 # Un pipeline que alimenta decisiones debe fallar en voz alta. Estos controles documentan, además, las **limitaciones** que luego van al informe técnico (el analista 2 redacta *technical reports documenting … data sources, limitations*).
 
@@ -185,7 +229,14 @@ calidad.to_frame("valor")
 # La consulta es en inglés. La producción en español y portugués con resumen solo en ese idioma («gestión del riesgo», «riesgo de desastres», «gestão de riscos») queda **subrepresentada**: es un sesgo conocido de todas las bases (Scopus y WoS lo tienen más marcado que OpenAlex). En un informe técnico esta limitación debe declararse.
 # :::
 #
-# ## 4. Persistencia: Parquet + DuckDB
+# **¿Qué trae una consulta tan amplia?** Términos como *erosion*, *drought* o *precipitation*, combinados con *impact\** o *adaptation*, también recuperan artículos de hidrología, suelos o clima que no tratan de desastres. El campo principal que OpenAlex asigna a cada artículo muestra de dónde viene el corpus: es el primer control de **precisión** de la consulta.
+
+# %%
+(obras.campo.value_counts(normalize=True).mul(100).round(1).head(10)
+     .rename_axis("campo principal (OpenAlex)").to_frame("% de obras"))
+
+# %% [markdown]
+# ## 5. Persistencia: Parquet + DuckDB
 #
 # Parquet es el formato de intercambio (columnar y comprimido). DuckDB permite consultar esas tablas con SQL sin montar un servidor; lo mismo escala a la base completa de OpenAlex (capítulo 10).
 
@@ -202,7 +253,7 @@ for nombre in tablas:
 con.sql("SHOW TABLES")
 
 # %% [markdown]
-# ## 5. Preguntas en SQL
+# ## 6. Preguntas en SQL
 #
 # **Producción por país y año.** Conteo completo: una obra cuenta una vez para cada país participante.
 
@@ -239,34 +290,16 @@ con.sql("""
 """).df()
 
 # %% [markdown]
-# ## 6. Opcional: la misma ingesta desde Scopus
+# ## 7. La misma consulta en Scopus
 #
-# La API de Elsevier (Scopus Search) exige una clave institucional y sus términos **prohíben redistribuir los datos**. Por eso esta celda solo corre si existe la variable `SCOPUS_API_KEY` y guarda el resultado en `datos/privados/`, que está fuera de git. La consulta equivalente usa la sintaxis de búsqueda avanzada de Scopus.
-
-# %%
-import os, requests
-from cienciometria import PRIVADOS
-
-if os.environ.get("SCOPUS_API_KEY"):
-    q = (f'TITLE-ABS-KEY({T.consulta_scopus}) '
-         'AND AFFILCOUNTRY(Colombia) AND PUBYEAR > 2014 AND PUBYEAR < 2025 AND DOCTYPE(ar)')
-    r = requests.get("https://api.elsevier.com/content/search/scopus",
-                     params={"query": q, "count": 25},
-                     headers={"X-ELS-APIKey": os.environ["SCOPUS_API_KEY"], "Accept": "application/json"})
-    d = r.json()["search-results"]
-    print("Scopus — total de resultados:", d["opensearch:totalResults"])
-    (PRIVADOS / "scopus_desastres_muestra_CO.json").write_text(json.dumps(d, ensure_ascii=False))
-    n_openalex = len(crudos["CO"])
-    print(f"OpenAlex — total para Colombia: {n_openalex}")
-else:
-    print("Sin SCOPUS_API_KEY: se omite la comparación con Scopus.")
+# La consulta original es de Scopus. Su ejecución allí, los conteos por país y año y el solapamiento por DOI con este corpus están en el [capítulo 3](03-scopus.ipynb).
 
 # %% [markdown]
 # ## Ejercicios
 #
-# 1. **Ampliar la consulta.** Agrega frases como `"early warning"`, `"flood risk"` o `"seismic risk"` a la consulta y vuelve a correr el pipeline. ¿Cuántas obras nuevas entran y qué temas principales traen? ¿Cambian el corpus o solo lo agrandan?
+# 1. **Un comodín mal puesto.** La consulta original de Scopus decía `vulcan*`, que no encuentra *volcano* ni *volcanic*; el libro usa `volcan*`. Con `oa.agrupar()` o un filtro con `per_page=1`, compara para Colombia cuántos artículos devuelven `vulcan*` y `volcan*`. ¿Qué otro término de la lista podría tener un problema parecido?
 # 2. **SQL de colaboración.** Escribe una consulta que calcule, por país, el porcentaje de obras con al menos un coautor de fuera de América Latina.
-# 3. **Cobertura comparada.** Si tienes acceso a Scopus o Dimensions, corre la misma consulta allí y compara el número de registros y el solapamiento de DOI con OpenAlex. Redacta un párrafo de limitaciones para un informe técnico.
+# 3. **Cobertura comparada.** Si tienes acceso a Scopus, corre `T.consulta_scopus` allí y compara el número de registros y el solapamiento de DOI con OpenAlex. Redacta un párrafo de limitaciones para un informe técnico.
 # 4. **Robustez.** Agrega un control con `verificar()` que falle si más del 30 % de las obras no tiene resumen.
 # 5. **Solapamiento entre temas.** Carga `obras.parquet` de los dos flujos (`tema("agro")` y `tema("desastres")`) y cuenta cuántos `work_id` comparten. ¿De qué tratan esos artículos?
 #
