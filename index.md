@@ -30,7 +30,7 @@ A continuación encontrarás el contenido del libro y la relación de cada capí
 
 ::::{grid} 1 2 2 3
 
-:::{card} 🧭 Introducción
+:::{card} Introducción
 :link: capitulos/00-fundamentos.md
 :footer: Todas las secciones
 
@@ -43,84 +43,84 @@ Campos, leyes clásicas, indicadores y fuentes de datos.
 
 ::::{grid} 1 2 2 3
 
-:::{card} 🛢️ 1. Pipeline de datos y SQL
+:::{card} 1. Pipeline de datos y SQL
 :link: capitulos/01-pipeline-datos.ipynb
 :footer: Analista 2
 
 De la API de OpenAlex a siete tablas en DuckDB.
 :::
 
-:::{card} 📊 2. Indicadores y perfiles de país
+:::{card} 2. Indicadores y perfiles de país
 :link: capitulos/02-indicadores.ipynb
 :footer: Analistas 1 y 2
 
 Conteo fraccionado, FWCI, top 10 %, Lotka y Bradford.
 :::
 
-:::{card} 🕸️ 3. Redes de colaboración y citas
+:::{card} 3. Redes de colaboración y citas
 :link: capitulos/03-redes.ipynb
 :footer: Analistas 1 y 2
 
 Países, instituciones, cocitación y comunidades de Leiden.
 :::
 
-:::{card} 🧠 4. Texto, temas y aprendizaje automático
+:::{card} 4. Texto, temas y aprendizaje automático
 :link: capitulos/04-nlp-temas.ipynb
 :footer: Analistas 1 y 2
 
 spaCy, NMF y un clasificador validado.
 :::
 
-:::{card} 🏛️ 5. De la ciencia a la política
+:::{card} 5. De la ciencia a la política
 :link: capitulos/05-ciencia-politica.ipynb
 :footer: Analistas 1 y 2
 
 Réplica abierta de Overton y altmetría con Wikipedia.
 :::
 
-:::{card} 📜 6. Documentos de política a escala
+:::{card} 6. Documentos de política a escala
 :link: capitulos/06-textos-politica.ipynb
 :footer: Analista 1
 
 Marcos discursivos, red de actores y difusión de conceptos.
 :::
 
-:::{card} 🔍 7. Atribución y monitoreo
+:::{card} 7. Atribución y monitoreo
 :link: capitulos/07-atribucion-monitoreo.ipynb
 :footer: Analista 1
 
 *Process tracing* bayesiano y marco de monitoreo.
 :::
 
-:::{card} 📈 8. Tableros
+:::{card} 8. Tableros
 :link: capitulos/08-tableros.ipynb
 :footer: Analista 2
 
 Tablero HTML y modelo en estrella para Power BI o Tableau.
 :::
 
-:::{card} 🧮 9. Bibliometría en R
+:::{card} 9. Bibliometría en R
 :link: capitulos/09-bibliometrix-r.ipynb
 :footer: Analista 2
 
 bibliometrix, tidyverse, ggplot2 e igraph.
 :::
 
-:::{card} ☁️ 10. Big data y nube
+:::{card} 10. Big data y nube
 :link: capitulos/10-big-data-nube.ipynb
 :footer: Analista 2
 
 El snapshot completo de OpenAlex en S3 con DuckDB.
 :::
 
-:::{card} 🗂️ 11. Del cuaderno al portafolio
+:::{card} 11. Del cuaderno al portafolio
 :link: capitulos/11-portafolio.md
 :footer: Analistas 1 y 2
 
 Qué mostrar de cada competencia y preguntas técnicas.
 :::
 
-:::{card} 🌎 12. Case study (English)
+:::{card} 12. Case study (English)
 :link: capitulos/12-case-study.md
 :footer: Analistas 1 y 2
 
@@ -133,28 +133,28 @@ Estudio de caso de dos páginas con las cifras del libro.
 
 ::::{grid} 1 2 2 3
 
-:::{card} 🌋 Introducción
+:::{card} Introducción
 :link: desastres/00-introduccion.md
 :footer: Analistas 1 y 2
 
 Pregunta, alcance del corpus y estado del flujo.
 :::
 
-:::{card} 🛢️ 1. Pipeline de datos y SQL
+:::{card} 1. Pipeline de datos y SQL
 :link: desastres/01-pipeline-datos.ipynb
 :footer: Analista 2
 
 20.806 artículos sobre desastres, de una consulta de Scopus traducida.
 :::
 
-:::{card} 📊 2. Indicadores y perfiles de país
+:::{card} 2. Indicadores y perfiles de país
 :link: desastres/02-indicadores.ipynb
 :footer: Analistas 1 y 2
 
 Los mismos indicadores y perfiles, para desastres.
 :::
 
-:::{card} 🔎 3. Scopus
+:::{card} 3. Scopus
 :link: desastres/03-scopus.ipynb
 :footer: Analista 2
 
@@ -167,14 +167,14 @@ La consulta original en Scopus y su solapamiento con OpenAlex.
 
 ::::{grid} 1 2 2 3
 
-:::{card} 🧰 Stack tecnológico
+:::{card} Stack tecnológico
 :link: acerca/stack.md
 :footer: Acerca de
 
 Lenguajes, backend de datos, frontend MyST y publicación.
 :::
 
-:::{card} ⚙️ Entorno, claves y Git
+:::{card} Entorno, claves y Git
 :link: acerca/entorno.md
 :footer: Acerca de
 

@@ -71,7 +71,8 @@ flowchart LR
 | Banner de portada | Canvas con JavaScript (red de citas animada) |
 | Diagramas interactivos | HTML + SVG + JavaScript sin bibliotecas (diagrama de Venn, leyes clásicas, mapa de dependencias, entrenador) |
 | Flujos animados | SVG + CSS generados con Python (`flujos/generar.py`); respetan la preferencia de reducir movimiento |
-| Estilos | `banner/banner.css`, cargado por el tema del libro |
+| Estilos | `banner/banner.css` + íconos, unidos por `estilo/construir_css.py` en `estilo/cienciometria.css`, que carga el tema del libro |
+| Íconos | Lucide (licencia ISC) como máscaras CSS en el menú, las tarjetas y los títulos de la portada; se animan al pasar el cursor, sin JavaScript |
 | Diagramas en el texto | Mermaid (como el de esta página) |
 
 ## Entorno y reproducibilidad
