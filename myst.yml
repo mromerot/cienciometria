@@ -26,6 +26,9 @@ project:
     - flujos/flujo-07-atribucion-monitoreo.html
     - flujos/flujo-08-tableros.html
     - flujos/flujo-10-big-data-nube.html
+    - sector-publico/rv-politica-publica.html
+    - sector-publico/podcast-politica-publica.html
+    - sector-publico/audio/politica-publica.mp3
   jupyter: true
   exclude:
     - README.md
@@ -33,6 +36,7 @@ project:
     - salidas/**
     - datos/**
     - fuentes/**
+    - sector-publico/audio/**
   toc:
     - file: index.md
     - file: capitulos/00-fundamentos.md
@@ -64,6 +68,9 @@ project:
         - file: desastres/01-pipeline-datos.ipynb
         - file: desastres/02-indicadores.ipynb
         - file: desastres/03-scopus.ipynb
+    - title: Sector público
+      children:
+        - file: sector-publico/politica-publica.md
     - title: Acerca de este sitio
       children:
         - file: acerca/stack.md
@@ -74,3 +81,5 @@ site:
     folders: true
     logo_text: Cienciometría para CTI
     style: ./estilo/cienciometria.css
+  parts:
+    navbar_end: ./partes/traducir.md

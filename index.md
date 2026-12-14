@@ -163,6 +163,19 @@ La consulta original en Scopus y su solapamiento con OpenAlex.
 
 ::::
 
+## Sector público
+
+::::{grid} 1 2 2 3
+
+:::{card} Política pública
+:link: sector-publico/politica-publica.md
+:footer: Analista 1
+
+Qué es en Colombia, cómo se construye y se valida, del municipio a la nación y los marcos internacionales.
+:::
+
+::::
+
 ## Acerca de este sitio
 
 ::::{grid} 1 2 2 3

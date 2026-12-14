@@ -29,6 +29,8 @@ jobs:
       # Los cuadernos se publican con las salidas guardadas: la ejecución requiere claves de API y descargas pesadas
       - name: Compilar HTML
         run: myst build --html
+      - name: Botón de traducción a la página actual
+        run: python3 estilo/inyectar_traductor.py _build/html
       - name: Incluir el tablero interactivo
         run: mkdir -p _build/html/tablero && cp salidas/tablero_cti.html _build/html/tablero/index.html
       - uses: actions/upload-pages-artifact@v3

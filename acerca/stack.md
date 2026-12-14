@@ -73,6 +73,7 @@ flowchart LR
 | Flujos animados | SVG + CSS generados con Python (`flujos/generar.py`); respetan la preferencia de reducir movimiento |
 | Estilos | `banner/banner.css` + íconos, unidos por `estilo/construir_css.py` en `estilo/cienciometria.css`, que carga el tema del libro |
 | Íconos | Lucide (licencia ISC) como máscaras CSS en el menú, las tarjetas y los títulos de la portada; se animan al pasar el cursor, sin JavaScript |
+| Traducción | Botón «English» en la barra superior: abre la página actual traducida por Google Translate (un script corto, `estilo/traducir.js`, ajusta el enlace) |
 | Diagramas en el texto | Mermaid (como el de esta página) |
 
 ## Entorno y reproducibilidad

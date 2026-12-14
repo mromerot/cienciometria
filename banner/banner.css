@@ -64,3 +64,12 @@
 .entrenador iframe { border-radius: 12px; border: 0; }
 .entrenador figcaption { display: none; }
 .entrenador-640 .relative { aspect-ratio: 920 / 640; }
+
+/* Resumen visual y pódcast del artículo de Sector público (iframes con sector-publico/*.html) */
+.rv-libro, .pod-libro { margin: 0.5rem 0 1.5rem 0 !important; line-height: 0; }
+.rv-libro .relative, .pod-libro .relative { padding-bottom: 0 !important; width: 100% !important; }
+.rv-libro iframe, .pod-libro iframe { border-radius: 12px; border: 0; }
+.rv-libro figcaption, .pod-libro figcaption { display: none; }
+.pod-libro .relative { height: 96px !important; }
+.rv-libro .relative { height: 1420px !important; }
+@media (max-width: 600px) { .rv-libro .relative { height: 2300px !important; } }

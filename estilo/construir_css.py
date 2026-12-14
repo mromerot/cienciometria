@@ -35,6 +35,7 @@ PAGINAS = {
     "desastres/pipeline-datos": ("database", "rebotar"),
     "desastres/indicadores": ("chart-column", "subir"),
     "desastres/scopus": ("arrow-left-right", "oleaje"),
+    "sector-publico/politica-publica": ("scale", "balancear"),
     "acerca/stack": ("layers", "subir"),
     "acerca/entorno": ("cog", "girar"),
 }
@@ -46,6 +47,7 @@ CARPETAS = {
     "Comunicar y escalar": ("presentation", "rebotar"),
     "Portafolio": ("briefcase", "balancear"),
     "Desastres": ("triangle-alert", "sacudir"),
+    "Sector público": ("building-2", "subir"),
     "Acerca de este sitio": ("info", "rebotar"),
 }
 # título de sección en la portada (id del h2) -> ícono de su carpeta
@@ -53,6 +55,7 @@ TITULOS = {
     "introducci-n": ("compass", "girar"),
     "seguridad-alimentaria-e-innovaci-n-agr-cola": CARPETAS["Seguridad alimentaria e innovación agrícola"],
     "desastres": CARPETAS["Desastres"],
+    "sector-p-blico": CARPETAS["Sector público"],
     "acerca-de-este-sitio": CARPETAS["Acerca de este sitio"],
 }
 INICIO = ("house", "rebotar")  # primera entrada del sidebar (la portada)
@@ -133,7 +136,17 @@ def reglas() -> str:
         # entrada escalonada de las tarjetas de la portada
         *[f".myst-grid > a.myst-card:nth-child({i}) .myst-card-title::before {{ animation-delay: {0.05 * i:.2f}s; }}" for i in range(2, 13)],
     ]
-    fin = "@media (prefers-reduced-motion: reduce) { .myst-primary-sidebar *::before, .myst-card-title::before, article h2::before { animation: none !important; } }"
+    # botón de traducción (parte navbar_end, partes/traducir.md): ícono languages y forma de botón
+    tr = ':is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href*="translate.goog"]'
+    comunes += [
+        f"{tr} {{ display: inline-flex; align-items: center; gap: .4em; padding: .3em .8em; border: 1px solid var(--ic-acento); "
+        "border-radius: 999px; color: var(--ic-acento); font-size: .875rem; font-weight: 500; text-decoration: none; }",
+        f"{tr}:is(:hover,:focus-visible) {{ background: var(--ic-acento); color: #fff; }} html.dark {tr}:is(:hover,:focus-visible) {{ color: #0b1f1d; }}",
+        f"{tr} > svg {{ display: none; }}",
+        f"{tr}::before {{ {base} width: 1.1em; height: 1.1em; }}",
+    ]
+    r += mascara(tr, "languages", "balancear", hover=f"{tr}:is(:hover,:focus-visible)")
+    fin = "@media (prefers-reduced-motion: reduce) { .myst-primary-sidebar *::before, .myst-card-title::before, article h2::before, a[href*=\"translate.goog\"]::before { animation: none !important; } }"
     return "\n".join([ANIMACIONES.strip(), *comunes, *r, fin]) + "\n"
 
 
