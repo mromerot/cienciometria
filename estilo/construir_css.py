@@ -35,7 +35,6 @@ PAGINAS = {
     "desastres/pipeline-datos": ("database", "rebotar"),
     "desastres/indicadores": ("chart-column", "subir"),
     "desastres/scopus": ("arrow-left-right", "oleaje"),
-    "sector-publico/politica-publica": ("scale", "balancear"),
     "acerca/stack": ("layers", "subir"),
     "acerca/entorno": ("cog", "girar"),
 }
@@ -47,7 +46,6 @@ CARPETAS = {
     "Comunicar y escalar": ("presentation", "rebotar"),
     "Portafolio": ("briefcase", "balancear"),
     "Desastres": ("triangle-alert", "sacudir"),
-    "Sector público": ("building-2", "subir"),
     "Acerca de este sitio": ("info", "rebotar"),
 }
 # título de sección en la portada (id del h2) -> ícono de su carpeta
@@ -55,7 +53,6 @@ TITULOS = {
     "introducci-n": ("compass", "girar"),
     "seguridad-alimentaria-e-innovaci-n-agr-cola": CARPETAS["Seguridad alimentaria e innovación agrícola"],
     "desastres": CARPETAS["Desastres"],
-    "sector-p-blico": CARPETAS["Sector público"],
     "acerca-de-este-sitio": CARPETAS["Acerca de este sitio"],
 }
 INICIO = ("house", "rebotar")  # primera entrada del sidebar (la portada)
