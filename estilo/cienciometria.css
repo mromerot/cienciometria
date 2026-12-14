@@ -71,8 +71,8 @@
 .rv-libro iframe, .pod-libro iframe { border-radius: 12px; border: 0; }
 .rv-libro figcaption, .pod-libro figcaption { display: none; }
 .pod-libro .relative { height: 96px !important; }
-.rv-libro .relative { height: 1420px !important; }
-@media (max-width: 600px) { .rv-libro .relative { height: 2300px !important; } }
+.rv-libro .relative { height: 1450px !important; }
+@media (max-width: 600px) { .rv-libro .relative { height: 2540px !important; } }
 
 /* Animaciones de los íconos (las mismas del portal mromerot.github.io) */
 @keyframes ic-sacudir { 0%,100% { transform: rotate(0) } 20% { transform: rotate(-12deg) } 40% { transform: rotate(10deg) } 60% { transform: rotate(-6deg) } 80% { transform: rotate(4deg) } }

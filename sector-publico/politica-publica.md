@@ -26,7 +26,7 @@ kn:
 
 **Pregunta central:** ¿Qué es una política pública en Colombia, cómo se construye, cómo se valida y cómo se articula del municipio a la nación y con los marcos internacionales?
 
-**Resumen:** En Colombia una política pública no es un tipo de norma sino un curso de acción del Estado frente a un problema público, que se expresa en instrumentos de fuerza muy distinta: una ley, un documento CONPES, un plan de desarrollo, un decreto, una ordenanza o un acuerdo municipal. Este artículo reconstruye, desde la Constitución de 1991 y las leyes orgánicas, cómo se forma la agenda, quién formula y aprueba, qué controles validan la política y cómo se encadenan los niveles nacional, departamental y municipal con los compromisos internacionales. Concluye que la validación jurídica y la técnica están bien definidas, pero la evaluación de resultados y la articulación entre niveles son los eslabones débiles, y ofrece una guía para que la evidencia de CTI llegue al instrumento y al momento correctos.
+**Resumen:** En Colombia una política pública no es un tipo de norma sino un curso de acción del Estado frente a un problema público, que se expresa en instrumentos de fuerza muy distinta: una ley, un documento CONPES, un plan de desarrollo, un decreto, una ordenanza o un acuerdo municipal. Este artículo reconstruye, desde la Constitución de 1991 y las leyes orgánicas, cómo se forma la agenda, quién formula y aprueba, qué controles validan la política y cómo se encadenan los niveles nacional, departamental y municipal con los compromisos internacionales. Muestra además que los resultados dependen de la evidencia, la incidencia, el poder, las instituciones y la implementación, no solo del diseño. Concluye que la validación jurídica y la técnica están bien definidas, pero la evaluación de resultados y la articulación entre niveles son los eslabones débiles, y ofrece una guía para que la evidencia de CTI llegue al instrumento y al momento correctos.
 
 **Fuentes verificadas el:** 2026-12-13  ·  **Palabras clave:** política pública, CONPES, plan de desarrollo, descentralización, bloque de constitucionalidad, Agenda 2030
 :::
@@ -239,6 +239,45 @@ La teoría ofrece varias explicaciones de cómo se hacen las políticas, y cada 
 
 **La política basada en evidencia y su crítica.** El movimiento de la *evidence-based policy* pide que las decisiones se apoyen en la mejor evidencia disponible, idealmente en evaluaciones rigurosas. Cairney (2016) responde que la evidencia nunca basta por sí sola: los decisores la filtran con valores y atajos cognitivos, y quien quiera influir debe entender el proceso político, contar historias y aprovechar las ventanas de oportunidad (*reportado*). Esta crítica independiente es central para este libro, que mide cuánta ciencia llega a la política.
 
+(pp-resultados)=
+### Evidencia, incidencia, poder e instituciones: qué explica los resultados
+
+El ciclo de política dice *por dónde* pasa una política, pero no explica *por qué* una política produce los resultados que produce. Esos resultados dependen de cuatro fuerzas que actúan en todos los momentos del ciclo: la evidencia disponible, la incidencia de quienes la promueven, el poder de los actores y las reglas institucionales que encauzan sus decisiones. La literatura las estudia por separado; aquí se presentan juntas porque en la práctica se combinan.
+
+:::{note} 1. Evidencia: tiene varios usos, y el instrumental es el menos común
+Weiss (1979) distinguió varios modos en que la investigación entra en las decisiones. El **uso instrumental** (un estudio resuelve una decisión concreta) es el que se espera y el menos frecuente. El **uso conceptual**, en que la investigación cambia poco a poco cómo se entiende un problema, es más común y más difícil de rastrear. El **uso político o simbólico**, en que se cita un estudio para legitimar una decisión ya tomada, también es frecuente (*reportado*). Una revisión sistemática de las barreras y los facilitadores del uso de evidencia encontró que los factores más citados son el acceso oportuno a investigación pertinente y el contacto y la colaboración entre investigadores y decisores (Oliver et al., 2014) (*reportado*).
+
+**En Colombia.** Las evaluaciones que encarga el DNP por medio de SINERGIA son el canal formal de uso instrumental. Los diagnósticos de los documentos CONPES son el lugar donde más se ve el uso conceptual y el simbólico: allí se citan estudios para justificar el problema y la intervención (*inferido* de la estructura de los documentos; no se midió aquí).
+
+**Consecuencia para este libro.** Contar las citas a la ciencia en los documentos de política (capítulos 5 y 6) mide sobre todo el uso simbólico y el conceptual visible. Un artículo citado no prueba que haya cambiado la decisión, y un artículo no citado pudo haber influido (*inferido*).
+:::
+
+:::{note} 2. Incidencia: la evidencia necesita quien la lleve
+La incidencia es la acción organizada para influir en una decisión pública. Kingdon (1984) llamó **emprendedores de políticas** a quienes invierten tiempo, reputación y recursos en asociar una solución con un problema y esperan la ventana de oportunidad para impulsarla. Cairney (2016) añade que quien quiera influir debe hacerlo pronto en el proceso, construir relaciones de confianza con los decisores y presentar la evidencia en relatos que conecten con sus prioridades (*reportado*). Los **intermediarios de conocimiento** (*knowledge brokers*), personas u organizaciones que traducen la investigación para los decisores y llevan las preguntas de estos a los investigadores, cumplen ese papel de manera sistemática (*reportado*).
+
+**En Colombia.** Los canales formales de incidencia son los consejos de planeación, la publicación de proyectos normativos para comentarios, las audiencias públicas en el Congreso y la rendición de cuentas. Los informales son los gremios, los centros de pensamiento, las universidades y las redes de expertos que asesoran la formulación de planes y documentos CONPES (*inferido*). La guía de la sección [Implicaciones y uso](#pp-implicaciones) es, en el fondo, una guía de incidencia.
+:::
+
+:::{note} 3. Poder: quién define el problema y quién puede vetar
+Lukes (1974) propuso tres dimensiones del poder: la de **decidir** (ganar en una votación o negociación visible), la de **impedir que algo se decida** (sacar un tema de la agenda) y la de **moldear las preferencias** (que algunos grupos ni siquiera perciban su situación como un problema). Las tres actúan en la política pública: la primera en la adopción, la segunda en la agenda y la tercera en la definición del problema (*reportado*). Tsebelis (2002) mostró que la capacidad de cambiar una política depende del número de **actores con veto** (individuales o colectivos cuyo acuerdo es necesario) y de cuán distintas son sus preferencias: cuantos más y más distantes, más estable y difícil de reformar es la política (*reportado*).
+
+**En Colombia.** Son actores con veto, según el instrumento, las mayorías del Congreso, la Corte Constitucional (que puede declarar inexequible una ley), el Ministerio de Hacienda (por la regla de impacto fiscal) y las comunidades étnicas cuando hay consulta previa (*inferido* de las normas de la sección 3). La literatura sobre clientelismo describe además cómo el intercambio de favores por apoyo político puede desviar la asignación de recursos de los planes hacia redes locales (Leal Buitrago y Dávila, 1990) (*reportado*). La Sentencia T-025 de 2004 muestra el caso contrario: un actor judicial que usa su poder para obligar a corregir una política que no protegía derechos (*documentado*).
+:::
+
+:::{note} 4. Instituciones: las reglas heredadas encauzan el cambio
+El **neoinstitucionalismo** sostiene que las reglas, formales e informales, moldean lo que los actores pueden y quieren hacer. Hall y Taylor (1996) distinguen tres variantes: la de la elección racional (las reglas fijan los incentivos), la histórica (las decisiones pasadas condicionan las futuras) y la sociológica (las organizaciones imitan lo que se considera legítimo) (*reportado*). Pierson (2000) explicó la **dependencia de la trayectoria**: cuando una política genera rendimientos crecientes (beneficiarios organizados, inversiones hechas, rutinas aprendidas), revertirla cuesta cada vez más, aunque haya alternativas mejores (*reportado*).
+
+**En Colombia.** La continuidad del DNP y del CONPES desde 1958, la estructura de transferencias del SGP y la creación de sistemas nacionales con consejos en cada nivel (gestión del riesgo, CTI) son instituciones que encauzan cada nueva política: un gobierno nuevo rara vez las reemplaza y casi siempre trabaja dentro de ellas (*inferido*). La lectura sociológica ayuda a explicar por qué muchos municipios adoptan políticas públicas por acuerdo con estructuras casi idénticas: siguen el modelo que se considera legítimo, aunque no tengan cómo financiarlo (*inferido*).
+:::
+
+:::{note} 5. De la decisión al resultado: la implementación
+Pressman y Wildavsky (1973) mostraron, en su estudio de un programa federal de empleo en Oakland, que una política aprobada y financiada puede fracasar por la simple acumulación de puntos de decisión y de actores cuyo acuerdo se necesita para ejecutarla (*reportado*). Lipsky (1980) llamó **burócratas de nivel de calle** a los funcionarios que aplican la política cara a cara con los ciudadanos (docentes, policías, trabajadores sociales): con su discrecionalidad, en la práctica *hacen* la política (*reportado*). De ahí salió el debate entre los enfoques **de arriba abajo** (la implementación es fiel o infiel al diseño) y **de abajo arriba** (los resultados se construyen en el terreno). Matland (1995) los integró: cuando hay poca ambigüedad y poco conflicto, la implementación es administrativa; con conflicto alto, es política y la decide el poder; con ambigüedad alta, es experimental y la deciden los contextos locales (*reportado*).
+
+**En Colombia.** La brecha entre la norma y la práctica que se discute abajo es, en estos términos, un problema de implementación: muchos puntos de decisión entre la nación y el municipio, capacidad local desigual y políticas ambiguas en su financiación (*inferido*).
+:::
+
+**Cómo se combinan.** Ninguna de las cuatro fuerzas basta para explicar un resultado. La evidencia sin incidencia rara vez llega a la agenda; la incidencia choca con los actores con veto; el poder actúa dentro de reglas institucionales que fijan quién decide; y la implementación filtra todo lo anterior. Para quien analiza CTI la consecuencia práctica es que medir cuánta ciencia llega a un documento es solo el primer eslabón: para explicar los resultados hay que rastrear quién llevó esa evidencia, qué actores podían vetarla y qué reglas encauzaron la decisión. Es lo que hace el rastreo de procesos (*process tracing*) del [capítulo 7](../capitulos/07-atribucion-monitoreo.ipynb) (*propuesta propia*).
+
 ### Dos debates propios de Colombia
 
 **Tecnocracia o participación.** El DNP y el CONPES le dan a la planeación colombiana una fuerte capacidad técnica y una continuidad poco común en la región. La crítica es que esa misma centralidad deja poco espacio a la deliberación: los documentos CONPES no pasan por el Congreso, y la participación en los consejos de planeación es consultiva, no decisoria (*inferido* de las normas; el debate aparece en Roth Deubel, 2002).
@@ -262,6 +301,16 @@ La tabla compara los instrumentos en los que se expresa una política pública e
 
 **Compromisos entre opciones.** El instrumento que da más fuerza (la ley) es el más lento y el más difícil de ajustar. El que da más detalle técnico y capacidad de coordinación (el CONPES) no obliga a terceros ni asegura recursos. Los planes de desarrollo son los únicos que juntan metas, recursos y seguimiento, pero duran solo cuatro años. Por eso las políticas más estables combinan instrumentos: una ley que fija el marco y crea el sistema, un plan que la ejecuta y un CONPES que coordina a los sectores. La gestión del riesgo (Ley 1523, plan nacional, planes territoriales) y la CTI (Ley 1286 de 2009, Ley 2162 de 2021 y CONPES 4069 de 2021) siguen ese patrón (*inferido*).
 
+**Qué explica los resultados: cinco lentes.** Esta segunda tabla compara las lentes de la subsección [Evidencia, incidencia, poder e instituciones](#pp-resultados) con criterios iguales para todas: **qué explica**, **mecanismo**, **pregunta para el analista** y **qué se puede medir con los métodos de este libro**. Las tres primeras columnas resumen la literatura citada (*reportado*); la última es *propuesta propia*.
+
+| Lente | Qué explica | Mecanismo | Pregunta para el analista | Qué se puede medir con este libro |
+|---|---|---|---|---|
+| Evidencia (Weiss, 1979) | Por qué la investigación pesa o no en la decisión | Usos instrumental, conceptual y simbólico | ¿Qué estudios se citan y para qué? | Citas de documentos de política a la literatura (caps. 5 y 6) |
+| Incidencia (Kingdon, 1984; Cairney, 2016) | Por qué una solución entra en la agenda en un momento dado | Emprendedores, intermediarios, ventanas de oportunidad | ¿Quién llevó la evidencia y cuándo? | Coautorías entre academia y gobierno; menciones en medios y en políticas (caps. 3 y 5) |
+| Poder (Lukes, 1974; Tsebelis, 2002) | Por qué una política se adopta, se bloquea o nunca se discute | Decidir, impedir, moldear preferencias; actores con veto | ¿Quién puede vetar y quién quedó fuera de la agenda? | Temas ausentes de la política frente a la producción científica (cap. 4) |
+| Instituciones (Hall y Taylor, 1996; Pierson, 2000) | Por qué las políticas cambian poco y se parecen entre sí | Incentivos, dependencia de la trayectoria, imitación | ¿Qué reglas heredadas encauzan la decisión? | Similitud textual entre políticas de distintos territorios (cap. 6) |
+| Implementación (Pressman y Wildavsky, 1973; Lipsky, 1980; Matland, 1995) | Por qué una política aprobada no produce el resultado esperado | Puntos de decisión, discrecionalidad, ambigüedad y conflicto | ¿Dónde se perdió la política entre el diseño y el terreno? | Seguimiento de compromisos y atribución (cap. 7) |
+
 (pp-sintesis)=
 ## Síntesis crítica
 
@@ -270,6 +319,8 @@ La tabla compara los instrumentos en los que se expresa una política pública e
 **Consensos** (*alta confianza*, porque están en la Constitución y las leyes orgánicas): el plan de desarrollo es el instrumento central de todos los niveles; las competencias son compartidas entre niveles; la consulta previa es obligatoria cuando hay afectación directa a pueblos étnicos; y los tratados de derechos humanos forman parte del bloque de constitucionalidad.
 
 **Controversias:** cuánto debe pesar la deliberación frente a la técnica; si los documentos CONPES, que no pasan por el Congreso, tienen suficiente legitimidad democrática; y cuánto deben intervenir los jueces en el diseño de políticas.
+
+**Qué explica los resultados.** La literatura coincide en que los resultados de una política no se deducen de su diseño: dependen de cómo se combinan la evidencia, la incidencia, el poder, las instituciones y la implementación (*reportado*). En Colombia, los actores con veto están claramente definidos por las normas, pero el peso de la incidencia informal y del clientelismo en los resultados es difícil de medir y no se midió aquí.
 
 **Eslabones débiles** (*confianza media*: es una inferencia de la estructura normativa y de la literatura citada, no una medición): la evaluación de resultados (SINERGIA cubre bien el nivel nacional, pero las evaluaciones de impacto son pocas en relación con el número de políticas) y la articulación vertical (los municipios pequeños tienen poca capacidad técnica para formular y seguir políticas propias).
 
@@ -294,6 +345,7 @@ La tabla compara los instrumentos en los que se expresa una política pública e
 
 - **Para medir la influencia de la ciencia en la política**, como en los capítulos [5](../capitulos/05-ciencia-politica.ipynb) y [6](../capitulos/06-textos-politica.ipynb), conviene distinguir el tipo de documento: una cita en una ley, en un CONPES o en un plan territorial no significa lo mismo, por la fuerza jurídica y la financiación que tiene cada instrumento (ver la tabla del [Análisis comparativo](#pp-comparativo)).
 - **Para construir un corpus colombiano de documentos de política**, las fuentes son la base documental de la Secretaría del Senado (leyes), el gestor normativo de la Función Pública, el sistema SUIN-Juriscol del Ministerio de Justicia y la página de documentos CONPES del DNP. Los textos territoriales están dispersos en las páginas de gobernaciones, alcaldías, asambleas y concejos.
+- **Para explicar por qué una política dio o no resultados**, no basta con contar citas: usa las cinco lentes del [Análisis comparativo](#pp-comparativo) y rastrea quién llevó la evidencia, quién podía vetarla y dónde se perdió en la implementación (capítulo 7).
 - **Para la gestión del riesgo de desastres**, el punto de entrada son los planes municipales de gestión del riesgo y su integración con el POT. Para **CTI**, son el CONPES 4069 de 2021 y los planes y acuerdos departamentales de CTI, con la asignación de regalías para CTI como fuente de financiación.
 
 **Implicación para la investigación** (*propuesta propia*): un inventario de las políticas públicas vigentes en los tres niveles, con su instrumento, su financiación y sus citas a la literatura científica, llenaría el vacío señalado en la [Síntesis crítica](#pp-sintesis) y es factible con las herramientas de los capítulos 1, 6 y 7.
@@ -338,7 +390,7 @@ Nivel de las fuentes: **A** = norma oficial o publicación académica revisada p
 
 Una política pública en Colombia es un curso de acción del Estado ante un problema público que no tiene un procedimiento único: vive en leyes, documentos CONPES, decretos, planes de desarrollo, ordenanzas y acuerdos, y su fuerza depende del instrumento. Se construye en torno al plan de desarrollo, con el DNP y las oficinas de planeación como ejes técnicos y con la participación ciudadana y la consulta previa como requisitos. Se valida en cinco planos distintos, y se articula entre la nación, los departamentos y los municipios bajo los principios de coordinación, concurrencia y subsidiariedad. Estas afirmaciones tienen alta confianza porque están en la Constitución y las leyes orgánicas.
 
-Con confianza media, porque es una inferencia y no una medición, los eslabones débiles son la evaluación de resultados y la capacidad de los municipios pequeños. Para el analista de CTI, la implicación práctica es apuntar la evidencia al instrumento y al momento correctos, y medir su influencia distinguiendo el tipo de documento. Queda abierta la pregunta de cuánta ciencia citan los documentos de política colombianos, que los métodos de este libro permiten responder.
+Los resultados de una política no se deducen de su diseño: dependen de la evidencia, la incidencia de quienes la promueven, el poder de los actores con veto, las reglas institucionales heredadas y la implementación en el terreno. Con confianza media, porque es una inferencia y no una medición, los eslabones débiles son la evaluación de resultados y la capacidad de los municipios pequeños. Para el analista de CTI, la implicación práctica es apuntar la evidencia al instrumento y al momento correctos, y medir su influencia distinguiendo el tipo de documento. Queda abierta la pregunta de cuánta ciencia citan los documentos de política colombianos, que los métodos de este libro permiten responder.
 
 (pp-referencias)=
 ## Referencias
@@ -388,13 +440,23 @@ Con confianza media, porque es una inferencia y no una medición, los eslabones 
 - Fischer, F., y Forester, J. (Eds.) (1993). *The argumentative turn in policy analysis and planning*. Duke University Press.
 - Howlett, M., Ramesh, M., y Perl, A. (2009). *Studying public policy: Policy cycles and policy subsystems* (3.ª ed.). Oxford University Press.
 - Kingdon, J. W. (1984). *Agendas, alternatives, and public policies*. Little, Brown.
+- Hall, P. A., y Taylor, R. C. R. (1996). Political science and the three new institutionalisms. *Political Studies*, 44(5), 936-957. <https://doi.org/10.1111/j.1467-9248.1996.tb00343.x>
 - Lasswell, H. D. (1951). The policy orientation. En D. Lerner y H. D. Lasswell (Eds.), *The policy sciences* (pp. 3-15). Stanford University Press.
+- Leal Buitrago, F., y Dávila, A. (1990). *Clientelismo: el sistema político y su expresión regional*. Tercer Mundo Editores e IEPRI, Universidad Nacional de Colombia.
 - Lindblom, C. E. (1959). The science of «muddling through». *Public Administration Review*, 19(2), 79-88. <https://doi.org/10.2307/973677>
+- Lipsky, M. (1980). *Street-level bureaucracy: Dilemmas of the individual in public services*. Russell Sage Foundation.
 - Lowi, T. J. (1972). Four systems of policy, politics, and choice. *Public Administration Review*, 32(4), 298-310. <https://doi.org/10.2307/974990>
+- Lukes, S. (1974). *Power: A radical view*. Macmillan.
+- Matland, R. E. (1995). Synthesizing the implementation literature: The ambiguity-conflict model of policy implementation. *Journal of Public Administration Research and Theory*, 5(2), 145-174. <https://doi.org/10.1093/oxfordjournals.jpart.a037242>
+- Oliver, K., Innvær, S., Lorenc, T., Woodman, J., y Thomas, J. (2014). A systematic review of barriers to and facilitators of the use of evidence by policymakers. *BMC Health Services Research*, 14, 2. <https://doi.org/10.1186/1472-6963-14-2>
+- Pierson, P. (2000). Increasing returns, path dependence, and the study of politics. *American Political Science Review*, 94(2), 251-267. <https://doi.org/10.2307/2586011>
+- Pressman, J. L., y Wildavsky, A. (1973). *Implementation*. University of California Press.
 - Rodríguez Garavito, C., y Rodríguez Franco, D. (2010). *Cortes y cambio social: cómo la Corte Constitucional transformó el desplazamiento forzado en Colombia*. Dejusticia.
 - Roth Deubel, A.-N. (2002). *Políticas públicas: formulación, implementación y evaluación*. Ediciones Aurora.
 - Sabatier, P. A. (1988). An advocacy coalition framework of policy change and the role of policy-oriented learning therein. *Policy Sciences*, 21(2-3), 129-168. <https://doi.org/10.1007/BF00136406>
+- Tsebelis, G. (2002). *Veto players: How political institutions work*. Princeton University Press.
 - Velásquez Gavilanes, R. (2009). Hacia una nueva definición del concepto «política pública». *Desafíos*, 20, 149-187.
+- Weiss, C. H. (1979). The many meanings of research utilization. *Public Administration Review*, 39(5), 426-431. <https://doi.org/10.2307/3109916>
 
 :::{note} Registro de actualización
 :class: dropdown
@@ -403,6 +465,7 @@ Con confianza media, porque es una inferencia y no una medición, los eslabones 
 |---|---|---|
 | 2026-12-13 | Primera versión | Completo |
 | 2026-12-13 | Resumen visual (7 cajas y guía de uso) y pódcast de 13 min (guion de Gemini revisado contra el texto) | Complementos |
+| 2026-12-13 | Subsección «Evidencia, incidencia, poder e instituciones» (5 recuadros), tabla de cinco lentes, caja 8 del resumen visual y turnos nuevos en el pódcast, a pedido del autor | Secciones 4 a 9 |
 
 **Uso de IA:** Claude (Opus 5.5, 2026-12-13) redactó el artículo a partir del esquema y la pregunta central elegidos por el autor, con fuentes normativas y literatura clásica y sin consultar bases bibliográficas, por instrucción del autor. Se verificó que los enlaces respondan y se contrastaron con el texto oficial (Secretaría del Senado) los arts. 305 y 341 de la Constitución, el art. 40 de la Ley 152 de 1994, el art. 37 de la Ley 1523 de 2012, el art. 7 de la Ley 819 de 2003 y el objeto de las Leyes 2162 de 2021 y 2200 de 2022; esa revisión corrigió la cita de la Ley 1951 de 2019, declarada inexequible. Requiere verificación humana de: los artículos y las vigencias citados (en especial el Decreto 1081 de 2015 en lo relativo a la publicación de proyectos, y los decretos 308 de 2016 y 1499 de 2017, que se citan sin enlace directo), el Decreto Distrital 668 de 2017, las páginas de Lasswell (1951) y Lowi (1972), y las afirmaciones marcadas como *inferidas* sobre la práctica.
 :::

@@ -19,8 +19,8 @@
   .caja { border:1px solid var(--borde); border-radius:12px; padding:12px 14px 10px; background:rgba(255,255,255,.035);
           display:flex; flex-direction:column; opacity:0; transform:translateY(8px); animation:entra .5s ease forwards; }
   .caja:nth-child(2){animation-delay:.08s}.caja:nth-child(3){animation-delay:.16s}.caja:nth-child(4){animation-delay:.24s}
-  .caja:nth-child(5){animation-delay:.32s}.caja:nth-child(6){animation-delay:.40s}.caja:nth-child(7){animation-delay:.48s}
-  .accion { grid-column:1 / -1; border-color:rgba(0,184,148,.55); animation-delay:.56s; }
+  .caja:nth-child(5){animation-delay:.32s}.caja:nth-child(6){animation-delay:.40s}.caja:nth-child(7){animation-delay:.48s}.caja:nth-child(8){animation-delay:.52s}
+  .accion { grid-column:1 / -1; border-color:rgba(0,184,148,.55); animation-delay:.6s; }
   @keyframes entra { to { opacity:1; transform:none; } }
   .fila { display:flex; align-items:center; gap:10px; }
   .num { flex:none; width:26px; height:26px; border-radius:50%; display:grid; place-items:center; font-weight:700;
@@ -54,7 +54,7 @@
 <body><div id="rv">
 
 <div class="cab">
-  <h1>Política pública en Colombia, en siete ideas y una guía</h1>
+  <h1>Política pública en Colombia, en ocho ideas y una guía</h1>
   <p>¿Qué es una política pública en Colombia, cómo se construye, cómo se valida y cómo se articula del municipio a la nación y con los marcos internacionales?</p>
   <div class="leyenda">Estatus de cada idea:
     <span class="est documentado">documentado</span><span class="est reportado">reportado</span>
@@ -178,6 +178,29 @@
     <text class="ts" x="180" y="88" text-anchor="middle">confianza media: inferencia, no medición</text>
   </svg></div>
   <div class="pie"><span class="est inferido">inferido</span><a class="ir" target="_top" href="https://mromerot.github.io/cienciometria/sector-publico/politica-publica#pp-sintesis">Ir a la sección →</a></div>
+</div>
+
+<!-- 8 -->
+<div class="caja">
+  <div class="fila"><span class="num">8</span><span class="idea">5 lentes para explicar resultados</span></div>
+  <div class="frase">Evidencia, incidencia, poder, instituciones e implementación, no solo el diseño.</div>
+  <div class="graf"><svg viewBox="0 0 360 112" role="img" aria-label="Cinco fuerzas que convergen en el resultado de una política">
+    <defs><marker id="f8" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M1 1L9 5L1 9" fill="none" stroke="#6b8cc4" stroke-width="1.6"/></marker></defs>
+    <g>
+      <rect x="4" y="2" width="118" height="18" rx="5" fill="#257de0"/><text class="tb" x="63" y="15" text-anchor="middle" fill="#fff">Evidencia</text>
+      <rect x="4" y="24" width="118" height="18" rx="5" fill="#00b894"/><text class="tb" x="63" y="37" text-anchor="middle">Incidencia</text>
+      <rect x="4" y="46" width="118" height="18" rx="5" fill="#f2a600"/><text class="tb" x="63" y="59" text-anchor="middle">Poder y veto</text>
+      <rect x="4" y="68" width="118" height="18" rx="5" fill="#f47230"/><text class="tb" x="63" y="81" text-anchor="middle">Instituciones</text>
+      <rect x="4" y="90" width="118" height="18" rx="5" fill="#ee7fac"/><text class="tb" x="63" y="103" text-anchor="middle">Implementación</text>
+    </g>
+    <g fill="none" stroke="#6b8cc4" stroke-width="1.5" class="corre">
+      <path d="M124 11 C190 11 200 55 250 55" marker-end="url(#f8)"/><path d="M124 33 C190 33 200 55 250 55"/>
+      <path d="M124 55 L250 55"/><path d="M124 77 C190 77 200 55 250 55"/><path d="M124 99 C190 99 200 55 250 55"/>
+    </g>
+    <rect x="254" y="38" width="102" height="34" rx="8" fill="none" stroke="#e8eefb" class="late"/>
+    <text class="t" x="305" y="59" text-anchor="middle">Resultado</text>
+  </svg></div>
+  <div class="pie"><span class="est reportado">reportado</span><a class="ir" target="_top" href="https://mromerot.github.io/cienciometria/sector-publico/politica-publica#pp-resultados">Ir a la sección →</a></div>
 </div>
 
 <!-- acción -->
