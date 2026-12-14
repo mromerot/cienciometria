@@ -83,6 +83,10 @@ def uri_svg(icono: str) -> str:
     return "data:image/svg+xml," + quote(svg, safe=" =:/,';()-.")
 
 
+# acceso directo al portal en la barra superior (partes/traducir.md)
+PORTAL = '/* acceso directo al portal mromerot.github.io (hexágono del portal), parte navbar_end */\n:is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"] { display: inline-flex; vertical-align: middle; width: 2.1rem; height: 2.1rem; margin-right: .5rem; border-radius: 999px; font-size: 0; color: transparent; text-decoration: none; background: url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 32 36\'%3E%3Cg fill=\'none\' stroke=\'%23E77500\' stroke-width=\'2.4\' stroke-linejoin=\'round\'%3E%3Cpath d=\'M16 2 30 10v16l-14 8L2 26V10z\'/%3E%3Cpath d=\'M16 10l7 4v8l-7 4-7-4v-8z\'/%3E%3C/g%3E%3C/svg%3E") center / 1.15rem no-repeat; border: 1px solid transparent; transition: border-color .2s, transform .2s; }\n:is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"] > svg { display: none; }\n:is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"]:is(:hover,:focus-visible) { border-color: #E77500; transform: rotate(30deg); }\n@media (prefers-reduced-motion: reduce) { :is(.myst-navbar-end, .myst-primary-sidebar-navbar-end) a[href="https://mromerot.github.io/"]:is(:hover,:focus-visible) { transform: none; } }\n'
+
+
 def mascara(sel: str, icono: str, anim: str, hover: str) -> list[str]:
     u = uri_svg(icono)
     origen = f" transform-origin: {ORIGEN[anim]};" if anim in ORIGEN else ""
@@ -143,6 +147,7 @@ def reglas() -> str:
         f"{tr}::before {{ {base} width: 1.1em; height: 1.1em; }}",
     ]
     r += mascara(tr, "languages", "balancear", hover=f"{tr}:is(:hover,:focus-visible)")
+    comunes.append(PORTAL)
     fin = "@media (prefers-reduced-motion: reduce) { .myst-primary-sidebar *::before, .myst-card-title::before, article h2::before, a[href*=\"translate.goog\"]::before { animation: none !important; } }"
     return "\n".join([ANIMACIONES.strip(), *comunes, *r, fin]) + "\n"
 
