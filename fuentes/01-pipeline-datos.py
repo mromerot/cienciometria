@@ -89,7 +89,7 @@ pd.set_option("display.max_colwidth", 80)  # amplía el ancho máximo de columna
 # - Si solo quieres **probar algo puntual en este cuaderno** (por ejemplo, un país adicional solo para un ejercicio), es mejor **no** tocar `__init__.py`: define una variable local en la celda de código (p. ej. `PAISES_EXTRA = {**PAISES, "EC": "Ecuador"}`) y trabaja con esa copia, para no afectar los demás capítulos sin querer.
 
 # %% [markdown]
-# ## 1. Ingesta: una consulta por país
+# ## 1. Ingesta: datos en bruto por país
 #
 # En la base de datos Open Alex, el filtro combina la búsqueda en título y resumen, el país de afiliación de cualquier autor, los años y el tipo de documento. 
 # Pedimos solo los campos que vamos a usar con (`select`) lo cual reduce el volumen transferido casi diez veces *(ver abajo en el link la lista de potenciales campos a llamar). 
@@ -109,6 +109,8 @@ for iso in PAISES:  # recorre cada código de país del estudio (CO, BR, MX, AR,
     print(f"{PAISES[iso]:<10} {len(crudos[iso]):>6} registros")  # imprime el país y cuántos registros llegaron
 
 # %% [markdown]
+# ## 2. Deduplicar y normalizar en tablas
+#
 # Una obra con coautores de Colombia y Brasil aparece en las dos consultas. Antes de construir tablas hay que **deduplicar por identificador** y conservar en qué consultas apareció.
 
 # %%
@@ -119,8 +121,6 @@ for iso, regs in crudos.items():  # recorre cada país y su lista de registros d
 print("Registros totales:", sum(len(v) for v in crudos.values()), "| obras únicas:", len(obras_json))  # compara el total descargado con las obras únicas: la diferencia son las que aparecían en más de un país
 
 # %% [markdown]
-# ## 2. Normalización en tablas
-#
 # Un registro de OpenAlex es un **árbol**: así llega codificado como **JSON anidado** (ver Glosario), un objeto con listas y diccionarios dentro de otros, varios niveles hacia abajo. Por ejemplo, una obra (la raíz del árbol) tiene una lista `authorships`; cada autoría es a su vez un diccionario con su propio `author` y su propia lista `institutions` (porque un autor puede tener más de una institución); la obra también tiene listas separadas `topics`, `referenced_works` y `sustainable_development_goals`. Cada nivel se **ramifica** en más listas, como las ramas de un árbol.
 #
 # Ese árbol no se puede consultar con SQL tal cual —una tabla SQL espera filas planas, no listas anidadas— así que hay que **normalizarlo**: recorrer cada rama y convertirla en su propia tabla, con una fila por unidad de análisis. Esas tablas quedan solo en memoria por ahora; se guardan en disco en la sección 4:
