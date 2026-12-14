@@ -14,13 +14,6 @@
 #
 # [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/desastres/02-indicadores.ipynb)
 #
-# :::{admonition} Qué entrena este capítulo
-# :class: tip
-# - **Analista 2 (STI Data Analytics, Big Data and AI Specialist):** *Conduct large-scale bibliometric and scientometric analyses … to characterise STI portfolios* (aquí, el de riesgo de desastres).
-# - **Analista 1 (STI Policy Analysis Specialist):** *Produce … country-level STI policy profiles and comparative cross-country analyses*.
-# - **Mismo flujo, otro tema.** Repite el [capítulo 2 de seguridad alimentaria](../capitulos/02-indicadores.ipynb) sobre las tablas que produjo el [capítulo 1 de este flujo](01-pipeline-datos.ipynb).
-# :::
-#
 # **Qué vas a practicar.**
 # 1. Medir producción, crecimiento y participación con **conteo completo** y **conteo fraccionado**.
 # 2. Verificar las leyes clásicas de la bibliometría: **Lotka** (productividad de autores) y **Bradford** (dispersión en revistas).

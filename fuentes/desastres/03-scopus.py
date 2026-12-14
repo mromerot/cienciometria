@@ -14,12 +14,6 @@
 #
 # [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/desastres/03-scopus.ipynb)
 #
-# :::{admonition} Qué entrena este capítulo
-# :class: tip
-# - **Analista 2 (STI Data Analytics, Big Data and AI Specialist):** *Web of Science / Scopus APIs*; *ingesting … large STI datasets from multiple sources*.
-# - **Analista 1 (STI Policy Analysis Specialist):** declarar la **cobertura** de las fuentes, que condiciona cualquier comparación entre países.
-# :::
-#
 # **Pregunta de trabajo.** La consulta de desastres se escribió para Scopus y el [capítulo 1](01-pipeline-datos.ipynb) la tradujo a OpenAlex. ¿Cuánto se parecen los dos corpus? ¿Qué artículos están en una base y no en la otra?
 #
 # **Qué vas a practicar.**

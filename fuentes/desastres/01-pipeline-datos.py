@@ -14,13 +14,6 @@
 #
 # [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/desastres/01-pipeline-datos.ipynb)
 #
-# :::{admonition} Qué entrena este capítulo
-# :class: tip
-# - **Analista 2 (STI Data Analytics, Big Data and AI Specialist):** *Design and implement data pipelines for ingesting, cleaning and analysing large STI datasets from multiple sources*; *Experience with SQL and/or NoSQL databases*; *Web of Science / Scopus APIs*.
-# - **Analista 1 (STI Policy Analysis Specialist):** es la base de datos sobre la que se construyen los perfiles de país del capítulo 2.
-# - **Mismo flujo, otro tema.** Este cuaderno repite, paso por paso, el [capítulo 1 de seguridad alimentaria](../capitulos/01-pipeline-datos.ipynb); solo cambian la consulta y las carpetas de salida, definidas en `cienciometria.temas`.
-# :::
-#
 # **Pregunta de trabajo.** ¿Qué producen Colombia y cinco pares latinoamericanos (Brasil, México, Argentina, Chile y Perú) sobre riesgo de desastres, amenazas naturales y gestión de desastres entre 2015 y 2024?
 #
 # **Qué vas a practicar.**
