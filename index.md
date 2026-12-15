@@ -26,15 +26,45 @@ Este es un libro para el entrenamiento de dos roles de análisis de ciencia, tec
 
 A continuación encontrarás el contenido del libro y la relación de cada capítulo para el entrenamiento de cada rol.
 
-## Introducción
+## Cienciometría computacional: teoría y métodos
+
+Cinco módulos de teoría y método con un caso común: la producción en gestión del riesgo de desastres de Colombia comparada con Brasil, México, Chile, Argentina y Perú.
 
 ::::{grid} 1 2 2 3
 
-:::{card} Introducción
-:link: capitulos/00-fundamentos.md
-:footer: Todas las secciones
+:::{card} M1. Fuentes y recuperación
+:link: modulos/01-fuentes.ipynb
+:footer: Módulo base
 
-Campos, leyes clásicas, indicadores y fuentes de datos.
+Fuentes cerradas y abiertas, sesgos de cobertura y recuperación reproducible.
+:::
+
+:::{card} M2. Limpieza y normalización
+:link: modulos/02-limpieza.ipynb
+:footer: Módulo base
+
+Calidad de metadatos, deduplicación, desambiguación de autores e instituciones.
+:::
+
+:::{card} M3. Indicadores, leyes y citación
+:link: modulos/03-indicadores.ipynb
+:footer: Módulo base
+
+Lotka, Bradford y Price, teorías de la citación, normalización y métricas responsables.
+:::
+
+:::{card} M4. Redes y mapas
+:link: modulos/04-redes.ipynb
+:footer: Módulo base
+
+Coautoría, cocitación, acoplamiento, palabras asociadas y comunidades Leiden.
+:::
+
+:::{card} M5. Texto, IA y política
+:link: modulos/05-texto-politica.ipynb
+:footer: Módulo base
+
+Temas, embeddings, especialización, tendencias y uso de la ciencia en la política.
 :::
 
 ::::

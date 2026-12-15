@@ -27,8 +27,8 @@ La consulta exige que el título o el resumen mencione al menos una amenaza (*fl
 
 La consulta devolvió **20.806 artículos únicos**: Brasil participa en 9.317, México en 4.456, Chile en 3.146, Argentina en 2.419, Colombia en 1.891 y Perú en 995. Es un corpus amplio, unas cuatro veces mayor que el de seguridad alimentaria. Su precisión tiene un límite: el 11,5 % de los artículos tiene como campo principal las ciencias agrícolas y biológicas, porque términos como *drought* o *erosion* también aparecen en estudios de suelos y cultivos que no tratan de desastres.
 
-:::{note} Los conceptos están en la introducción general
-Los campos de estudio (infometría, bibliometría, cienciometría y altmetría), las leyes de Lotka y Bradford y los indicadores normalizados se explican en la [introducción del libro](../capitulos/00-fundamentos.md), que vale para todas las secciones. Aquí no se repiten.
+:::{note} La teoría y los métodos están en la sección «Cienciometría computacional»
+Los campos de estudio, las fuentes y sus sesgos, la limpieza de metadatos, las leyes de Lotka y Bradford, las teorías de la citación, los indicadores normalizados, las redes y el análisis de texto se explican en los [cinco módulos](../modulos/01-fuentes.ipynb), que usan **este mismo corpus** de desastres como caso (Colombia comparada con los otros cinco países). Aquí no se repiten.
 :::
 
 ## Capítulos de esta sección
@@ -38,9 +38,9 @@ Los campos de estudio (infometría, bibliometría, cienciometría y altmetría),
 | [1. Pipeline de datos y SQL](01-pipeline-datos.ipynb) | listo | [Capítulo 1](../capitulos/01-pipeline-datos.ipynb) |
 | [2. Indicadores y perfiles de país](02-indicadores.ipynb) | listo | [Capítulo 2](../capitulos/02-indicadores.ipynb) |
 | [3. Scopus: la consulta original](03-scopus.ipynb) | listo (requiere clave de Scopus) | [Capítulo 1, sección 6](../capitulos/01-pipeline-datos.ipynb) |
-| Redes de colaboración y citas | pendiente | [Capítulo 3](../capitulos/03-redes.ipynb) |
-| Texto, temas y aprendizaje automático | pendiente | [Capítulo 4](../capitulos/04-nlp-temas.ipynb) |
-| De la ciencia a la política | pendiente | [Capítulo 5](../capitulos/05-ciencia-politica.ipynb) |
+| Redes de colaboración y citas | aplicado a este corpus en el [Módulo 4](../modulos/04-redes.ipynb) | [Capítulo 3](../capitulos/03-redes.ipynb) |
+| Texto, temas y aprendizaje automático | aplicado a este corpus en el [Módulo 5](../modulos/05-texto-politica.ipynb) | [Capítulo 4](../capitulos/04-nlp-temas.ipynb) |
+| De la ciencia a la política | pendiente (marco en el [Módulo 5](../modulos/05-texto-politica.ipynb)) | [Capítulo 5](../capitulos/05-ciencia-politica.ipynb) |
 
 Para responder la última parte de la pregunta, la que pregunta cuánto llega a los documentos de política, hay que cambiar de fuente. En seguridad alimentaria se usan los informes insignia de la FAO. En riesgo de desastres, el equivalente natural son los informes de evaluación global (GAR) de la Oficina de las Naciones Unidas para la Reducción del Riesgo de Desastres (UNDRR) y los informes de seguimiento del Marco de Sendai. Ese capítulo está pendiente.
 

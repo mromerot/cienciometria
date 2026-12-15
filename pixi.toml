@@ -38,6 +38,7 @@ r-igraph = "*"
 jupytext = ">=1.19.7,<2"
 r-openalexr = ">=3.1.2,<4"
 pypdf = ">=7.3.1,<8"
+rapidfuzz = ">=3.14.7,<4"
 
 [activation.env]
 PYTHONPATH = "$PIXI_PROJECT_ROOT/src"
@@ -49,3 +50,21 @@ kernel = "python -m ipykernel install --sys-prefix --name cienciometria --displa
 lab = "jupyter lab"
 build = "myst build --html --execute"
 start = "myst start --execute"
+
+[pypi-dependencies]
+powerlaw = ">=2.0"
+
+# Entorno opcional «ia» (Módulo 5): embeddings y litstudy. Aparte porque torch pesa cientos de MB.
+# litstudy 1.0.6 usa bibtexparser.latexenc, que desapareció en bibtexparser 2.x: se fija <2.
+[feature.ia.dependencies]
+sentence-transformers = ">=5"
+
+[feature.ia.pypi-dependencies]
+litstudy = ">=1.0.6"
+bibtexparser = "<2"
+
+[feature.ia.tasks]
+kernel-ia = "python -m ipykernel install --sys-prefix --name cienciometria-ia --display-name 'Python (cienciometria + IA)'"
+
+[environments]
+ia = { features = ["ia"], solve-group = "default" }

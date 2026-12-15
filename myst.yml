@@ -33,9 +33,16 @@ project:
     - salidas/**
     - datos/**
     - fuentes/**
+    - diseno/**
   toc:
     - file: index.md
-    - file: capitulos/00-fundamentos.md
+    - title: "Cienciometría computacional: teoría y métodos"
+      children:
+        - file: modulos/01-fuentes.ipynb
+        - file: modulos/02-limpieza.ipynb
+        - file: modulos/03-indicadores.ipynb
+        - file: modulos/04-redes.ipynb
+        - file: modulos/05-texto-politica.ipynb
     - title: Seguridad alimentaria e innovación agrícola
       children:
         - title: Datos e indicadores

@@ -15,3 +15,7 @@ salidas/vinculos_candidatos.csv
 datos/crudos/faolex/
 datos/procesados/desastres/cti.duckdb
 datos/crudos/desastres_doi_solo_scopus_*
+
+# Configuración local del editor (ruta al entorno pixi de esta máquina)
+.vscode/
+datos/procesados/desastres/embeddings_*.npy

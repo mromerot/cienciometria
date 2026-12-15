@@ -1,0 +1,41 @@
+tabla,campo,tipo,% nulo,ejemplo
+obras,work_id,str,0.0,W2210529578
+obras,doi,str,3.3,https://doi.org/10.1007/s11069-015-2106-y
+obras,titulo,str,0.0,A Markov regime-switching framework to forecast El Niño Sout
+obras,anio,int64,0.0,2015
+obras,idioma,str,0.0,en
+obras,citas,int64,0.0,10
+obras,fwci,float64,0.0,0.0
+obras,percentil_citas,float64,0.0,0.0
+obras,top10,bool,0.0,False
+obras,acceso_abierto,bool,0.0,True
+obras,tipo_oa,str,0.0,green
+obras,revista,str,0.3,Natural Hazards
+obras,revista_id,str,0.3,S86860186
+obras,tema_principal,str,0.0,Climate variability and models
+obras,subcampo,str,0.0,Global and Planetary Change
+obras,campo,str,0.0,Environmental Science
+obras,palabras_clave,str,0.0,ENSO; Southern Oscillation Index; Markov regime switching; a
+obras,resumen,str,0.0,
+obras,n_referencias,int64,0.0,19
+obra_pais,work_id,str,0.0,W2210529578
+obra_pais,pais,str,0.0,CO
+autorias,work_id,str,0.0,W2210529578
+autorias,author_id,str,1.9,A5064280182
+autorias,autor,str,0.0,Iván Cárdenas-Gallo
+autorias,posicion,str,0.0,first
+autorias,institucion_id,str,3.8,I162096671
+autorias,institucion,str,3.8,Universidad de Los Andes
+autorias,tipo_institucion,str,3.8,education
+autorias,pais,str,3.8,CO
+referencias,work_id,str,0.0,W2210529578
+referencias,ref_id,str,0.0,W1513904014
+temas,work_id,str,0.0,W2210529578
+temas,tema,str,0.0,Climate variability and models
+temas,score,float64,0.0,0.9980000257492065
+ods,work_id,str,0.0,W2210529578
+ods,ods,str,0.0,Climate action
+ods,score,float64,0.0,0.9786999821662903
+financiadores,work_id,str,0.0,W2139813466
+financiadores,financiador,str,0.0,Massey University
+financiadores,financiador_id,str,0.0,F4320320816

@@ -18,7 +18,11 @@ RAIZ = AQUI.parent
 
 # página (final de la dirección) -> (ícono, animación)
 PAGINAS = {
-    "capitulos/fundamentos": ("compass", "girar"),
+    "modulos/fuentes": ("library", "hojear"),
+    "modulos/limpieza": ("filter", "rebotar"),
+    "modulos/indicadores": ("sigma", "subir"),
+    "modulos/redes": ("waypoints", "latir"),
+    "modulos/texto-politica": ("brain-circuit", "saltar"),
     "capitulos/pipeline-datos": ("database", "rebotar"),
     "capitulos/indicadores": ("chart-column", "subir"),
     "capitulos/redes": ("network", "latir"),
@@ -40,6 +44,7 @@ PAGINAS = {
 }
 # carpeta del sidebar (título en el toc de myst.yml) -> (ícono, animación)
 CARPETAS = {
+    "Cienciometría computacional: teoría y métodos": ("graduation-cap", "balancear"),
     "Seguridad alimentaria e innovación agrícola": ("wheat", "brisa"),
     "Datos e indicadores": ("database-zap", "latir"),
     "Texto, IA y política": ("sparkles", "saltar"),
@@ -50,7 +55,7 @@ CARPETAS = {
 }
 # título de sección en la portada (id del h2) -> ícono de su carpeta
 TITULOS = {
-    "introducci-n": ("compass", "girar"),
+    "cienciometr-a-computacional-teor-a-y-m-todos": CARPETAS["Cienciometría computacional: teoría y métodos"],
     "seguridad-alimentaria-e-innovaci-n-agr-cola": CARPETAS["Seguridad alimentaria e innovación agrícola"],
     "desastres": CARPETAS["Desastres"],
     "acerca-de-este-sitio": CARPETAS["Acerca de este sitio"],
