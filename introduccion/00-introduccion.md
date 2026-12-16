@@ -42,8 +42,8 @@ El libro persigue cuatro objetivos:
 
 El libro está pensado para dos perfiles de análisis de CTI, que la [portada](../index.md) relaciona con cada capítulo:
 
-- **Analista 1, de políticas de CTI.** Analiza procesos de política y documenta los vínculos entre productos científicos y cambios de política. Le sirven sobre todo los módulos 1, 3 y 5 y los capítulos de texto, política y atribución.
-- **Analista 2, de datos, macrodatos e IA para CTI.** Construye *pipelines*, hace bibliometría a gran escala, aplica aprendizaje automático y publica tableros. Le sirven sobre todo los módulos 2 y 4 y los capítulos de datos, R, tableros y nube.
+- **Analista de políticas de CTI.** Analiza procesos de política y documenta los vínculos entre productos científicos y cambios de política. Le sirven sobre todo los módulos 1, 3 y 5 y los capítulos de texto, política y atribución.
+- **Analista de datos, macrodatos e IA para CTI.** Construye *pipelines*, hace bibliometría a gran escala, aplica aprendizaje automático y publica tableros. Le sirven sobre todo los módulos 2 y 4 y los capítulos de datos, R, tableros y nube.
 
 También sirve a investigadores, docentes y estudiantes de posgrado que quieran evaluar la producción de un campo, a oficinas de investigación de universidades y a quienes formulan políticas de CTI y necesitan leer críticamente un indicador.
 
