@@ -1,0 +1,28 @@
+dimension,termino,Obras CO,CO 2015–19 (por 100),CO 2020–24 (por 100),Cambio CO,Región 2020–24 (por 100),Cambio región,Ventaja relativa CO,Tendencia (rho),p
+Amenaza,Inundaciones,367,19.3,21.8,1.13,22.6,1.0,0.96,0.56,0.09
+Amenaza,Sismos,339,20.8,18.1,0.87,14.2,0.94,1.28,-0.41,0.244
+Amenaza,El Niño y La Niña,259,14.6,14.7,1.01,8.6,0.93,1.7,-0.08,0.829
+Amenaza,Volcanes,247,13.7,14.1,1.03,12.2,0.81,1.16,-0.05,0.881
+Amenaza,Sequía,207,10.9,12.2,1.12,19.2,1.11,0.64,0.7,0.025
+Amenaza,Movimientos en masa,162,9.2,9.1,0.99,5.8,1.19,1.57,-0.16,0.65
+Amenaza,Amenazas costeras,88,4.5,5.3,1.16,3.3,1.07,1.59,0.21,0.556
+Amenaza,Ciclones tropicales,58,2.5,3.8,1.48,3.6,1.23,1.04,0.49,0.15
+Amenaza,Incendios forestales,46,1.3,3.5,2.73,6.5,1.72,0.54,0.78,0.008
+Amenaza,Epidemias,31,0.4,2.6,6.2,2.2,2.93,1.18,0.43,0.219
+Amenaza,Tsunami,29,2.1,1.3,0.62,2.4,0.75,0.55,-0.13,0.726
+Amenaza,Avenidas torrenciales,27,1.7,1.4,0.83,1.0,1.14,1.37,-0.09,0.803
+Amenaza,Calor extremo,19,0.1,1.7,11.97,1.8,2.61,0.92,0.93,0.0
+Amenaza,Tecnológicas,13,1.0,0.6,0.57,0.2,0.62,3.24,-0.08,0.817
+Proceso,Conocimiento del riesgo,468,27.6,25.7,0.93,23.7,1.12,1.08,-0.07,0.855
+Proceso,Reducción del riesgo,240,12.6,14.2,1.13,11.4,1.19,1.25,0.32,0.365
+Proceso,Manejo de desastres,189,10.9,10.5,0.97,11.9,1.04,0.89,-0.13,0.726
+Motor de cambio,Cambio climático,250,11.0,16.2,1.47,14.8,1.45,1.09,0.77,0.009
+Motor de cambio,Salud,138,5.8,9.1,1.57,7.9,1.37,1.15,0.66,0.038
+Motor de cambio,Infraestructura crítica,98,3.8,6.7,1.75,5.9,1.16,1.14,0.7,0.025
+Motor de cambio,Gobernanza,59,2.5,3.9,1.51,3.3,1.33,1.16,0.27,0.446
+Motor de cambio,Urbanización,53,2.7,3.2,1.19,3.5,1.03,0.93,-0.03,0.934
+Motor de cambio,Inteligencia artificial,47,1.3,3.6,2.81,2.9,4.04,1.23,0.77,0.01
+Motor de cambio,Seguridad alimentaria y recursos,41,1.1,3.1,2.74,2.1,1.35,1.47,0.54,0.108
+Motor de cambio,Demografía y migración,37,1.4,2.5,1.79,1.6,1.29,1.55,0.67,0.033
+Motor de cambio,Desigualdad y pobreza,20,0.7,1.4,1.99,1.6,1.38,0.89,0.55,0.097
+Motor de cambio,Digitalización,6,0.6,0.2,0.33,0.2,0.94,0.89,0.2,0.577

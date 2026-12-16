@@ -4,7 +4,7 @@ subtitle: "Flujo de trabajo: riesgo de desastres en América Latina"
 short_title: "Introducción"
 ---
 
-Esta sección aplica a la gestión del riesgo de desastres el mismo flujo de trabajo de la sección Seguridad alimentaria e innovación agrícola, que empieza en el [capítulo 1](../capitulos/01-pipeline-datos.ipynb). Los cuadernos son los mismos, y en cada uno cambian solo la consulta y las carpetas donde se guardan los resultados. Así, el flujo de trabajo es reutilizable: con una consulta nueva se obtienen las mismas tablas, indicadores y perfiles para otro tema, y los resultados de los dos temas se pueden comparar.
+Esta sección aplica a la gestión del riesgo de desastres el mismo flujo de trabajo de la sección Cienciometría en Seguridad alimentaria e innovación agrícola, que empieza en el [capítulo 1](../capitulos/01-pipeline-datos.ipynb). Los cuadernos son los mismos, y en cada uno cambian solo la consulta y las carpetas donde se guardan los resultados. Así, el flujo de trabajo es reutilizable: con una consulta nueva se obtienen las mismas tablas, indicadores y perfiles para otro tema, y los resultados de los dos temas se pueden comparar.
 
 ## Pregunta de trabajo
 

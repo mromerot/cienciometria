@@ -98,8 +98,9 @@ El código vive en GitHub (`mromerot/cienciometria`). Cada cambio en la rama `ma
 ```
 cienciometria/
 ├── index.md                  portada
-├── capitulos/                sección Seguridad alimentaria e innovación agrícola
-├── desastres/                sección Desastres
+├── capitulos/                sección Cienciometría en Seguridad alimentaria e innovación agrícola
+├── desastres/                sección Cienciometría en Desastres
+├── prospectiva/              sección 5. Prospectiva científica computacional en Desastres
 ├── acerca/                   sección Acerca de este sitio (stack; entorno, claves y Git)
 ├── fuentes/                  fuentes jupytext (.py / .R) de los cuadernos
 │   └── desastres/

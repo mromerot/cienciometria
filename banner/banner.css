@@ -65,3 +65,9 @@
 .entrenador figcaption { display: none; }
 .entrenador-640 .relative { aspect-ratio: 920 / 640; }
 
+
+/* Gráficos insertados de Our World in Data (artículo «Indicadores de CTI») */
+.owid { margin: 0.5rem 0 1.5rem 0 !important; line-height: 0; }
+.owid .relative { padding-bottom: 0 !important; width: 100% !important; height: auto !important; aspect-ratio: 4 / 3; }
+.owid iframe { border: 1px solid #e5e2dc; border-radius: 12px; }
+.owid figcaption { display: none; }

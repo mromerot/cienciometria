@@ -39,6 +39,7 @@ jupytext = ">=1.19.7,<2"
 r-openalexr = ">=3.1.2,<4"
 pypdf = ">=7.3.1,<8"
 rapidfuzz = ">=3.14.7,<4"
+openpyxl = ">=3.1.5,<4"
 
 [activation.env]
 PYTHONPATH = "$PIXI_PROJECT_ROOT/src"

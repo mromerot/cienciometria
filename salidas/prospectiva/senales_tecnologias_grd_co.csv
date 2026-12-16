@@ -1,0 +1,21 @@
+,Obras CO,Primer año CO,Años con presencia,CO 2015–19 (por 100),CO 2020–24 (por 100),Cambio CO,Señal CO,Top 10 % CO,Ambigüedad (entropía),Obras región,Región 2020–24 (por 100),Cambio región,Señal región,Ventaja relativa CO,Situación
+Aprendizaje automático,37,2015.0,9,1.42,2.54,1.79,Emergente,22.0,1.33,224,1.85,5.7,Emergente,1.37,Adopción temprana
+Aprendizaje profundo,18,2017.0,6,0.57,1.32,2.33,Emergente,11.0,1.33,223,1.66,2.81,Emergente,0.8,Rezago
+IA generativa y modelos de lenguaje,0,,0,0.0,0.0,,Ausente,,,10,0.08,5.87,Emergente,0.0,Sin señal
+IA explicable o informada por la física,2,2023.0,1,0.0,0.19,inf,Señal débil,50.0,0.0,9,0.08,inf,Señal débil,2.38,Sin señal
+Sensores remotos y satélites,102,2015.0,10,3.82,7.06,1.85,Emergente,20.0,1.08,1400,8.3,1.19,Estable,0.85,Rezago
+"Radar de apertura sintética (SAR, InSAR)",12,2015.0,6,0.99,0.47,0.47,Decreciente,17.0,1.12,123,0.79,1.52,Emergente,0.59,Rezago
+Drones,6,2019.0,4,0.14,0.47,3.32,Señal débil,0.0,1.01,125,0.91,2.48,Emergente,0.52,Brecha
+LiDAR,7,2017.0,4,0.57,0.28,0.5,Señal débil,0.0,1.28,97,0.62,1.53,Emergente,0.45,Brecha
+Internet de las cosas y sensores de bajo costo,13,2016.0,8,0.71,0.75,1.06,Estable,8.0,1.27,58,0.33,1.07,Estable,2.27,Adopción temprana
+Sistemas de alerta temprana,41,2015.0,10,2.12,2.45,1.15,Estable,27.0,1.22,279,1.53,0.97,Estable,1.6,Adopción temprana
+Gemelos digitales y BIM,0,,0,0.0,0.0,,Ausente,,,11,0.1,inf,Emergente,0.0,Sin señal
+Plataformas en la nube y Earth Engine,5,2018.0,4,0.42,0.19,0.44,Señal débil,0.0,1.33,66,0.53,4.73,Emergente,0.36,Brecha
+Ciencia ciudadana y redes sociales,6,2018.0,5,0.42,0.28,0.66,Señal débil,0.0,1.24,114,0.63,1.0,Estable,0.44,Brecha
+Realidad virtual y aumentada,1,2016.0,1,0.14,0.0,0.0,Señal débil,0.0,,16,0.12,2.83,Emergente,0.0,Sin señal
+Proyecciones climáticas (CMIP),12,2015.0,8,0.57,0.75,1.33,Estable,25.0,0.45,124,0.84,1.8,Emergente,0.89,Rezago
+Soluciones basadas en la naturaleza,9,2020.0,4,0.0,0.85,inf,Señal débil,22.0,0.64,94,0.7,2.75,Emergente,1.21,Señal débil propia
+Riesgo compuesto y en cascada,12,2017.0,6,0.42,0.85,1.99,Emergente,42.0,1.03,98,0.66,1.81,Emergente,1.29,Adopción temprana
+Financiamiento del riesgo,0,,0,0.0,0.0,,Ausente,,,8,0.04,0.65,Señal débil,0.0,Sin señal
+Atribución de eventos extremos,1,2023.0,1,0.0,0.09,inf,Señal débil,100.0,,4,0.02,0.65,Señal débil,4.5,Sin señal
+Flujos reproducibles y código abierto,7,2016.0,5,0.28,0.47,1.66,Señal débil,29.0,0.41,41,0.3,2.69,Emergente,1.57,Señal débil propia

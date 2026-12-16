@@ -80,9 +80,16 @@ Coautoría, cocitación, acoplamiento, palabras asociadas y comunidades Leiden.
 Temas, embeddings, especialización, tendencias y uso de la ciencia en la política.
 :::
 
+:::{card} Indicadores de CTI
+:link: modulos/06-indicadores-cti.ipynb
+:footer: Artículo
+
+Indicadores de ciencia, tecnología e innovación, manuales y rankings internacionales.
+:::
+
 ::::
 
-## Seguridad alimentaria e innovación agrícola
+## Cienciometría en Seguridad alimentaria e innovación agrícola
 
 ::::{grid} 1 2 2 3
 
@@ -172,7 +179,7 @@ Estudio de caso de dos páginas con las cifras del libro.
 
 ::::
 
-## Desastres
+## Cienciometría en Desastres
 
 ::::{grid} 1 2 2 3
 
@@ -202,6 +209,35 @@ Los mismos indicadores y perfiles, para desastres.
 :footer: Analista 2
 
 La consulta original en Scopus y su solapamiento con OpenAlex.
+:::
+
+::::
+
+## 5. Prospectiva científica computacional en Desastres
+
+Teoría y estudios de caso de prospectiva de CTI con el corpus de desastres: tendencias, tecnologías emergentes y señales débiles en Colombia frente a la región.
+
+::::{grid} 1 2 2 3
+
+:::{card} Prospectiva científica computacional
+:link: prospectiva/00-introduccion.md
+:footer: Introducción
+
+Las seis etapas de la prospectiva de CTI y cuáles se pueden calcular.
+:::
+
+:::{card} Caso 1. Tendencias
+:link: prospectiva/01-tendencias.ipynb
+:footer: Estudio de caso
+
+Amenazas, procesos, temas y motores de cambio en la investigación colombiana.
+:::
+
+:::{card} Caso 2. Emergentes y señales débiles
+:link: prospectiva/02-emergentes.ipynb
+:footer: Estudio de caso
+
+20 tecnologías, escaneo inductivo y candidatos para una consulta Delphi.
 :::
 
 ::::

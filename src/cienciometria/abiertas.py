@@ -1,9 +1,10 @@
-"""Clientes mínimos de fuentes abiertas (Crossref, OpenAIRE, ROR, OpenCitations) con caché en bruto.
+"""Clientes mínimos de fuentes abiertas con caché en bruto: Crossref, OpenAIRE, ROR, OpenCitations y,
+para los indicadores de CTI, RICYT, OCDE (MSTI), Banco Mundial y la base del Índice Mundial de Innovación (OMPI).
 
 Mismos principios que `openalex.py`:
 - Cada respuesta se guarda tal cual llega en `datos/crudos/` (JSON comprimido) antes de transformarla.
 - Si el archivo de caché existe, no se vuelve a llamar a la API: el libro se reconstruye sin conexión.
-- Sin credenciales: las cuatro APIs son abiertas. El User-Agent identifica el proyecto, no a una persona.
+- Sin credenciales: todas las fuentes son abiertas. El User-Agent identifica el proyecto, no a una persona.
 """
 from __future__ import annotations
 
@@ -134,3 +135,74 @@ def opencitations(doi: str, sentido: str = "citations") -> list[dict]:
 def en_lote(funcion, valores: Iterable[str]) -> dict[str, object]:
     """Aplica un cliente a muchos valores; cada llamada usa su propia caché."""
     return {v: funcion(v) for v in valores}
+
+
+# ---------------------------------------------------------------------------
+# Indicadores de CTI (artículo «Indicadores de CTI» de la sección de módulos)
+# ---------------------------------------------------------------------------
+RICYT = "https://app.ricyt.org/api"
+OCDE_SDMX = "https://sdmx.oecd.org/public/rest/data"
+BANCO_MUNDIAL = "https://api.worldbank.org/v2"
+GII_XLSX = {2026: "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-2000-2026-tech1.xlsx"}
+
+
+def archivo(nombre: str, url: str, extension: str, intentos: int = 6) -> Path:
+    """Descarga un archivo (CSV, XLSX…) una sola vez y devuelve su ruta en la caché en bruto."""
+    h = hashlib.sha1(url.encode()).hexdigest()[:10]
+    ruta = CRUDOS / "abiertas" / f"{nombre}__{h}.{extension}"
+    if ruta.exists():
+        return ruta
+    for i in range(intentos):
+        try:
+            r = requests.get(url, timeout=180, headers={"User-Agent": USER_AGENT})
+        except (requests.ConnectionError, requests.Timeout):
+            time.sleep(min(2 ** i, 30))
+            continue
+        if r.status_code == 200:
+            ruta.parent.mkdir(parents=True, exist_ok=True)
+            ruta.write_bytes(r.content)
+            return ruta
+        if r.status_code in (429, 500, 502, 503, 504):
+            time.sleep(min(2 ** i, 60))  # la OCDE limita a 60 consultas por hora
+            continue
+        r.raise_for_status()
+    raise RuntimeError(f"Sin respuesta tras {intentos} intentos: {url}")
+
+
+def ricyt(indicador: str, paises: Iterable[str], desde: int = 2010, hasta: int = 2024):
+    """Serie comparativa de la RICYT en formato largo: pais, serie, anio, valor (códigos ISO-2)."""
+    import pandas as pd
+    d = obtener(f"ricyt_{indicador}", f"{RICYT}/comparative/{','.join(paises)}/{desde},{hasta}/{indicador}")
+    ind = d["indicators"][0]
+    filas = [{"pais": c["id"], "serie": r["name_es"].strip(), "anio": int(a), "valor": float(v)}
+             for c in ind["countries"] for r in c["rows"] for a, v in (r.get("values") or {}).items()
+             if v not in (None, "") and desde <= int(a) <= hasta]
+    df = pd.DataFrame(filas)
+    df.attrs.update(nombre=ind["name_es"], descripcion=ind.get("description_es"), unidad=ind.get("unit"))
+    return df
+
+
+def ocde_msti(medidas: Iterable[str], desde: int = 2010):
+    """Main Science and Technology Indicators de la OCDE (dataflow DSD_MSTI@DF_MSTI) en CSV con etiquetas."""
+    import pandas as pd
+    url = (f"{OCDE_SDMX}/OECD.STI.STP,DSD_MSTI@DF_MSTI,/.A.{'+'.join(medidas)}....."
+           f"?startPeriod={desde}&dimensionAtObservation=AllDimensions&format=csvfilewithlabels")
+    return pd.read_csv(archivo("ocde_msti", url, "csv"))
+
+
+def banco_mundial(indicador: str, paises: Iterable[str], desde: int = 2010, hasta: int = 2024):
+    """Indicador de los World Development Indicators: pais (ISO-3), anio, valor."""
+    import pandas as pd
+    d = obtener(f"bm_{indicador}", f"{BANCO_MUNDIAL}/country/{';'.join(paises)}/indicator/{indicador}",
+                {"format": "json", "date": f"{desde}:{hasta}", "per_page": 2000})
+    filas = [{"pais": x["countryiso3code"], "anio": int(x["date"]), "valor": x["value"]}
+             for x in ((d[1] if isinstance(d, list) and len(d) > 1 else None) or []) if x["value"] is not None]
+    return pd.DataFrame(filas)
+
+
+def gii(edicion: int = 2026):
+    """Base del Índice Mundial de Innovación (OMPI, CC BY 4.0): (estructura, datos, economías)."""
+    import pandas as pd
+    ruta = archivo(f"gii_{edicion}", GII_XLSX[edicion], "xlsx")
+    x = pd.ExcelFile(ruta)
+    return (pd.read_excel(x, "Index Structure"), pd.read_excel(x, "Data"), pd.read_excel(x, "Economies"))

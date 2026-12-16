@@ -46,7 +46,8 @@ project:
         - file: modulos/03-indicadores.ipynb
         - file: modulos/04-redes.ipynb
         - file: modulos/05-texto-politica.ipynb
-    - title: Seguridad alimentaria e innovación agrícola
+        - file: modulos/06-indicadores-cti.ipynb
+    - title: Cienciometría en Seguridad alimentaria e innovación agrícola
       children:
         - title: Datos e indicadores
           children:
@@ -68,12 +69,17 @@ project:
           children:
             - file: capitulos/11-portafolio.md
             - file: capitulos/12-case-study.md
-    - title: Desastres
+    - title: Cienciometría en Desastres
       children:
         - file: desastres/00-introduccion.md
         - file: desastres/01-pipeline-datos.ipynb
         - file: desastres/02-indicadores.ipynb
         - file: desastres/03-scopus.ipynb
+    - title: "5. Prospectiva científica computacional en Desastres"
+      children:
+        - file: prospectiva/00-introduccion.md
+        - file: prospectiva/01-tendencias.ipynb
+        - file: prospectiva/02-emergentes.ipynb
     - title: Acerca de este sitio
       children:
         - file: acerca/stack.md
