@@ -56,7 +56,7 @@ CARPETAS = {
     "Comunicar y escalar": ("presentation", "rebotar"),
     "Portafolio": ("briefcase", "balancear"),
     "Cienciometría en Desastres": ("triangle-alert", "sacudir"),
-    "5. Prospectiva científica computacional en Desastres": ("telescope", "balancear"),
+    "Prospectiva científica computacional en Desastres": ("telescope", "balancear"),
     "Acerca de este sitio": ("info", "rebotar"),
 }
 # título de sección en la portada (id del h2) -> ícono de su carpeta
@@ -65,7 +65,7 @@ TITULOS = {
     "cienciometr-a-computacional-teor-a-y-m-todos": CARPETAS["Cienciometría computacional: teoría y métodos"],
     "cienciometr-a-en-seguridad-alimentaria-e-innovaci-n-agr-cola": CARPETAS["Cienciometría en Seguridad alimentaria e innovación agrícola"],
     "cienciometr-a-en-desastres": CARPETAS["Cienciometría en Desastres"],
-    "id-5-prospectiva-cient-fica-computacional-en-desastres": CARPETAS["5. Prospectiva científica computacional en Desastres"],
+    "prospectiva-cient-fica-computacional-en-desastres": CARPETAS["Prospectiva científica computacional en Desastres"],
     "acerca-de-este-sitio": CARPETAS["Acerca de este sitio"],
 }
 INICIO = ("house", "rebotar")  # primera entrada del sidebar (la portada)

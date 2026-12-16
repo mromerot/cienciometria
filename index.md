@@ -213,7 +213,7 @@ La consulta original en Scopus y su solapamiento con OpenAlex.
 
 ::::
 
-## 5. Prospectiva científica computacional en Desastres
+## Prospectiva científica computacional en Desastres
 
 Teoría y estudios de caso de prospectiva de CTI con el corpus de desastres: tendencias, tecnologías emergentes y señales débiles en Colombia frente a la región.
 

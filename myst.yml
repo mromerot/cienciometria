@@ -36,9 +36,7 @@ project:
     - diseno/**
   toc:
     - file: index.md
-    - title: Introducción
-      children:
-        - file: introduccion/00-introduccion.md
+    - file: introduccion/00-introduccion.md
     - title: "Cienciometría computacional: teoría y métodos"
       children:
         - file: modulos/01-fuentes.ipynb
@@ -75,7 +73,7 @@ project:
         - file: desastres/01-pipeline-datos.ipynb
         - file: desastres/02-indicadores.ipynb
         - file: desastres/03-scopus.ipynb
-    - title: "5. Prospectiva científica computacional en Desastres"
+    - title: Prospectiva científica computacional en Desastres
       children:
         - file: prospectiva/00-introduccion.md
         - file: prospectiva/01-tendencias.ipynb
