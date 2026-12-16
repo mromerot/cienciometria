@@ -23,7 +23,7 @@
 # 4. Medir el solapamiento entre fuentes y explicar sus diferencias.
 # 5. Diseñar y auditar una ecuación de búsqueda: exhaustividad frente a precisión.
 #
-# **Caso.** Producción científica en GRD de Colombia, comparada con Brasil, México, Chile, Argentina y Perú, 2015–2024. El corpus se construyó con una ecuación de Scopus de tres bloques traducida a OpenAlex (véase [Desastres, cap. 1](../desastres/01-pipeline-datos.ipynb)).
+# **Caso.** Producción científica en GRD de Colombia, comparada con Brasil, México, Chile, Argentina y Perú, 2015–2024. El corpus se construyó con una ecuación de Scopus de tres bloques traducida a OpenAlex (véase [cap. D1](../desastres/01-pipeline-datos.ipynb)).
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -93,7 +93,7 @@ obra_pais.nombre.value_counts().rename("obras").to_frame()
 #
 # ### B.2 Fuentes cerradas: Web of Science y Scopus
 #
-# **Web of Science** (Clarivate) conserva la tradición de Garfield: un núcleo de índices de citas con revistas seleccionadas por criterios editoriales, una serie histórica larga y campos curados. **Scopus** (Elsevier, 2004) indexa más revistas, en particular de ciencias sociales y de regiones no anglófonas, y añade perfiles de autor e institución. Ambas venden licencias institucionales y limitan la redistribución de los registros. Las comparaciones muestran que Scopus cubre más revistas que Web of Science y que ambas subrepresentan las ciencias sociales, las humanidades y las revistas que no publican en inglés [@mongeon2016]. Este libro no tiene acceso a la API de Web of Science, así que la describe sin usarla; con Scopus se trabaja en el [cap. 3 de desastres](../desastres/03-scopus.ipynb), que solo publica agregados porque la licencia no permite difundir los registros.
+# **Web of Science** (Clarivate) conserva la tradición de Garfield: un núcleo de índices de citas con revistas seleccionadas por criterios editoriales, una serie histórica larga y campos curados. **Scopus** (Elsevier, 2004) indexa más revistas, en particular de ciencias sociales y de regiones no anglófonas, y añade perfiles de autor e institución. Ambas venden licencias institucionales y limitan la redistribución de los registros. Las comparaciones muestran que Scopus cubre más revistas que Web of Science y que ambas subrepresentan las ciencias sociales, las humanidades y las revistas que no publican en inglés [@mongeon2016]. Este libro no tiene acceso a la API de Web of Science, así que la describe sin usarla; con Scopus se trabaja en el [cap. D3](../desastres/03-scopus.ipynb), que solo publica agregados porque la licencia no permite difundir los registros.
 #
 # ### B.3 Fuentes abiertas: OpenAlex, Crossref y OpenAIRE
 #
@@ -149,7 +149,7 @@ bloques
 #
 # **Pregunta.** ¿Cuánta producción en GRD de los seis países encuentra cada fuente y en qué no coinciden?
 #
-# **Datos de entrada.** El corpus de OpenAlex (`datos/procesados/desastres/`), los agregados de Scopus del [cap. 3 de desastres](../desastres/03-scopus.ipynb) y consultas nuevas a Crossref, OpenAIRE y OpenCitations para una muestra de obras colombianas.
+# **Datos de entrada.** El corpus de OpenAlex (`datos/procesados/desastres/`), los agregados de Scopus del [cap. D3](../desastres/03-scopus.ipynb) y consultas nuevas a Crossref, OpenAIRE y OpenCitations para una muestra de obras colombianas.
 #
 # ### C.1 OpenAlex frente a Scopus por país
 
@@ -175,7 +175,7 @@ nota(fig, "Misma ecuación de búsqueda en ambas fuentes. Fuente: OpenAlex (CC0)
 fig.show()
 
 # %% [markdown]
-# La razón es mayor que 1 en los 60 pares país–año (entre 1,08 para Chile en 2019 y más de 1,5 para Perú y Brasil): con la misma ecuación, OpenAlex recupera entre un 19 % y un 56 % más artículos. Pero un conteo mayor no dice que una fuente contenga a la otra. Para Colombia, el cruce por DOI (hecho en el [cap. 3 de desastres](../desastres/03-scopus.ipynb)) muestra el solapamiento real:
+# La razón es mayor que 1 en los 60 pares país–año (entre 1,08 para Chile en 2019 y más de 1,5 para Perú y Brasil): con la misma ecuación, OpenAlex recupera entre un 19 % y un 56 % más artículos. Pero un conteo mayor no dice que una fuente contenga a la otra. Para Colombia, el cruce por DOI (hecho en el [cap. D3](../desastres/03-scopus.ipynb)) muestra el solapamiento real:
 
 # %%
 solap = pd.read_csv(T.salidas / "scopus_solapamiento_CO.csv", index_col=0)

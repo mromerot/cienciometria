@@ -1,0 +1,21 @@
+termino,Obras CO,Primer año CO,CO 2015–19 (por 100),CO 2020–24 (por 100),Cambio CO,Señal CO,Top 10 % CO,Obras región,Región 2020–24 (por 100),Cambio región,Señal región,Ventaja relativa CO,Situación
+Sensores remotos y satélites,17,2017.0,0.77,2.35,3.05,Emergente,24.0,109,3.33,1.72,Emergente,0.71,Rezago
+Aprendizaje automático,11,2020.0,0.0,1.73,inf,Emergente,73.0,64,2.22,4.21,Emergente,0.78,Rezago
+Aprendizaje profundo,7,2021.0,0.0,1.1,inf,Señal débil,86.0,30,1.03,3.92,Emergente,1.07,Señal débil propia
+IA generativa y modelos de lenguaje,0,,0.0,0.0,,Ausente,,2,0.08,inf,Señal débil,0.0,Sin señal
+Drones,2,2024.0,0.0,0.31,inf,Señal débil,100.0,18,0.65,7.4,Emergente,0.48,Sin señal
+Agricultura de precisión e internet de las cosas,7,2021.0,0.0,1.1,inf,Señal débil,14.0,21,0.76,8.7,Emergente,1.45,Señal débil propia
+Edición génica (CRISPR),2,2020.0,0.0,0.31,inf,Señal débil,50.0,26,0.88,3.34,Emergente,0.35,Brecha
+Selección genómica y marcadores,11,2016.0,1.54,1.1,0.71,Estable,55.0,48,1.34,1.17,Estable,0.82,Rezago
+Biofortificación,3,2015.0,0.77,0.16,0.2,Señal débil,0.0,24,0.61,0.87,Estable,0.26,Brecha
+Bioinsumos y control biológico,12,2019.0,0.39,1.73,4.47,Emergente,58.0,67,2.14,2.21,Emergente,0.81,Rezago
+Proteínas alternativas,6,2021.0,0.0,0.94,inf,Señal débil,33.0,31,0.92,1.49,Estable,1.02,Señal débil propia
+Ambiente controlado y agricultura vertical,7,2017.0,0.39,0.94,2.44,Señal débil,29.0,20,0.69,3.92,Emergente,1.36,Señal débil propia
+Trazabilidad y blockchain,6,2020.0,0.0,0.94,inf,Señal débil,33.0,23,0.65,1.23,Estable,1.45,Señal débil propia
+Extensión y plataformas digitales,8,2021.0,0.0,1.26,inf,Señal débil,50.0,26,0.88,3.34,Emergente,1.43,Señal débil propia
+Modelos de cultivo,14,2015.0,2.32,1.26,0.54,Decreciente,71.0,39,1.07,1.11,Estable,1.18,En retroceso
+Servicios climáticos y alerta temprana,11,2015.0,1.16,1.26,1.08,Estable,45.0,16,0.5,1.89,Emergente,2.52,Adopción temprana
+Agricultura climáticamente inteligente,31,2016.0,5.41,2.67,0.49,Decreciente,77.0,40,1.11,1.15,Estable,2.41,En retroceso
+Agroforestería y soluciones basadas en la naturaleza,22,2015.0,1.54,2.83,1.83,Emergente,36.0,85,2.22,0.93,Estable,1.27,Adopción temprana
+Gemelos digitales,1,2021.0,0.0,0.16,inf,Señal débil,100.0,0,0.0,,Ausente,inf,Sin señal
+Flujos reproducibles y código abierto,1,2024.0,0.0,0.16,inf,Señal débil,100.0,5,0.15,1.74,Señal débil,1.07,Sin señal

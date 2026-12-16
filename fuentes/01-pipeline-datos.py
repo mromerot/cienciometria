@@ -51,6 +51,10 @@
 # - **Pipeline.** Secuencia de pasos automatizados que transforma datos de un estado a otro —aquí, de la respuesta cruda de la API hasta tablas listas para SQL— y que se detiene (en vez de seguir) si algún paso falla.
 # - **Scopus.** Base bibliográfica de Elsevier, con licencia; a diferencia de OpenAlex, sus datos no se pueden redistribuir libremente.
 # :::
+#
+# :::{note} Teoría y contexto
+# Las fuentes de datos científicos, sus sesgos de cobertura y la limpieza de metadatos se explican en el [Módulo 1](../modulos/01-fuentes.ipynb) y el [Módulo 2](../modulos/02-limpieza.ipynb), con el corpus de desastres. Este capítulo aplica esa teoría a seguridad alimentaria y no la repite.
+# :::
 
 # %% tags=["colab"]
 # Puedes clonar el libro localmente y abrirlo desde VSCode, proyecto que contiene todos los datos.
@@ -188,7 +192,7 @@ for nombre, df in [("obras", obras), ("autorias", autorias), ("referencias", ref
 # %% [markdown]
 # ## 3. Controles de calidad de las tablas normalizadas
 #
-# Un pipeline que alimenta decisiones debe seguir el principio *fail-fast*: detenerse de inmediato con un mensaje de error claro en cuanto detecta un dato inválido, en vez de seguir procesando y propagar el problema sin avisar. Estos controles documentan, además, las **limitaciones** que luego van al informe técnico (el analista 2 redacta *technical reports documenting … data sources, limitations*).
+# Un pipeline que alimenta decisiones debe seguir el principio *fail-fast*: detenerse de inmediato con un mensaje de error claro en cuanto detecta un dato inválido, en vez de seguir procesando y propagar el problema sin avisar. Estos controles documentan, además, las **limitaciones** que luego van al informe técnico.
 
 # %%
 verificar(obras.work_id.is_unique, "cada obra aparece una sola vez")  # falla si hay ids duplicados en la tabla de obras
@@ -336,3 +340,19 @@ con.close()  # cierra la conexión a DuckDB
 # :title: Entrenador socrático del capítulo 1
 # :width: 100%
 # :::
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Priem, Piwowar y Orr [@priem2022] describen OpenAlex, la base de datos que usa este libro.
+# - Visser, van Eck y Waltman [@visser2021] comparan la cobertura de Scopus, Web of Science, Dimensions, Crossref y Microsoft Academic.
+# - Zhang y colaboradores [@zhang2024oa] explican por qué faltan instituciones en OpenAlex y cómo corregirlo.
+# - Van Leeuwen y colaboradores [@vanleeuwen2001] muestran cómo el sesgo de idioma de las bases afecta las comparaciones entre países.
+#
+# ## Conclusiones
+#
+# 1. **Deduplicar es el primer paso.** Las seis consultas por país devolvieron 4.980 registros y 4.650 obras únicas: 330 obras aparecían dos o más veces porque las firman autores de varios de los seis países.
+# 2. **Tamaños muy distintos.** Brasil participa en 1.948 obras, México en 1.151, Colombia en 896, Perú en 377, Argentina en 310 y Chile en 298. Colombia pasó de 40 obras en 2015 a 167 en 2024.
+# 3. **Los límites se miden desde el inicio.** El 17,7 % de las obras no tiene resumen, el 13,0 % no está en inglés y el 5,2 % no tiene DOI. Esas cifras van a la sección de limitaciones de cualquier informe.
+# 4. **Una producción anclada en centros internacionales.** En Colombia las instituciones con más obras son el CIAT (295) y Bioversity International (150), y el principal financiador es el consorcio CGIAR (216 obras): centros internacionales con sede en el país.
+# 5. **Siete tablas alimentan el resto del libro.** Quedan en Parquet y DuckDB, y los capítulos siguientes las leen sin volver a consultar la API.

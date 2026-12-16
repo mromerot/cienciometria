@@ -31,6 +31,10 @@
 # :class: note
 # Un solo eje por gráfico; el color sigue al país y nunca cambia al filtrar; paleta validada para daltonismo; etiquetas directas o tabla junto a cada gráfico; la fuente viaja dentro de la figura; el título describe lo que se muestra, no una conclusión.
 # :::
+#
+# :::{note} Teoría y contexto
+# El diseño de tableros (público, preguntas, jerarquía visual, color y accesibilidad) se explica en el artículo [Diseño de tableros](https://mromerot.github.io/tableros/diseno-tableros/) del portal Sistema de conocimiento.
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -236,3 +240,15 @@ for f in figs:  # recorre las cuatro figuras ya armadas arriba (con nota de fuen
 # 2. **Filtro por país.** Agrega al tablero HTML un menú (`updatemenus` de Plotly) que cambie la serie de tiempo entre conteo completo y fraccionado.
 # 3. **D3.js.** Reescribe el gráfico de barras con D3 leyendo `bi_indicadores_largo.csv`.
 # 4. **Una página.** Redacta tres hallazgos con la estructura cifra → comparación → implicación → advertencia para un viceministro.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - En el portal: [Diseño de tableros](https://mromerot.github.io/tableros/diseno-tableros/), con una guía rápida y un objeto virtual de aprendizaje.
+# - Hicks y colaboradores [@hicks2015]: los principios de Leiden también se aplican a lo que muestra un tablero.
+#
+# ## Conclusiones
+#
+# 1. **Primero el modelo de datos.** Una tabla de hechos y sus dimensiones (modelo en estrella) con integridad referencial verificada sirve igual para Power BI, Tableau o un tablero propio.
+# 2. **Un tablero sin servidor.** El tablero HTML autocontenido pesa 45 KB, se abre en cualquier navegador y está publicado con el libro.
+# 3. **Escribir para quien decide.** Cada gráfico responde una pregunta y lleva una frase que dice qué significa, sin jerga.

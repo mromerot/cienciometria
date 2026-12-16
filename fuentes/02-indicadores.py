@@ -27,6 +27,10 @@
 # :class: important
 # El Manifiesto de Leiden (Hicks et al., 2015), DORA y la coalición CoARA piden que los indicadores **apoyen** el juicio experto y no lo reemplacen. Normaliza por campo y año, publica los datos y el método, y declara la incertidumbre. Así se presentan todos los indicadores de este capítulo.
 # :::
+#
+# :::{note} Teoría y contexto
+# Las leyes de Lotka y Bradford, las teorías de la citación y los indicadores normalizados se explican en el [Módulo 3](../modulos/03-indicadores.ipynb). Los indicadores internacionales de CTI (gasto en I+D, investigadores, patentes, *rankings*) están en el artículo [Indicadores de CTI](../modulos/06-indicadores-cti.ipynb).
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -279,3 +283,19 @@ perfiles.drop(columns=["texto", "instituciones_líderes"]).T  # muestra la tabla
 # obras["mncs"] = obras.citas / esperado
 # ```
 # :::
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Hicks y colaboradores [@hicks2015], el Manifiesto de Leiden sobre métricas responsables.
+# - Waltman [@waltman2016], la revisión de referencia sobre indicadores de impacto de citación.
+# - Waltman y van Eck [@waltman2015] sobre la normalización por campo y el conteo fraccionado.
+# - Lotka [@lotka1926] y Bradford [@bradford1934], los artículos originales de las dos leyes.
+#
+# ## Conclusiones
+#
+# 1. **El conteo cambia el tamaño.** Con conteo fraccionado, Colombia conserva el 47 % de su producción (896 → 423 obras), la proporción más baja de los seis países; Brasil conserva el 78 %. Gran parte de la producción colombiana se comparte con coautores de otros países.
+# 2. **Todos crecen rápido.** El crecimiento anual compuesto entre 2016 y 2023 va de 15,7 % (México) a 23,2 % (Chile); Colombia crece 18,0 %.
+# 3. **Las leyes clásicas se cumplen, con matices.** El 83 % de los 21.202 autores tiene un solo artículo (α de Lotka = 3,13, más empinado que el 2 clásico), y 73 revistas concentran un tercio de los artículos (Bradford, k ≈ 5).
+# 4. **Colombia tiene el mayor impacto normalizado** (FWCI mediano 1,99, 41,3 % de sus artículos en el 10 % más citado del mundo, índice h 99), y Brasil, el menor (1,38 y 31 %). Todos los países están por encima del promedio mundial, lo que refleja en parte el sesgo de una consulta en inglés hacia la coautoría internacional.
+# 5. **El impacto viene con la colaboración.** El 64,6 % de los artículos colombianos tiene socios fuera de América Latina, con un FWCI de 3,21, frente a 0,71 de los artículos solo nacionales. El 90 % de su producción está en acceso abierto.

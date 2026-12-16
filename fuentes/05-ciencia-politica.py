@@ -33,6 +33,10 @@
 # :::{seealso} Lectura complementaria: la interfaz ciencia-política-sociedad
 # Este capítulo y los dos siguientes miden cómo la ciencia llega a la política. El marco conceptual de ese tránsito (organizaciones puente, comunicación, diplomacia científica y confianza pública) está en [Interfaz ciencia-política-sociedad](https://mromerot.github.io/ciencia-tecnologia/interfaz-cps).
 # :::
+#
+# :::{note} Teoría y contexto
+# Los marcos sobre el uso de la ciencia en la política y las métricas alternativas se presentan en el [Módulo 5](../modulos/05-texto-politica.ipynb).
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -368,3 +372,19 @@ else:
 # 2. **Otro informe.** Aplica el método Overton a un documento de política colombiano (por ejemplo, un CONPES o el Plan Nacional de Desarrollo en PDF). ¿Qué porcentaje de sus referencias tiene DOI? ¿Qué te dice eso de los límites de Overton en América Latina?
 # 3. **Desfase.** Grafica la distribución del desfase entre publicación y primera cita en política. ¿Es distinto para artículos de acceso abierto?
 # 4. **Atención social.** Repite el análisis de Wikipedia con los 100 artículos más recientes en vez de los más citados. ¿Qué observas?
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Szomszor y Adie [@szomszor2022] describen Overton, la base de citas en documentos de política que este capítulo replica con datos abiertos.
+# - Bornmann [@bornmann2013] revisa cómo se ha medido el impacto social de la investigación.
+# - Priem y colaboradores [@priem2010], el manifiesto de las altmétricas.
+# - Weiss [@weiss1979] distingue los muchos significados de «usar» la investigación en la política.
+#
+# ## Conclusiones
+#
+# 1. **La ciencia sí llega a documentos de política.** 1.323 informes y documentos de organismos citan el corpus, con 1.913 enlaces, y 637 artículos (13,7 %) tienen al menos una cita de ese tipo.
+# 2. **Colombia es el país con más uso relativo.** El 23,9 % de sus artículos se cita en informes, seguido de Perú (22,3 %) y México (15,9 %).
+# 3. **Lo que se cita tiene más impacto académico.** El FWCI mediano de los artículos citados en política es 6,33, frente a 1,33 de los demás.
+# 4. **En los informes insignia de la FAO, América Latina pesa poco.** De 1.876 DOI únicos extraídos de 23 informes (95 % emparejados en OpenAlex), el 10,8 % tiene algún autor de los seis países; Estados Unidos aparece en el 44,1 % y Colombia en el 2,1 % (36 referencias). Solo 23 artículos del corpus están citados en esos informes.
+# 5. **La atención en Wikipedia es otra cosa.** El 28 % de los 100 artículos más citados aparece en Wikipedia, y la correlación entre citas y menciones es baja y no significativa (ρ = 0,16; p = 0,11).

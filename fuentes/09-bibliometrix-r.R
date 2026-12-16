@@ -23,6 +23,10 @@
 # 3. Contrastar la ley de Lotka y analizar la colaboración entre países.
 # 4. Construir un **mapa temático** (cuadrantes de Callon) y una red con **igraph**.
 # 5. Graficar con **ggplot2** siguiendo las mismas reglas de diseño del libro.
+#
+# :::{note} Teoría y contexto
+# La teoría de los indicadores y las leyes bibliométricas está en el [Módulo 3](../modulos/03-indicadores.ipynb), y la de las redes y los mapas temáticos, en el [Módulo 4](../modulos/04-redes.ipynb). Este capítulo hace en R lo que los módulos hacen en Python.
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab (entorno de ejecución R): clona el libro e instala los paquetes.
@@ -210,3 +214,18 @@ cat("Exportado: r_paises_productivos.csv y r_red_paises.graphml (Gephi lee Graph
 # 2. **Evolución temática.** Usa `thematicEvolution()` con cortes en 2018 y 2021. ¿Qué temas se vuelven motores?
 # 3. **Estructura conceptual.** Ejecuta `conceptualStructure(M, field = campo, method = "MCA")` e interpreta las dos primeras dimensiones.
 # 4. **biblioshiny.** Lanza `biblioshiny()` desde la terminal del entorno (`pixi run R`) y reproduce la sección 6 con la interfaz. Anota qué parámetros usaste para que sea reproducible.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Aria y Cuccurullo [@aria2017] presentan bibliometrix.
+# - Callon y colaboradores [@callon1983] sobre los mapas temáticos que hace `thematicMap()`.
+# - Lotka [@lotka1926], el artículo original de la ley que se contrasta aquí.
+#
+# ## Conclusiones
+#
+# 1. **Los mismos datos, otro lenguaje.** Para las 896 obras de Colombia, bibliometrix da 476 fuentes, un crecimiento anual de 17,2 % y 55,9 citas por documento, el mismo promedio del capítulo 2.
+# 2. **Colaboración según el autor de correspondencia.** En 392 artículos el autor de correspondencia es de Colombia; el 37 % de ellos tiene coautores de otros países (MCP), mientras en los artículos con autor de correspondencia de Francia o Estados Unidos esa proporción pasa del 95 %.
+# 3. **Lotka depende de la población.** Con solo los autores de las obras de Colombia, β = 2,36, compatible con el 2 clásico (p = 0,42). El α de 3,13 del capítulo 2 usa los autores de los seis países.
+# 4. **El mapa temático** ubica la seguridad alimentaria y los Objetivos de Desarrollo Sostenible como temas centrales, y la yuca y el estrés por sequía como temas especializados.
+# 5. **R y Python se complementan.** bibliometrix da análisis estándar en pocas líneas, pero su conversión desde OpenAlex está rota y se reemplazó por una propia.

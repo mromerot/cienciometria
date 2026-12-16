@@ -7,7 +7,7 @@ En análisis de CTI no basta con decir que se conoce un método: se espera una t
 
 ## 1. Qué mostrar para cada rol de analista
 
-**Analista 1 — STI Policy Analysis Specialist**
+**Analista de políticas de CTI**
 
 | Competencia | Producto del libro que la demuestra |
 |---|---|
@@ -18,7 +18,7 @@ En análisis de CTI no basta con decir que se conoce un método: se espera una t
 | Perfiles de país y comparaciones | `perfil_pais()` y `salidas/perfiles_pais.csv` (cap. 2) |
 | NVivo / ATLAS.ti | Exportación de segmentos y muestra para codificación humana con κ de Cohen (cap. 6) |
 
-**Analista 2 — STI Data Analytics, Big Data and AI Specialist**
+**Analista de datos, macrodatos e IA para CTI**
 
 | Competencia | Producto del libro que la demuestra |
 |---|---|
@@ -52,8 +52,8 @@ Estos roles suelen nombrar SciVal, Overton, Dimensions, Altmetric, NVivo y ATLAS
 
 ## 4. Siguientes pasos sugeridos
 
-- Ejecuta los ejercicios marcados como **codificación humana** (cap. 6) y **evidencia cualitativa** (cap. 7): son los que más se parecen al trabajo real del analista 1.
-- Cambia el corpus a un tema de tu experiencia (por ejemplo, riesgo de desastres y seguridad alimentaria) modificando `CONSULTA` en `src/cienciometria/__init__.py`. Todo el libro se regenera.
+- Ejecuta los ejercicios marcados como **codificación humana** (cap. 6) y **evidencia cualitativa** (cap. 7): son los que más se parecen al trabajo real del análisis de políticas.
+- Cambia el corpus a un tema de tu experiencia (por ejemplo, riesgo de desastres y seguridad alimentaria) agregando un tema en `src/cienciometria/temas.py`, como se hizo con el flujo de desastres. Los cuadernos se regeneran con la nueva consulta.
 - Para presentar tu trabajo (una carta, un informe o una conversación técnica), usa la tabla de la sección 1 como guía de qué evidencia citar para cada competencia.
 
 ## 5. Lecturas complementarias
@@ -62,9 +62,9 @@ Artículos del portal [Sistema de conocimiento](https://mromerot.github.io/) que
 
 | Lectura | Capítulos relacionados |
 |---|---|
-| [Bases de datos con IA](https://mromerot.github.io/ciencia-tecnologia/bases-datos-ia): fuentes de información científica, API, MCP y costos | 0 y 1 |
+| [Bases de datos con IA](https://mromerot.github.io/ciencia-tecnologia/bases-datos-ia): fuentes de información científica, API, MCP y costos | Módulo 1 y cap. 1 |
 | [Modelo nacional de medición](https://mromerot.github.io/ciencia-tecnologia/modelo-medicion): cómo Minciencias clasifica grupos e investigadores | 2 |
 | [Interfaz ciencia-política-sociedad](https://mromerot.github.io/ciencia-tecnologia/interfaz-cps): organizaciones puente y uso de la evidencia | 5, 6 y 7 |
 | [Revisiones](https://mromerot.github.io/ciencia-tecnologia/escrituraypublicacionacademica/revisiones): tipos de revisión, PRISMA y pirámide de la evidencia | 7 |
 | [Transferencia de conocimiento y tecnología](https://mromerot.github.io/ciencia-tecnologia/transferencia) y [Nivel de madurez tecnológica (TRL)](https://mromerot.github.io/ciencia-tecnologia/trl): instrumentos de política de CTI | 7 y 11 |
-| [Prospectiva de CTeI](https://mromerot.github.io/ciencia-tecnologia/prospectiva-ctei): cómo se anticipan las prioridades de ciencia | 7 y 11 |
+| [Prospectiva de CTeI](https://mromerot.github.io/ciencia-tecnologia/prospectiva/prospectiva-ctei): cómo se anticipan las prioridades de ciencia | 11 y 13 |

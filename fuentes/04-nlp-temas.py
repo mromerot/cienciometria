@@ -30,6 +30,10 @@
 # :title: Flujo de trabajo animado del capítulo 4
 # :width: 100%
 # :::
+#
+# :::{note} Teoría y contexto
+# La teoría del análisis de texto, el modelado de temas y los modelos de lenguaje está en el [Módulo 5](../modulos/05-texto-politica.ipynb).
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -235,7 +239,7 @@ temas.to_csv(SALIDAS / "temas_nmf.csv")  # guarda en disco (datos/salidas/) la t
 # %% [markdown]
 # :::{admonition} ¿Y los modelos de lenguaje grandes?
 # :class: note
-# Para clasificar o resumir con IA generativa (*AI-assisted tools*, competencia del analista 2), el flujo responsable es el mismo de este capítulo:
+# Para clasificar o resumir con IA generativa (*AI-assisted tools*, competencia del análisis de datos), el flujo responsable es el mismo de este capítulo:
 # 1. definir categorías con un libro de códigos;
 # 2. codificar a mano una muestra de referencia;
 # 3. pedir al modelo la clasificación con instrucciones y ejemplos;
@@ -251,3 +255,18 @@ temas.to_csv(SALIDAS / "temas_nmf.csv")  # guarda en disco (datos/salidas/) la t
 # 2. **Temas por instrumento.** Cruza los temas con la tabla `financiadores`. ¿Qué financiador concentra cada tema? ¿Hay temas sin financiamiento internacional?
 # 3. **Otro clasificador.** Repite la sección 5 para el ODS 2 (*Zero hunger*) y compara el AUC. ¿Por qué es más difícil o más fácil?
 # 4. **Etiqueta de oro.** Toma 50 artículos al azar, codifícalos tú mismo como clima/no clima y calcula el acuerdo con la etiqueta de OpenAlex y con el clasificador.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Blei, Ng y Jordan [@blei2003], el artículo original del modelado de temas (LDA).
+# - Grootendorst [@grootendorst2022] sobre BERTopic, el modelado de temas con *embeddings*.
+# - Reimers y Gurevych [@reimers2019] sobre los *embeddings* de oraciones que usa el Módulo 5.
+#
+# ## Conclusiones
+#
+# 1. **El texto cubre dos tercios del corpus.** Solo 3.219 de las 4.650 obras (69 %) tienen resumen en inglés: el análisis de texto deja fuera buena parte de la producción en español y portugués.
+# 2. **Ocho temas.** La coherencia eligió *k* = 8: sostenibilidad de los sistemas alimentarios, pequeños productores y adopción, inseguridad alimentaria de los hogares, composición de los alimentos, clima y agua, mejoramiento genético, conservación de la biodiversidad y agricultura familiar y políticas públicas.
+# 3. **Lo que crece.** El mejoramiento genético (+0,46 puntos porcentuales al año) y la sostenibilidad (+0,39) son los temas que más ganan peso.
+# 4. **Validación externa.** El acuerdo con los subcampos de OpenAlex es moderado (AMI = 0,25): los temas no repiten la clasificación de las revistas.
+# 5. **Un clasificador útil y explicable.** El clasificador de clima alcanza un AUC de 0,972 con validación cruzada y un F1 de 0,80 en la clase «clima», que es el 17,2 % de los documentos. Sus términos más influyentes (*climate*, *emission*, *adaptation*) se pueden leer y discutir.

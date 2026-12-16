@@ -44,7 +44,7 @@ Cada flujo temático nuevo guarda sus tablas y salidas en una subcarpeta propia 
 
 ## Git y trabajo colaborativo
 
-Prácticas que el analista 2 usa a diario (*version control (Git/GitHub) and collaborative coding practices*) y que este repositorio aplica:
+Prácticas de control de versiones y código colaborativo que el análisis de datos usa a diario y que este repositorio aplica:
 
 1. **Ramas por tarea** (`git switch -c cap05-wikipedia`) y *pull requests* con revisión antes de fusionar a `main`.
 2. **Commits pequeños** con mensajes que dicen qué cambia y por qué.

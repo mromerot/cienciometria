@@ -22,6 +22,10 @@
 # 5. Exportar a **Gephi** (GEXF) para diseño y exploración interactiva.
 #
 # **De dónde parte este capítulo.** Al iniciar, se leen de disco las tablas `obras`, `autorias` y `referencias` que el capítulo 1 ya guardó en `datos/procesados/*.parquet`: aquí no se vuelven a descargar ni a calcular. A partir de ellas, cada sección construye un grafo (red) distinto con networkx/igraph que queda solo **en memoria** mientras se explora; solo las redes de países e instituciones de Colombia, con sus comunidades y medidas de centralidad, se guardan en disco —por primera vez en este capítulo— en la sección 5, como archivos GEXF y CSV dentro de `salidas/`.
+#
+# :::{note} Teoría y contexto
+# La teoría de las redes de colaboración y citación (cocitación, acoplamiento, comunidades, centralidad) está en el [Módulo 4](../modulos/04-redes.ipynb).
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -251,7 +255,7 @@ print(sorted(p.name for p in SALIDAS.glob("red_*")))  # lista los archivos "red_
 # %% [markdown]
 # :::{admonition} De redes de coautoría a redes de actores de política
 # :class: note
-# El mismo código le sirve al analista 1 cambiando qué es un nodo: ministerios, agencias, ONG y organismos internacionales; y qué es un vínculo: aparecer juntos en un documento de política, firmar el mismo instrumento o citarse. El capítulo 5 construye esa red de actores a partir de textos de política con reconocimiento de entidades (spaCy).
+# El mismo código le sirve al análisis de políticas cambiando qué es un nodo: ministerios, agencias, ONG y organismos internacionales; y qué es un vínculo: aparecer juntos en un documento de política, firmar el mismo instrumento o citarse. El capítulo 5 construye esa red de actores a partir de textos de política con reconocimiento de entidades (spaCy).
 # :::
 #
 # ## Ejercicios
@@ -260,3 +264,19 @@ print(sorted(p.name for p in SALIDAS.glob("red_*")))  # lista los archivos "red_
 # 2. **Evolución temporal.** Construye la red de países para 2015–2019 y 2020–2024. ¿Qué socios ganaron centralidad para Colombia?
 # 3. **Gephi.** Abre `salidas/red_instituciones_colombia.gexf` en Gephi, aplica ForceAtlas2, colorea por `comunidad`, dimensiona por `articulos` y exporta un PNG. Escribe un párrafo de interpretación para un público no técnico.
 # 4. **Robustez.** Repite la cocitación con umbral ≥ 2 y ≥ 5. ¿Los grupos se mantienen? Discute cómo el umbral cambia las conclusiones.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Newman [@newman2001] sobre la estructura de las redes de colaboración científica.
+# - Katz y Martin [@katz1997] sobre qué cuenta como colaboración en investigación.
+# - Small [@small1973] y Kessler [@kessler1963], los artículos que definieron la cocitación y el acoplamiento bibliográfico.
+# - Traag, Waltman y van Eck [@traag2019] sobre el algoritmo de Leiden para detectar comunidades.
+#
+# ## Conclusiones
+#
+# 1. **Brasil es el intermediario de la región.** En la red de 155 países, Brasil tiene la mayor intermediación (0,27), seguido de México (0,21) y Colombia (0,12).
+# 2. **Los socios de Colombia están fuera de la región.** Por volumen, Estados Unidos (181 artículos), Kenia (160), Italia (152), Francia (126) y el Reino Unido (112). Por fuerza relativa (Salton) son preferentes Italia (0,29), Kenia (0,26) y Francia (0,25), países con sedes de centros del CGIAR y de la FAO. Con México (0,06) y Brasil (0,03) los vínculos son débiles.
+# 3. **Una red institucional con un centro claro.** El componente principal tiene 378 instituciones y 9 comunidades (modularidad 0,37). La comunidad del CIAT es la mayor (151 instituciones) y el CIAT conecta casi todas las demás (intermediación 0,87). La Universidad Nacional de Colombia lidera la segunda comunidad (52).
+# 4. **Dos bases intelectuales.** La cocitación separa un grupo sobre dietas, salud y sostenibilidad (la Comisión EAT-Lancet, el informe SOFI 2020) de otro sobre intensificación sostenible y la demanda mundial de alimentos (Godfray, Foley, Tilman).
+# 5. **Los frentes de 2022–2024** son la seguridad alimentaria y la salud, la fertilización, la sostenibilidad agrícola, el desarrollo rural y las actitudes de los consumidores.

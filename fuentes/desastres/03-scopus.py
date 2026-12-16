@@ -8,13 +8,13 @@
 
 # %% [markdown]
 # ---
-# title: "Capítulo 3. Scopus: la consulta original y su comparación con OpenAlex"
-# short_title: "3. Scopus"
+# title: "Capítulo D3. Scopus: la consulta original y su comparación con OpenAlex"
+# short_title: "D3. Scopus"
 # ---
 #
 # [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/desastres/03-scopus.ipynb)
 #
-# **Pregunta de trabajo.** La consulta de desastres se escribió para Scopus y el [capítulo 1](01-pipeline-datos.ipynb) la tradujo a OpenAlex. ¿Cuánto se parecen los dos corpus? ¿Qué artículos están en una base y no en la otra?
+# **Pregunta de trabajo.** La consulta de desastres se escribió para Scopus y el [capítulo D1](01-pipeline-datos.ipynb) la tradujo a OpenAlex. ¿Cuánto se parecen los dos corpus? ¿Qué artículos están en una base y no en la otra?
 #
 # **Qué vas a practicar.**
 # 1. Enviar una consulta booleana larga a la API de Scopus (por POST, porque no cabe en una URL).
@@ -104,7 +104,7 @@ else:
     print("Sin clave ni conteos guardados: se omite la comparación.")
 
 # %% [markdown]
-# Del lado de OpenAlex se cuentan las obras de cada país y año en las tablas del capítulo 1 (conteo completo: una obra cuenta para cada país coautor, igual que en Scopus).
+# Del lado de OpenAlex se cuentan las obras de cada país y año en las tablas del capítulo D1 (conteo completo: una obra cuenta para cada país coautor, igual que en Scopus).
 
 # %%
 obras = pd.read_parquet(T.procesados / "obras.parquet")

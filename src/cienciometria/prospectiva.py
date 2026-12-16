@@ -77,6 +77,55 @@ MOTORES = {
 
 
 # ---------------------------------------------------------------------------
+# Seguridad alimentaria e innovación agrícola (capítulo 13)
+# ---------------------------------------------------------------------------
+# Temas: las cuatro dimensiones de la seguridad alimentaria y los temas que la agenda internacional
+# de sistemas agroalimentarios trata por separado.
+TEMAS_AGRO = {
+    "Disponibilidad y productividad": r"crop yield|grain yield|\byields?\b|productivity|productividad|rendimiento|food production|producci[oó]n de alimentos",
+    "Acceso, pobreza e ingresos": r"food access|acceso a (?:los )?alimentos|poverty|pobreza|household income|ingresos? del hogar|food prices?|precios? de (?:los )?alimentos|affordab",
+    "Nutrición y dietas": r"nutrition|nutrici[oó]n|\bdiets?\b|\bdieta|malnutrition|desnutrici|stunting|obesity|obesidad|micronutrient|dietary",
+    "Estabilidad y volatilidad": r"price volatility|volatilidad|food crisis|crisis alimentaria|resilien|shock",
+    "Inocuidad de los alimentos": r"food safety|inocuidad|foodborne|contaminant|pesticide residue|mycotoxin|aflatoxin",
+    "Pérdidas y desperdicio": r"food (?:loss|waste)|p[eé]rdidas? (?:y|de) (?:alimentos|desperdicio)|desperdicio de alimentos|postharvest|poscosecha",
+    "Agricultura familiar y campesina": r"family farm|smallholder|agricultura familiar|campesin|peasant|small[- ]scale farm|peque[nñ]os? productor",
+    "Agroecología": r"agroecolog",
+    "Clima y adaptación": r"climate change|cambio clim[aá]tico|adaptation|adaptaci[oó]n|climate variability|variabilidad clim",
+    "Biodiversidad y recursos genéticos": r"biodiversit|biodiversidad|genetic resources|recursos gen[eé]ticos|landrace|crop wild relative|germplasm|germoplasma",
+    "Agua y riego": r"irrigation|riego|water use|uso del agua|water management|water footprint|huella h[ií]drica",
+    "Suelos": r"\bsoils?\b|\bsuelos?\b",
+    "Pesca y acuicultura": r"fisher|fishing|aquaculture|acuicultura|\bpesca\b|pesquer",
+    "Ganadería": r"livestock|cattle|ganader|\bganado\b|dairy|pasture|pastos",
+    "Mercados y cadenas de valor": r"value chain|cadenas? de valor|market access|acceso a mercados|trade|comercio|supply chain",
+    "Género y juventud": r"\bgender\b|g[eé]nero|\bwomen\b|mujeres|\byouth\b|j[oó]venes",
+    "Políticas y programas alimentarios": r"food polic|pol[ií]tica alimentaria|school (?:feeding|meal)|alimentaci[oó]n escolar|food assistance|social protection|protecci[oó]n social|public procurement|compras p[uú]blicas",
+}
+
+# Tecnologías y métodos que la agenda internacional de innovación agrícola señala (FAO, CGIAR, OCDE).
+TECNOLOGIAS_AGRO = {
+    "Sensores remotos y satélites": r"remote sensing|teledetecci[oó]n|satellite|sat[eé]lite|sentinel|landsat|modis|\bndvi\b",
+    "Aprendizaje automático": r"machine learning|aprendizaje autom[aá]tico|random forest|xgboost|support vector|gradient boosting",
+    "Aprendizaje profundo": r"deep learning|neural network|convolutional|\blstm\b|aprendizaje profundo|redes? neuronal",
+    "IA generativa y modelos de lenguaje": r"generative (?:ai|artificial)|large language model|\bllms?\b|chatgpt|\bgpt-?\d",
+    "Drones": r"\buavs?\b|\bdrones?\b|unmanned aerial|no tripulad",
+    "Agricultura de precisión e internet de las cosas": r"precision agricultur|agricultura de precisi[oó]n|smart farm|\biot\b|internet of things|internet de las cosas|wireless sensor|variable rate",
+    "Edición génica (CRISPR)": r"crispr|genome editing|gene editing|edici[oó]n g[eé]nica",
+    "Selección genómica y marcadores": r"genomic selection|selecci[oó]n gen[oó]mica|marker-assisted|\bgwas\b|genome-wide association|\bsnps?\b|\bqtls?\b",
+    "Biofortificación": r"biofortif",
+    "Bioinsumos y control biológico": r"biofertili[sz]|biostimulant|bioestimulante|biopesticid|biological control|control biol[oó]gico|bioinsumo|plant growth-promoting|mycorrhiz|micorriz",
+    "Proteínas alternativas": r"alternative protein|prote[ií]nas? alternativ|edible insect|insectos comestibles|cultured meat|cultivated meat|plant-based (?:meat|protein)",
+    "Ambiente controlado y agricultura vertical": r"vertical farm|agricultura vertical|controlled environment|hydropon|hidropon|aquapon|acuapon",
+    "Trazabilidad y blockchain": r"blockchain|traceabilit|trazabilidad",
+    "Extensión y plataformas digitales": r"digital agricultur|agricultura digital|digital extension|extensi[oó]n digital|mobile phone|tel[eé]fono m[oó]vil|mobile app|e-commerce|digital platform|plataforma digital",
+    "Modelos de cultivo": r"\bdssat\b|\bapsim\b|aquacrop|crop model|crop simulation|modelos? de cultivo",
+    "Servicios climáticos y alerta temprana": r"climate services|servicios clim[aá]ticos|early warning|alerta temprana|seasonal forecast|pron[oó]stico estacional",
+    "Agricultura climáticamente inteligente": r"climate[- ]smart|climáticamente inteligente",
+    "Agroforestería y soluciones basadas en la naturaleza": r"agroforest|silvopast|nature-based|basadas? en la naturaleza",
+    "Gemelos digitales": r"digital twin|gemelos? digital",
+    "Flujos reproducibles y código abierto": r"github|open[- ]source (?:code|software|tool)|c[oó]digo abierto|reproducib",
+}
+
+# ---------------------------------------------------------------------------
 # Funciones
 # ---------------------------------------------------------------------------
 # Falsos positivos de la consulta de desastres (ver Módulo 5): «flooding» en la recuperación de petróleo,

@@ -8,8 +8,8 @@
 
 # %% [markdown]
 # ---
-# title: "Capítulo 2. Indicadores bibliométricos y perfiles de país en desastres"
-# short_title: "2. Indicadores y perfiles de país"
+# title: "Capítulo D2. Indicadores bibliométricos y perfiles de país en desastres"
+# short_title: "D2. Indicadores y perfiles de país"
 # ---
 #
 # [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/desastres/02-indicadores.ipynb)

@@ -32,6 +32,10 @@
 # :title: Flujo de trabajo animado del capítulo 10
 # :width: 100%
 # :::
+#
+# :::{note} Teoría y contexto
+# Las fuentes de datos científicos, incluido el *snapshot* completo de OpenAlex, se comparan en el [Módulo 1](../modulos/01-fuentes.ipynb).
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -194,3 +198,16 @@ con.sql(f"SELECT pais, SUM(obras) AS obras FROM read_parquet('{destino}/*/*.parq
 # 2. **Fuentes.** Con `sources`, calcula cuántas revistas de cada país del estudio están indexadas, qué parte es de acceso abierto diamante y su producción total.
 # 3. **NoSQL.** Carga una partición de `works` en formato JSON Lines (`s3://openalex/data/jsonl/`) en MongoDB o en una tabla JSON de DuckDB y compara la consulta de la sección 3 con la versión Parquet.
 # 4. **Athena.** Si tienes cuenta de AWS, crea una tabla externa sobre `s3://openalex/data/parquet/institutions/` y ejecuta la consulta de la sección 2. Anota los datos escaneados que reporta la consola.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Priem, Piwowar y Orr [@priem2022] sobre OpenAlex y su *snapshot* abierto.
+# - Visser, van Eck y Waltman [@visser2021] sobre lo que cambia al pasar de una base a otra.
+#
+# ## Conclusiones
+#
+# 1. **El tamaño cambia el método.** El *snapshot* de OpenAlex tiene 464,8 millones de obras y 744 GB solo en `works`: no se descarga, se consulta donde está.
+# 2. **DuckDB consulta S3 directamente.** Las 143.455 instituciones se leen en 11,4 s, y una muestra de 6 particiones (198.861 obras, 307 MB) en 7,7 s.
+# 3. **Proyectar columnas abarata.** Un escaneo completo leyendo solo las columnas necesarias toca unos 112 GB: cerca de USD 0,56 en un servicio que cobra por escaneo, o unas 5 horas con DuckDB en este equipo.
+# 4. **Lo que se guarda son resultados, no datos.** Los agregados se escriben particionados por país, y la consulta siguiente parte de ellos y no del snapshot.

@@ -31,6 +31,10 @@
 # :title: Flujo de trabajo animado del capítulo 6
 # :width: 100%
 # :::
+#
+# :::{note} Teoría y contexto
+# El análisis de texto y de documentos de política se presenta en el [Módulo 5](../modulos/05-texto-politica.ipynb). Aquí se aplica a los informes insignia de la FAO y a FAOLEX.
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -350,3 +354,18 @@ else:
 # 2. **Rastreo de una recomendación.** Elige una recomendación científica concreta (p. ej., redirigir el apoyo agrícola hacia dietas saludables) y rastrea su lenguaje en los informes año a año. Combina el resultado con las citas del capítulo 5.
 # 3. **Red de actores en español.** Repite la sección 4 con el modelo `es_core_news_sm` sobre un documento de política colombiano (CONPES, plan sectorial). Compara los actores centrales con los de la FAO.
 # 4. **quanteda.** Reproduce la sección 2 en R con `quanteda` (`dictionary()`, `tokens_lookup()`, `dfm()`), usando `salidas/qda/*.txt` como corpus.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Cohen [@cohen1960], el coeficiente κ con que se mide el acuerdo entre la codificación automática y la humana.
+# - Callon y colaboradores [@callon1983] sobre el análisis de palabras asociadas, origen de los mapas de conceptos.
+# - Weiss [@weiss1979] sobre los usos conceptuales de la investigación, que son los que deja ver el discurso.
+#
+# ## Conclusiones
+#
+# 1. **Un corpus de política grande.** 24 informes de 7 series suman 13.700 segmentos y 1,76 millones de palabras.
+# 2. **Los temas rotan con cada edición.** La nutrición y el clima suben o bajan según el tema del año (en 2021, el 40 % y el 48 % de los segmentos), mientras el marco de ciencia, innovación y evidencia se mantiene estable.
+# 3. **El diccionario necesita validación humana.** El acuerdo entre el diccionario y un clasificador sin sus palabras clave va de κ = 0,43 (productividad) a κ = 0,72 (nutrición). Por eso el capítulo exporta una muestra para codificar a mano.
+# 4. **La FAO es el centro de su propia red de actores** (369 actores; intermediación 0,72), seguida de China e India. Brasil es el único país de la región entre los actores más conectados.
+# 5. **Pocos vínculos confirmados.** De 25 candidatos a vínculo entre un artículo y un informe, solo 2 tienen además la cita en ese informe: la similitud de texto sugiere, pero no prueba.

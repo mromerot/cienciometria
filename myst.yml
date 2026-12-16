@@ -67,6 +67,9 @@ project:
           children:
             - file: capitulos/11-portafolio.md
             - file: capitulos/12-case-study.md
+        - title: Prospectiva
+          children:
+            - file: capitulos/13-prospectiva.ipynb
     - title: Cienciometría en Desastres
       children:
         - file: desastres/00-introduccion.md

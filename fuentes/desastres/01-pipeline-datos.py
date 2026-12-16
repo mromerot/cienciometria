@@ -8,8 +8,8 @@
 
 # %% [markdown]
 # ---
-# title: "Capítulo 1. Pipeline de datos de CTI en desastres: de la API a una base SQL"
-# short_title: "1. Pipeline de datos y SQL"
+# title: "Capítulo D1. Pipeline de datos de CTI en desastres: de la API a una base SQL"
+# short_title: "D1. Pipeline de datos y SQL"
 # ---
 #
 # [![Abrir en Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/mromerot/cienciometria/blob/main/desastres/01-pipeline-datos.ipynb)
@@ -26,7 +26,7 @@
 #
 # :::{iframe} https://mromerot.github.io/cienciometria/flujo-01-pipeline.html
 # :class: flujo flujo-320
-# :title: Flujo de trabajo animado del capítulo 1
+# :title: Flujo de trabajo animado del capítulo D1
 # :width: 100%
 # :::
 #
@@ -139,9 +139,9 @@ print("Registros totales:", sum(len(v) for v in crudos.values()), "| obras únic
 #
 # | Tabla | Una fila por… | Uso en el libro |
 # |---|---|---|
-# | `obras` | artículo | indicadores (cap. 2), textos (cap. 4) |
-# | `autorias` | autor × institución × artículo | colaboración y redes (cap. 3) |
-# | `referencias` | artículo citante → artículo citado | cocitación, acoplamiento (cap. 3) |
+# | `obras` | artículo | indicadores (cap. D2), textos ([Módulo 5](../modulos/05-texto-politica.ipynb)) |
+# | `autorias` | autor × institución × artículo | colaboración y redes ([Módulo 4](../modulos/04-redes.ipynb)) |
+# | `referencias` | artículo citante → artículo citado | cocitación, acoplamiento ([Módulo 4](../modulos/04-redes.ipynb)) |
 # | `temas` | artículo × tema | perfiles temáticos |
 # | `ods` | artículo × ODS | alineación con la Agenda 2030 |
 # | `financiadores` | artículo × financiador | quién financia (perfil de política) |
@@ -200,7 +200,7 @@ for nombre, df in [("obras", obras), ("autorias", autorias), ("referencias", ref
 # %% [markdown]
 # ## 4. Controles de calidad
 #
-# Un pipeline que alimenta decisiones debe fallar en voz alta. Estos controles documentan, además, las **limitaciones** que luego van al informe técnico (el analista 2 redacta *technical reports documenting … data sources, limitations*).
+# Un pipeline que alimenta decisiones debe fallar en voz alta. Estos controles documentan, además, las **limitaciones** que luego van al informe técnico.
 
 # %%
 verificar(obras.work_id.is_unique, "cada obra aparece una sola vez")
@@ -231,7 +231,7 @@ calidad.to_frame("valor")
 # %% [markdown]
 # ## 5. Persistencia: Parquet + DuckDB
 #
-# Parquet es el formato de intercambio (columnar y comprimido). DuckDB permite consultar esas tablas con SQL sin montar un servidor; lo mismo escala a la base completa de OpenAlex (capítulo 10).
+# Parquet es el formato de intercambio (columnar y comprimido). DuckDB permite consultar esas tablas con SQL sin montar un servidor; lo mismo escala a la base completa de OpenAlex ([capítulo 10](../capitulos/10-big-data-nube.ipynb) de seguridad alimentaria).
 
 # %%
 tablas = {"obras": obras, "autorias": autorias, "referencias": referencias, "temas": temas,
@@ -285,7 +285,7 @@ con.sql("""
 # %% [markdown]
 # ## 7. La misma consulta en Scopus
 #
-# La consulta original es de Scopus. Su ejecución allí, los conteos por país y año y el solapamiento por DOI con este corpus están en el [capítulo 3](03-scopus.ipynb).
+# La consulta original es de Scopus. Su ejecución allí, los conteos por país y año y el solapamiento por DOI con este corpus están en el [capítulo D3](03-scopus.ipynb).
 
 # %% [markdown]
 # ## Ejercicios

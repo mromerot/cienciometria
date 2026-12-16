@@ -32,6 +32,10 @@
 # :title: Flujo de trabajo animado del capítulo 7
 # :width: 100%
 # :::
+#
+# :::{note} Teoría y contexto
+# Este capítulo no tiene un módulo teórico propio: el marco de atribución (*contribution analysis* y *process tracing*) se explica aquí mismo. Los vínculos entre ciencia y política que lo alimentan vienen del [Módulo 5](../modulos/05-texto-politica.ipynb) y de los capítulos 5 y 6.
+# :::
 
 # %% tags=["colab"]
 # Para ejecutar en Google Colab: clona el libro con sus datos e instala las dependencias.
@@ -231,3 +235,17 @@ indicadores  # muestra la tabla de indicadores
 # 2. **Prueba de aro fallida.** Busca un artículo que parezca influyente (alta similitud textual en el cap. 6) pero que **no** esté citado. ¿Cuánto baja su confianza al fallar la prueba de aro?
 # 3. **Monitoreo.** Propón metas a tres años para los indicadores del marco y explica en 100 palabras cómo se recolectaría cada uno.
 # 4. **Perfil nacional.** Combina el perfil de país (cap. 2), la red de actores (cap. 6) y los casos de contribución en una ficha de dos páginas para Colombia.
+
+# %% [markdown]
+# ## Lecturas y recursos
+#
+# - Mayne [@mayne2012] sobre el análisis de contribución.
+# - Befani y Mayne [@befani2014] y Befani y Stedman-Bryce [@befani2017] sobre el *process tracing* con lógica bayesiana.
+# - Beach y Pedersen [@beach2013] y Van Evera [@vanevera1997] sobre los tipos de prueba (aro, pistola humeante).
+#
+# ## Conclusiones
+#
+# 1. **Citar no es contribuir.** De los 23 artículos del corpus citados en informes insignia, 8 alcanzan una confianza «muy fuerte» de contribución, 1 «fuerte», 6 «moderada» y 8 «débil».
+# 2. **Las conclusiones resisten los supuestos.** Los casos más fuertes mantienen una confianza mayor que 0,6 en el 98,5 % al 100 % de los escenarios de sensibilidad que cambian las probabilidades previas y los errores.
+# 3. **El monitoreo arranca con una línea base.** El marco de seguimiento fija los valores de partida: 896 artículos de Colombia, 41,3 % en el 10 % más citado, 23,9 % citados en informes y 23 artículos citados en informes insignia.
+# 4. **Lo que falta es evidencia cualitativa.** Para pasar un caso de «fuerte» a «establecido» se necesitan entrevistas con los autores de los informes.
