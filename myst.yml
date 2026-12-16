@@ -36,6 +36,9 @@ project:
     - diseno/**
   toc:
     - file: index.md
+    - title: Introducción
+      children:
+        - file: introduccion/00-introduccion.md
     - title: "Cienciometría computacional: teoría y métodos"
       children:
         - file: modulos/01-fuentes.ipynb

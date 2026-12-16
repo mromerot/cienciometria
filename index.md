@@ -26,6 +26,19 @@ Este es un libro para el entrenamiento de dos roles de análisis de ciencia, tec
 
 A continuación encontrarás el contenido del libro y la relación de cada capítulo para el entrenamiento de cada rol.
 
+## Introducción
+
+::::{grid} 1 2 2 3
+
+:::{card} Introducción
+:link: introduccion/00-introduccion.md
+:footer: Empieza aquí
+
+Conexión con el sistema de conocimiento, objetivos, público y qué saber antes de empezar.
+:::
+
+::::
+
 ## Cienciometría computacional: teoría y métodos
 
 Cinco módulos de teoría y método con un caso común: la producción en gestión del riesgo de desastres de Colombia comparada con Brasil, México, Chile, Argentina y Perú.

@@ -35,6 +35,7 @@ PAGINAS = {
     "capitulos/big-data-nube": ("cloud", "vapor"),
     "capitulos/portafolio": ("folder-kanban", "rebotar"),
     "capitulos/case-study": ("globe", "girar"),
+    "introduccion/introduccion": ("compass", "girar"),
     "desastres/introduccion": ("mountain", "sacudir"),
     "desastres/pipeline-datos": ("database", "rebotar"),
     "desastres/indicadores": ("chart-column", "subir"),
@@ -55,6 +56,7 @@ CARPETAS = {
 }
 # título de sección en la portada (id del h2) -> ícono de su carpeta
 TITULOS = {
+    "introducci-n": ("compass", "girar"),
     "cienciometr-a-computacional-teor-a-y-m-todos": CARPETAS["Cienciometría computacional: teoría y métodos"],
     "seguridad-alimentaria-e-innovaci-n-agr-cola": CARPETAS["Seguridad alimentaria e innovación agrícola"],
     "desastres": CARPETAS["Desastres"],
