@@ -146,6 +146,7 @@ NOMBRE3 = {v: PAISES[k] for k, v in ISO3.items()}
 # | Balanza de pagos tecnológica (cobros y pagos por uso de propiedad intelectual) | Resultado | Venta y compra de tecnología entre países | Banco Mundial, FMI |
 # | Exportaciones de alta tecnología | Resultado | Peso de los bienes intensivos en I+D en las exportaciones | Banco Mundial, OCDE, ONU Comtrade |
 # | Acceso y uso de tecnologías de la información y las comunicaciones (TIC) | Insumo | Infraestructura digital | UIT |
+# | Actividad en software abierto (*commits* y desarrolladores en GitHub) | Producto | Creación y colaboración en código; no distingue la innovación de la práctica rutinaria | OMPI (GII), GitHub Innovation Graph |
 #
 # :::{iframe} https://ourworldindata.org/grapher/patent-applications-per-million?tab=chart&country=COL~BRA~MEX~CHL~ARG~PER
 # :class: owid
@@ -199,7 +200,7 @@ NOMBRE3 = {v: PAISES[k] for k, v in ISO3.items()}
 # %% [markdown]
 # ## D. Laboratorio: los indicadores de los seis países
 #
-# El laboratorio descarga los indicadores de cuatro fuentes abiertas con el módulo `cienciometria.abiertas`. Cada respuesta se guarda en `datos/crudos/abiertas/` antes de usarla, así que el cuaderno corre sin conexión con la caché del repositorio.
+# El laboratorio descarga los indicadores de cinco fuentes abiertas con el módulo `cienciometria.abiertas`. Cada respuesta se guarda en `datos/crudos/abiertas/` antes de usarla, así que el cuaderno corre sin conexión con la caché del repositorio.
 #
 # | Fuente | Función | Qué trae |
 # |---|---|---|
@@ -207,6 +208,7 @@ NOMBRE3 = {v: PAISES[k] for k, v in ISO3.items()}
 # | OCDE, MSTI | `ab.ocde_msti(medidas)` | I+D, investigadores y patentes triádicas; sin Brasil ni Perú |
 # | Banco Mundial | `ab.banco_mundial(indicador, países)` | Datos de la UNESCO y la OMPI redistribuidos |
 # | OMPI, GII 2026 | `ab.gii()` | Los 79 indicadores del Índice Mundial de Innovación |
+# | GitHub Innovation Graph | `ab.github_innovation_graph(tabla)` | Desarrolladores, *pushes* y repositorios por economía y trimestre (CC0) |
 #
 # ### D.1 Ciencia: un mismo indicador, tres fuentes
 #
@@ -423,7 +425,57 @@ fd.set_index(["Lado", "Indicador"])
 # %% [markdown]
 # Las fortalezas de Colombia hay que leerlas con cuidado. Sus dos mejores puestos, 10.º en pagos por propiedad intelectual y 17.º en importaciones de alta tecnología, miden **absorción**: el GII premia comprar tecnología extranjera como señal de capacidad para usarla, no de capacidad para crearla. El 23.º puesto en gasto en I+D financiado por empresas usa un dato de 2020. Las debilidades, en cambio, son de capacidades propias: el crecimiento de la productividad laboral, la llegada de estudiantes extranjeros a la educación superior, los artículos científicos por unidad de PIB, el acceso a TIC y los investigadores por millón de habitantes.
 #
-# ### D.8 Perfil resumido
+# ### D.8 Tecnología digital: el software abierto como indicador
+#
+# Desde la edición de 2022, el GII incluye un indicador que no viene de una oficina de estadística sino de una plataforma: los ***commits* en GitHub por millón de habitantes de 15 a 69 años** (indicador 7.3.2, en el pilar de productos creativos). Reemplazó a las ediciones de Wikipedia y mide los cambios de código enviados a proyectos públicos desde cada economía, sin la actividad automatizada. Su materia prima es el [GitHub Innovation Graph](https://innovationgraph.github.com), una base abierta (CC0) con series trimestrales desde 2020 de desarrolladores, *pushes*, repositorios, organizaciones y colaboración entre economías.
+#
+# Es un indicador de tecnología con límites claros. Cuenta actividad, no innovación: un *commit* puede ser una corrección menor. Depende de una sola plataforma y de la ubicación que GitHub asigna a cada cuenta. Y refleja sobre todo la riqueza: en un estudio con medio millón de usuarios activos, el ingreso per cápita y el desarrollo humano explican cerca del 75 % de las diferencias entre países [@wachs2022]. Aun así, aporta algo que las patentes no ven: el software, que casi nunca se patenta. Los lenguajes que usa cada país predicen su ingreso, su desigualdad y sus emisiones mejor que el comercio, las patentes o las publicaciones por separado [@juhasz2026]. Lo que no sirve como indicador son las estrellas de los repositorios, que dependen de la difusión en redes sociales [@borges2018].
+#
+# Primero, los tres indicadores digitales del GII para los seis países: *commits* en GitHub, creación de aplicaciones móviles y gasto en software.
+
+# %%
+DIGITALES = {"OUT.7.3.2": "Commits en GitHub por millón de hab. de 15–69 años",
+             "OUT.7.3.3": "Aplicaciones móviles por mil millones de PIB (PPA)",
+             "OUT.6.2.3": "Gasto en software, % del PIB"}
+dig = seis[seis.NUM.isin(DIGITALES)].assign(indicador=lambda d: d.NUM.map(DIGITALES))
+digitales = (dig.pivot(index="nombre", columns="indicador", values="VALUE_SCREEN").round(2)
+             .join(dig.pivot(index="nombre", columns="indicador", values="RANK").astype(int).add_prefix("Puesto · "))
+             .join(puestos.GII.rename("Puesto GII"))
+             .sort_values("Puesto · " + DIGITALES["OUT.7.3.2"]))
+verificar(digitales.notna().all().all(), "los seis países tienen los tres indicadores digitales del GII")
+digitales
+
+# %% [markdown]
+# En *commits* de GitHub, Colombia es 60.ª entre 139 economías, con 705.481 por millón de habitantes de 15 a 69 años: 18 puestos mejor que su puesto general en el GII. Argentina lidera la región (53.ª, con más de un millón), seguida de Brasil (55.ª) y Chile (56.ª). México es el último de los seis (87.º): siendo la segunda economía de la región, su actividad en software abierto por habitante es menos de la mitad de la colombiana.
+#
+# Los otros dos indicadores digitales cuentan otra historia. Colombia es 81.ª en creación de aplicaciones móviles y 77.ª en gasto en software, con el 0,17 % del PIB, el más bajo de los seis; Chile gasta el 0,57 % y es 13.º. La lectura conjunta es que en Colombia hay personas que escriben y comparten código, pero las empresas invierten poco en software.
+#
+# El GitHub Innovation Graph permite ir más allá del dato anual del GII. La celda descarga la serie de desarrolladores por economía y la divide entre la población del Banco Mundial.
+
+# %%
+devs = ab.github_innovation_graph("developers")
+devs = devs[devs.iso2_code.isin(ISO2)].assign(nombre=lambda d: d.iso2_code.map(PAISES),
+                                              periodo=lambda d: d.year.astype(str) + "-T" + d.quarter.astype(str))
+devs["por_mil"] = devs.developers / devs.iso2_code.map(ISO3).map(pob) * 1000
+fig = px.line(devs.sort_values(["year", "quarter"]), x="periodo", y="por_mil", color="nombre",
+              color_discrete_map=COLOR_PAIS_NOMBRE, markers=False,
+              labels={"periodo": "Trimestre", "por_mil": "Desarrolladores en GitHub por mil habitantes", "nombre": ""},
+              title="Desarrolladores con cuenta en GitHub por mil habitantes, 2020–2026")
+nota(fig, "Población: último dato del Banco Mundial. Fuente: GitHub Innovation Graph (CC0); Banco Mundial.")
+fig.show()
+
+inicio = devs.sort_values(["year", "quarter"]).groupby("nombre").head(1).set_index("nombre")
+final = devs.sort_values(["year", "quarter"]).groupby("nombre").tail(1).set_index("nombre")
+crec_dev = pd.DataFrame({"Desarrolladores (primer trimestre)": inicio.developers, "Desarrolladores (último trimestre)": final.developers,
+                         "Último trimestre": final.periodo, "Por mil habitantes": final.por_mil.round(1),
+                         "Se multiplicó por": (final.developers / inicio.developers).round(1)}).sort_values("Por mil habitantes", ascending=False)
+verificar(len(crec_dev) == 6, f"serie de desarrolladores de {inicio.periodo.iloc[0]} a {final.periodo.iloc[0]} para los seis países")
+crec_dev
+
+# %% [markdown]
+# Colombia pasó de 281.269 desarrolladores en el primer trimestre de 2020 a 1.837.733 en el segundo de 2026: se multiplicó por 6,5. Con 34,7 por mil habitantes es cuarta entre los seis, detrás de Chile (45,8), Brasil (43,0) y Argentina (38,5), y por delante de Perú (29,4) y México (23,9). El crecimiento no distingue a ningún país: todos se multiplicaron entre 5,6 y 6,7 veces, porque crece la plataforma misma. Por eso la serie sirve para comparar posiciones entre países, no para medir avances de uno solo. El orden por habitante es casi el mismo de los *commits* del GII, lo que confirma que los dos indicadores miden lo mismo desde fuentes distintas.
+#
+# ### D.9 Perfil resumido
 #
 # La última celda reúne las cifras principales en una tabla que se guarda en `salidas/modulos/indicadores_cti_paises.csv`.
 
@@ -435,6 +487,8 @@ resumen = pd.DataFrame({
     "Coef. de invención": tecnologia["Coef. de invención (por 100.000 hab.)"],
     "Tasa de dependencia": tecnologia["Tasa de dependencia"],
     "Alta tecnología, % export. manufacturas": tecnologia["Alta tecnología, % export. manufacturas"],
+    "Puesto GII en commits de GitHub": digitales["Puesto · " + DIGITALES["OUT.7.3.2"]],
+    "Desarrolladores en GitHub por mil hab.": crec_dev["Por mil habitantes"],
     "Puesto GII 2026": puestos.GII,
 }).join(perfil_gii.add_prefix("GII ")).sort_values("Puesto GII 2026")
 resumen.to_csv(SAL / "indicadores_cti_paises.csv")
@@ -448,6 +502,7 @@ resumen
 # 2. **Cambia la clasificación.** Mueve a «Ciencia» las copublicaciones universidad–empresa (`IN.5.2.1`) y a «Innovación» las patentes por origen (`OUT.6.1.1`). ¿Cambia el perfil de Colombia? Escribe en un párrafo qué criterio usarías para decidir.
 # 3. **Un indicador de innovación de verdad.** La RICYT publica resultados de encuestas de innovación (por ejemplo, `ACTxINNOVxMANUF`, actividades de innovación en la industria manufacturera). Descárgalos para los seis países: ¿qué años y qué países tienen dato? ¿Se pueden comparar? Relaciona tu respuesta con el Manual de Bogotá.
 # 4. **Un ranking alternativo.** Construye tu propio índice con cinco indicadores de esta página (normaliza cada uno de 0 a 100 entre los seis países y promedia). Compara el orden con el del GII y explica las diferencias.
+# 5. **Con quién se colabora en código.** Descarga `ab.github_innovation_graph("economy_collaborators")` y busca las economías con las que más colaboran los desarrolladores de Colombia. Compáralas con los socios de coautoría del [Módulo 4](04-redes.ipynb). ¿Son los mismos países?
 #
 # ## F. Lecturas y recursos
 #
@@ -456,6 +511,7 @@ resumen
 # - RICYT, [El estado de la ciencia](https://www.ricyt.org/) [@ricyt2025estado]: el informe anual de la región, con la base de datos completa.
 # - Comisión Europea, [European Innovation Scoreboard](https://research-and-innovation.ec.europa.eu/statistics/performance-indicators/european-innovation-scoreboard_en) [@ec2025eis].
 # - [Our World in Data](https://ourworldindata.org/research-and-development): gráficos de I+D listos para explorar e insertar.
+# - [GitHub Innovation Graph](https://innovationgraph.github.com): la base abierta detrás del indicador de *commits* del GII. Wachs y colaboradores [@wachs2022] estudian la geografía del software abierto y Juhász y colaboradores [@juhasz2026] construyen con ella un índice de complejidad del software de los países.
 #
 # :::{seealso} Lecturas del portal
 # [Modelo nacional de medición](https://mromerot.github.io/ciencia-tecnologia/modelo-medicion) explica cómo se miden grupos e investigadores en Colombia, y [Nivel de madurez tecnológica (TRL)](https://mromerot.github.io/ciencia-tecnologia/tecnologia-innovacion/trl) y [Transferencia](https://mromerot.github.io/ciencia-tecnologia/tecnologia-innovacion/transferencia) muestran el paso de la tecnología al mercado.
@@ -463,11 +519,12 @@ resumen
 #
 # ## G. Conclusiones
 #
-# 1. **La respuesta corta.** La ciencia se mide con el gasto y el personal en I+D (Manual de Frascati), los doctorados, las publicaciones y su impacto normalizado. La tecnología se mide con patentes, modelos de utilidad, diseños, la balanza de pagos tecnológica y el comercio de alta tecnología. La innovación se mide en las empresas, con encuestas según los manuales de Oslo y de Bogotá, y con el gasto empresarial en I+D, las marcas, el capital de riesgo y la productividad.
+# 1. **La respuesta corta.** La ciencia se mide con el gasto y el personal en I+D (Manual de Frascati), los doctorados, las publicaciones y su impacto normalizado. La tecnología se mide con patentes, modelos de utilidad, diseños, la balanza de pagos tecnológica, el comercio de alta tecnología y, desde hace poco, la actividad en software abierto. La innovación se mide en las empresas, con encuestas según los manuales de Oslo y de Bogotá, y con el gasto empresarial en I+D, las marcas, el capital de riesgo y la productividad.
 # 2. **Los rankings mezclan.** El Índice Mundial de Innovación y el European Innovation Scoreboard son índices compuestos de CTI y de contexto; su puesto depende de cómo normalizan, ponderan y tratan los vacíos. Sirven para ver un perfil, no para juzgar un sistema con una cifra.
 # 3. **Los datos tienen huecos y desfases.** El mismo indicador cambia de año y de valor según la fuente, y los de capital humano faltan en la mitad de los países. Toda cifra va con su fuente y su año.
 # 4. **Colombia.** Invierte el 0,31 % del PIB en I+D (2023), con un peso empresarial alto sobre un total bajo. Produce una cantidad de artículos intermedia en la región pero pocos por habitante, inventa poco (coeficiente de invención de 0,73) y paga por tecnología mucho más de lo que cobra. En el GII 2026 es 78.ª entre 139 economías, y su categoría más débil es la ciencia.
-# 5. **Puente.** Los módulos 1 a 5 profundizan en el indicador de ciencia mejor medido, las publicaciones. Los capítulos [5](../capitulos/05-ciencia-politica.ipynb) a [7](../capitulos/07-atribucion-monitoreo.ipynb) siguen la cadena hasta los resultados: el uso de la ciencia en la política.
+# 5. **Software.** Colombia está mejor en actividad de software abierto (60.ª en *commits* de GitHub) que en su puesto general, pero invierte poco en software (77.ª). Es un indicador nuevo, útil porque el software casi nunca se patenta, que mide actividad y no innovación.
+# 6. **Puente.** Los módulos 1 a 5 profundizan en el indicador de ciencia mejor medido, las publicaciones. Los capítulos [5](../capitulos/05-ciencia-politica.ipynb) a [7](../capitulos/07-atribucion-monitoreo.ipynb) siguen la cadena hasta los resultados: el uso de la ciencia en la política.
 #
 # ## H. Quiz
 #

@@ -1,5 +1,5 @@
 """Clientes mínimos de fuentes abiertas con caché en bruto: Crossref, OpenAIRE, ROR, OpenCitations y,
-para los indicadores de CTI, RICYT, OCDE (MSTI), Banco Mundial y la base del Índice Mundial de Innovación (OMPI).
+para los indicadores de CTI, RICYT, OCDE (MSTI), Banco Mundial, la base del Índice Mundial de Innovación (OMPI) y el GitHub Innovation Graph.
 
 Mismos principios que `openalex.py`:
 - Cada respuesta se guarda tal cual llega en `datos/crudos/` (JSON comprimido) antes de transformarla.
@@ -144,6 +144,7 @@ RICYT = "https://app.ricyt.org/api"
 OCDE_SDMX = "https://sdmx.oecd.org/public/rest/data"
 BANCO_MUNDIAL = "https://api.worldbank.org/v2"
 GII_XLSX = {2026: "https://www.wipo.int/edocs/pubdocs/en/wipo-pub-2000-2026-tech1.xlsx"}
+INNOVATION_GRAPH = "https://raw.githubusercontent.com/github/innovationgraph/main/data"
 
 
 def archivo(nombre: str, url: str, extension: str, intentos: int = 6) -> Path:
@@ -206,3 +207,13 @@ def gii(edicion: int = 2026):
     ruta = archivo(f"gii_{edicion}", GII_XLSX[edicion], "xlsx")
     x = pd.ExcelFile(ruta)
     return (pd.read_excel(x, "Index Structure"), pd.read_excel(x, "Data"), pd.read_excel(x, "Economies"))
+
+
+def github_innovation_graph(tabla: str = "developers"):
+    """GitHub Innovation Graph (CC0): series trimestrales por economía desde 2020.
+
+    Tablas: developers, git_pushes, repositories, organizations, economy_collaborators, languages, licenses, topics.
+    Las columnas de país vienen en ISO2 (`iso2_code`; en economy_collaborators, `source` y `destination`).
+    """
+    import pandas as pd
+    return pd.read_csv(archivo(f"github_{tabla}", f"{INNOVATION_GRAPH}/{tabla}.csv", "csv"), keep_default_na=False, na_values=[""])
